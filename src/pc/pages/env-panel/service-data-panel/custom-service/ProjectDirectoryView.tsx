@@ -1,6 +1,7 @@
-import { useState, useEffect } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { ServiceData, ServiceDataStatus } from '@/types/index'
 import { useCustomService } from '@/hooks/services/custom'
+import { useAutoSave } from '@/hooks/useAutoSave'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -11,6 +12,7 @@ import { toast } from 'sonner'
 import { Code2, FolderOpen, Terminal, ChevronDown } from 'lucide-react'
 import { ipcOpenProjectInVSCode, ipcOpenFolderInFinder, ipcOpenTerminalInFolder } from '@/ipc/services/custom'
 import { useTranslation } from 'react-i18next'
+import { SaveStatus } from './ConfigRowParts'
 
 interface ProjectDirectoryViewProps {
     selectedEnvironmentId: string
@@ -18,109 +20,79 @@ interface ProjectDirectoryViewProps {
     status: ServiceDataStatus
 }
 
+interface ChdirState {
+    enabled: boolean
+    path: string
+}
+
 export function ProjectDirectoryView({ selectedEnvironmentId, serviceData, status }: ProjectDirectoryViewProps) {
     const { t } = useTranslation()
     const { updateCustomServiceChdir, applyServiceMetadata } = useCustomService()
     const [path, setPath] = useState('')
     const [enabled, setEnabled] = useState(false)
-    const [isLoading, setIsLoading] = useState(false)
     const [isAdvancedOpen, setIsAdvancedOpen] = useState(false)
     const isServiceDataActive = status === ServiceDataStatus.Active
 
+    // 最后一次成功落盘的状态：作后端差分的旧值，也用于识别 store 回显
+    const lastSavedRef = useRef<ChdirState>({ enabled: false, path: '' })
+
+    const serialize = (state: ChdirState) =>
+        JSON.stringify({ enabled: state.enabled, path: state.path.trim() })
+
     // 从 metadata 加载配置
     useEffect(() => {
-        const p = serviceData.metadata?.autoChdirPath || ''
-        // autoChdirEnabled 未设置时默认为 false
-        const e = serviceData.metadata?.autoChdirEnabled === true
-        setPath(p)
-        setEnabled(e)
+        const fromMetadata: ChdirState = {
+            path: (serviceData.metadata?.autoChdirPath as string) || '',
+            // autoChdirEnabled 未设置时默认为 false
+            enabled: serviceData.metadata?.autoChdirEnabled === true,
+        }
+        if (serialize(fromMetadata) === serialize(lastSavedRef.current)) return
+        lastSavedRef.current = fromMetadata
+        setPath(fromMetadata.path)
+        setEnabled(fromMetadata.enabled)
     }, [serviceData])
 
-    // 切换开关时立即更新 shell 配置文件
-    const handleToggle = async (newEnabled: boolean) => {
-        setEnabled(newEnabled)
+    const save = useCallback(async (next: ChdirState) => {
+        const newPath = next.path.trim()
+        const prev = lastSavedRef.current
+        const oldChdir = prev.enabled && prev.path.trim() ? prev.path.trim() : null
+        const newChdir = next.enabled && newPath ? newPath : null
 
-        const currentPath = path.trim()
-        if (!currentPath) {
-            // 路径为空时仅更新 metadata，无需写 shell
-            const newMetadata = {
-                ...(serviceData.metadata || {}),
-                autoChdirEnabled: newEnabled,
-                autoChdirPath: currentPath,
-            }
-            await applyServiceMetadata(selectedEnvironmentId, serviceData.id, newMetadata)
-            return
+        const res = await updateCustomServiceChdir(
+            selectedEnvironmentId, serviceData, oldChdir, newChdir
+        )
+        if (!res || !res.success) {
+            toast.error(t('custom_service.save_dir_failed', { message: res?.message || t('common.unknown_error') }))
+            return false
         }
 
-        setIsLoading(true)
-        try {
-            const wasActive = serviceData.metadata?.autoChdirEnabled === true
-            const oldChdir = wasActive && serviceData.metadata?.autoChdirPath
-                ? serviceData.metadata.autoChdirPath as string
-                : null
-            const newChdir = newEnabled ? currentPath : null
-
-            const res = await updateCustomServiceChdir(
-                selectedEnvironmentId, serviceData, oldChdir, newChdir
-            )
-            if (res && res.success) {
-                const newMetadata = {
-                    ...(serviceData.metadata || {}),
-                    autoChdirEnabled: newEnabled,
-                    autoChdirPath: currentPath,
-                }
-                await applyServiceMetadata(selectedEnvironmentId, serviceData.id, newMetadata)
-                toast.success(newEnabled ? t('custom_service.auto_chdir_enabled') : t('custom_service.auto_chdir_disabled'))
-            } else {
-                // 回滚开关状态
-                setEnabled(!newEnabled)
-                toast.error(t('custom_service.op_failed', { message: res?.message || t('common.unknown_error') }))
-            }
-        } catch (error) {
-            setEnabled(!newEnabled)
-            toast.error(t('custom_service.op_failed_generic'))
-        } finally {
-            setIsLoading(false)
+        const applyRes = await applyServiceMetadata(selectedEnvironmentId, serviceData.id, {
+            ...(serviceData.metadata || {}),
+            autoChdirEnabled: next.enabled,
+            autoChdirPath: newPath,
+        })
+        if (!applyRes || !applyRes.success) {
+            toast.error(t('custom_service.save_local_failed'))
+            return false
         }
+
+        lastSavedRef.current = { enabled: next.enabled, path: newPath }
+        return true
+    }, [selectedEnvironmentId, serviceData, applyServiceMetadata, updateCustomServiceChdir, t])
+
+    const { schedule, flush, isSaving, justSaved } = useAutoSave(save)
+
+    // 路径改动后延迟生效
+    const handlePathChange = (value: string) => {
+        setPath(value)
+        schedule({ enabled, path: value })
     }
 
-    // 应用按钮：保存路径并更新 shell 配置文件
-    const handleApply = async () => {
-        setIsLoading(true)
-        try {
-            const newPath = path.trim()
-            const wasActive = serviceData.metadata?.autoChdirEnabled === true
-            const oldChdir = wasActive && serviceData.metadata?.autoChdirPath
-                ? serviceData.metadata.autoChdirPath as string
-                : null
-            const newChdir = enabled && newPath ? newPath : null
-
-            const res = await updateCustomServiceChdir(
-                selectedEnvironmentId, serviceData, oldChdir, newChdir
-            )
-            if (res && res.success) {
-                const newMetadata = {
-                    ...(serviceData.metadata || {}),
-                    autoChdirEnabled: enabled,
-                    autoChdirPath: newPath,
-                }
-                const applyRes = await applyServiceMetadata(
-                    selectedEnvironmentId, serviceData.id, newMetadata
-                )
-                if (applyRes && applyRes.success) {
-                    toast.success(t('custom_service.project_saved'))
-                } else {
-                    toast.error(t('custom_service.save_local_failed'))
-                }
-            } else {
-                toast.error(t('custom_service.save_dir_failed', { message: res?.message || t('common.unknown_error') }))
-            }
-        } catch (error) {
-            console.error('保存项目目录失败:', error)
-            toast.error(t('custom_service.save_failed_generic'))
-        } finally {
-            setIsLoading(false)
-        }
+    // 开关是明确的动作，立即生效
+    const handleToggle = (nextEnabled: boolean) => {
+        setEnabled(nextEnabled)
+        schedule({ enabled: nextEnabled, path })
+        flush()
     }
 
     // 打开 VSCode
@@ -172,34 +144,28 @@ export function ProjectDirectoryView({ selectedEnvironmentId, serviceData, statu
         <TooltipProvider>
             <div className="p-3 rounded-xl border border-divider bg-content1">
                 {/* 项目目录标题 */}
-                <Label className="flex items-center gap-1.5 text-sm font-semibold text-foreground mb-2">
-                    {t('custom_service.project_dir_label')}
-                </Label>
+                <div className="flex items-start justify-between gap-2 mb-2">
+                    <Label className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
+                        {t('custom_service.project_dir_label')}
+                    </Label>
+                    <SaveStatus isSaving={isSaving} justSaved={justSaved} />
+                </div>
                 <p className="text-[10px] text-muted-foreground mb-3">
                     {t('custom_service.project_dir_desc')}
                 </p>
 
-                {/* 输入框和操作按钮 */}
-                <div className="flex items-center gap-2 mb-3">
+                {/* 输入框：改动后自动生效，回车立即生效 */}
+                <div className="mb-3">
                     <Input
                         value={path}
-                        onChange={(e) => setPath(e.target.value)}
+                        onChange={(e) => handlePathChange(e.target.value)}
                         placeholder="/path/to/project"
-                        className="flex-1 h-8 text-xs bg-content1 dark:bg-content1/40 border-divider"
-                        disabled={isLoading || !isServiceDataActive}
+                        className="h-8 text-xs bg-content1 dark:bg-content1/40 border-divider"
+                        disabled={!isServiceDataActive}
                         onKeyDown={(e) => {
-                            if (e.key === 'Enter') handleApply()
+                            if (e.key === 'Enter') flush()
                         }}
                     />
-                    <Button
-                        variant="default"
-                        size="sm"
-                        onClick={handleApply}
-                        disabled={isLoading || !isServiceDataActive}
-                        className="h-8 text-xs"
-                    >
-                        {isLoading ? t('custom_service.applying') : t('custom_service.apply')}
-                    </Button>
                 </div>
 
                 {/* 快速打开按钮组 */}
@@ -278,7 +244,7 @@ export function ProjectDirectoryView({ selectedEnvironmentId, serviceData, statu
                             <Switch
                                 checked={enabled}
                                 onCheckedChange={handleToggle}
-                                disabled={isLoading || !isServiceDataActive}
+                                disabled={!isServiceDataActive}
                             />
                         </div>
                     </CollapsibleContent>

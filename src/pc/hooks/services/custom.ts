@@ -6,12 +6,16 @@ export function useCustomService() {
     const { updateServiceData, selectedServiceDatas } = useEnvironmentServiceData();
 
     // 仅负责通过 IPC 更新后端（磁盘 / Shell），不直接修改前端 store
+    //
+    // oldPaths / oldEnvVars / oldAliases 可以显式传入：后端是按「先删旧、再加新」做差分的，
+    // 自动保存时如果拿 store 里的值当旧值，遇到 store 还没回填的情况就会把上一次写入的条目漏删。
     async function updateCustomServicePaths(
         environmentId: string,
         serviceData: ServiceData,
-        paths: string[]
+        paths: string[],
+        oldPathsOverride?: string[]
     ) {
-        const oldPaths: string[] = (serviceData.metadata && Array.isArray(serviceData.metadata.paths)) ? serviceData.metadata.paths : []
+        const oldPaths: string[] = oldPathsOverride ?? ((serviceData.metadata && Array.isArray(serviceData.metadata.paths)) ? serviceData.metadata.paths : [])
         const ipcRes = await ipcUpdateCustomServicePaths(environmentId, serviceData, oldPaths, paths);
         console.log(`[hooks/custom] updateCustomServicePaths IPC 响应:`, ipcRes);
         return ipcRes;
@@ -21,9 +25,10 @@ export function useCustomService() {
     async function updateCustomServiceEnvVars(
         environmentId: string,
         serviceData: ServiceData,
-        envVars: Record<string, string>
+        envVars: Record<string, string>,
+        oldEnvVarsOverride?: Record<string, string>
     ) {
-        const oldEnvVars: Record<string, string> = (serviceData.metadata && serviceData.metadata.envVars) ? serviceData.metadata.envVars : {}
+        const oldEnvVars: Record<string, string> = oldEnvVarsOverride ?? ((serviceData.metadata && serviceData.metadata.envVars) ? serviceData.metadata.envVars : {})
         const ipcRes = await ipcUpdateCustomServiceEnvVars(environmentId, serviceData, oldEnvVars, envVars);
         console.log(`[hooks/custom] updateCustomServiceEnvVars IPC 响应:`, ipcRes);
         return ipcRes;
@@ -33,9 +38,10 @@ export function useCustomService() {
     async function updateCustomServiceAliases(
         environmentId: string,
         serviceData: ServiceData,
-        aliases: Record<string, string>
+        aliases: Record<string, string>,
+        oldAliasesOverride?: Record<string, string>
     ) {
-        const oldAliases: Record<string, string> = (serviceData.metadata && serviceData.metadata.aliases) ? serviceData.metadata.aliases : {}
+        const oldAliases: Record<string, string> = oldAliasesOverride ?? ((serviceData.metadata && serviceData.metadata.aliases) ? serviceData.metadata.aliases : {})
         const ipcRes = await ipcUpdateCustomServiceAliases(environmentId, serviceData, oldAliases, aliases);
         console.log(`[hooks/custom] updateCustomServiceAliases IPC 响应:`, ipcRes);
         return ipcRes;
