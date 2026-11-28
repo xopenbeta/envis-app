@@ -1,14 +1,16 @@
-import { useState, useEffect } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { ServiceData, ServiceDataStatus } from '@/types/index'
 import { useCustomService } from '@/hooks/services/custom'
+import { useAutoSave } from '@/hooks/useAutoSave'
 import { ipcExecuteCustomServiceAlias } from '@/ipc/services/custom'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { TooltipProvider, Tooltip, TooltipTrigger, TooltipContent } from '@/components/ui/tooltip'
-import { Plus, Trash2, Play, Info } from 'lucide-react'
+import { Plus, Play, Info } from 'lucide-react'
 import { toast } from 'sonner'
 import { Trans, useTranslation } from 'react-i18next'
+import { RowDelete, SaveStatus } from './ConfigRowParts'
 
 interface AliasItem {
     key: string
@@ -29,43 +31,69 @@ export function AliasesConfigView({
     const { t } = useTranslation()
     const { updateCustomServiceAliases, applyServiceMetadata } = useCustomService()
     const [aliases, setAliases] = useState<AliasItem[]>([])
-    const [isLoading, setIsLoading] = useState(false)
     const isServiceDataActive = status === ServiceDataStatus.Active
     const isWindows = typeof navigator !== 'undefined' && navigator.platform.includes('Win')
 
-    // 从服务数据加载 Alias 配置
+    // 最后一次成功落盘的值：既作后端差分的旧值，也用于识别 store 回显（避免冲掉正在编辑的行）
+    const lastSavedRef = useRef<Record<string, string>>({})
+
+    const toStored = useCallback((items: AliasItem[]) => {
+        return items
+            .filter(item => item.key.trim() !== '' && item.value.trim() !== '')
+            .reduce((acc, item) => {
+                acc[item.key.trim()] = item.value.trim()
+                return acc
+            }, {} as Record<string, string>)
+    }, [])
+
     useEffect(() => {
-        const aliasesFromMetadata = serviceData.metadata?.aliases || {}
-        const vars = Object.entries(aliasesFromMetadata).map(([key, value]) => ({
-            key,
-            value: String(value)
-        }))
-        setAliases(vars)
-    }, [serviceData])
+        const fromMetadata = (serviceData.metadata?.aliases || {}) as Record<string, string>
+        if (JSON.stringify(toStored(Object.entries(fromMetadata).map(([key, value]) => ({ key, value: String(value) }))))
+            === JSON.stringify(lastSavedRef.current)) return
+        lastSavedRef.current = fromMetadata
+        setAliases(Object.entries(fromMetadata).map(([key, value]) => ({ key, value: String(value) })))
+    }, [serviceData, toStored])
 
-    // 添加新的 Alias
-    const addAlias = () => {
-        setAliases([...aliases, { key: '', value: '' }])
+    const save = useCallback(async (next: AliasItem[]) => {
+        const valid = toStored(next)
+        const res = await updateCustomServiceAliases(
+            selectedEnvironmentId, serviceData, valid, lastSavedRef.current
+        )
+        if (!res || !res.success) {
+            toast.error(t('custom_service.save_alias_failed', { message: res?.message || t('common.unknown_error') }))
+            return false
+        }
+        const applyRes = await applyServiceMetadata(selectedEnvironmentId, serviceData.id, {
+            ...(serviceData.metadata || {}),
+            aliases: valid,
+        })
+        if (!applyRes || !applyRes.success) {
+            toast.error(t('custom_service.save_local_failed'))
+            return false
+        }
+        lastSavedRef.current = valid
+        return true
+    }, [selectedEnvironmentId, serviceData, applyServiceMetadata, updateCustomServiceAliases, toStored, t])
+
+    const { schedule, isSaving, justSaved } = useAutoSave(save)
+
+    const addAlias = () => setAliases(prev => [...prev, { key: '', value: '' }])
+
+    const commit = (next: AliasItem[]) => {
+        setAliases(next)
+        schedule(next)
     }
 
-    // 更新 Alias 的键
     const updateAliasKey = (index: number, key: string) => {
-        const newAliases = [...aliases]
-        newAliases[index].key = key
-        setAliases(newAliases)
+        commit(aliases.map((item, i) => (i === index ? { ...item, key } : item)))
     }
 
-    // 更新 Alias 的值
     const updateAliasValue = (index: number, value: string) => {
-        const newAliases = [...aliases]
-        newAliases[index].value = value
-        setAliases(newAliases)
+        commit(aliases.map((item, i) => (i === index ? { ...item, value } : item)))
     }
 
-    // 删除 Alias
     const removeAlias = (index: number) => {
-        const newAliases = aliases.filter((_, i) => i !== index)
-        setAliases(newAliases)
+        commit(aliases.filter((_, i) => i !== index))
     }
 
     // 执行 Alias 命令
@@ -77,10 +105,9 @@ export function AliasesConfigView({
 
         try {
             toast.info(t('custom_service.executing_cmd', { cmd: alias.value }))
-            
-            // 通过 IPC 调用后端执行命令
+
             const result = await ipcExecuteCustomServiceAlias(alias.key, alias.value)
-            
+
             if (result.success) {
                 const data = result.data as { stdout?: string; stderr?: string; exitCode?: number }
                 toast.success(t('custom_service.cmd_success', { alias: alias.key }), {
@@ -100,50 +127,14 @@ export function AliasesConfigView({
         }
     }
 
-    // 保存 Alias 配置
-    const saveAliases = async () => {
-        setIsLoading(true)
-        try {
-            // 过滤掉空的键值对，并转换为对象
-            const validAliases = aliases
-                .filter(item => item.key.trim() !== '' && item.value.trim() !== '')
-                .reduce((acc, item) => {
-                    acc[item.key.trim()] = item.value.trim()
-                    return acc
-                }, {} as Record<string, string>)
-
-            const res = await updateCustomServiceAliases(selectedEnvironmentId, serviceData, validAliases)
-            if (res && res.success) {
-                // IPC 成功后，将 metadata 应用到前端 store
-                const newMetadata = { ...(serviceData.metadata || {}), aliases: validAliases }
-                const applyRes = await applyServiceMetadata(selectedEnvironmentId, serviceData.id, newMetadata)
-                if (applyRes && applyRes.success) {
-                    const vars = Object.entries(validAliases).map(([key, value]) => ({ key, value }))
-                    setAliases(vars)
-                    toast.success(t('custom_service.alias_saved'))
-                } else {
-                    toast.error(t('custom_service.save_local_failed'))
-                }
-            } else {
-                toast.error(t('custom_service.save_alias_failed', { message: res?.message || t('common.unknown_error') }))
-            }
-        } catch (error) {
-            console.error('保存 Alias 配置失败:', error)
-            toast.error(t('custom_service.save_alias_failed', { message: t('common.unknown_error') }))
-        } finally {
-            setIsLoading(false)
-        }
-    }
-
     return (
         <div className="p-3 rounded-xl border border-divider bg-content1">
-            <div className="flex items-center justify-between mb-2">
-                <div>
+            <div className="flex items-start justify-between gap-2 mb-2">
+                <div className="min-w-0">
                     <TooltipProvider>
                         <Tooltip>
                             <TooltipTrigger asChild>
                                 <Label className="cursor-help flex items-center gap-1.5 text-sm font-semibold text-foreground">
-                                    {/* <Command className="h-3.5 w-3.5" /> */}
                                     {t('custom_service.alias_config_label')}
                                     <Info className="h-3 w-3 text-muted-foreground" />
                                 </Label>
@@ -189,85 +180,57 @@ export function AliasesConfigView({
                         {t('custom_service.alias_config_desc')}
                     </p>
                 </div>
-                <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={addAlias}
-                    disabled={isLoading || !isServiceDataActive}
-                    className="h-7 px-2 text-xs bg-content1 dark:bg-content1/40 border-divider"
-                >
-                    <Plus className="h-3 w-3 mr-1" />
-                    {t('custom_service.add_alias')}
-                </Button>
+                <SaveStatus isSaving={isSaving} justSaved={justSaved} />
             </div>
-            
-            <div className="space-y-4">
-                <div className="space-y-3">
-                    {aliases.map((item, index) => (
-                        <div key={index} className="flex items-center space-x-2">
-                            <Input
-                                value={item.key}
-                                onChange={(e) => updateAliasKey(index, e.target.value)}
-                                placeholder={t('custom_service.alias_placeholder_key')}
-                                className="w-1/3 h-8 text-xs bg-content1 dark:bg-content1/40 border-divider"
-                                disabled={isLoading || !isServiceDataActive}
-                            />
-                            <span className="text-muted-foreground">=</span>
+
+            <div className="space-y-3">
+                {aliases.map((item, index) => (
+                    <div key={index} className="group flex items-center gap-2">
+                        <Input
+                            value={item.key}
+                            onChange={(e) => updateAliasKey(index, e.target.value)}
+                            placeholder={t('custom_service.alias_placeholder_key')}
+                            className="w-1/3 h-8 text-xs bg-content1 dark:bg-content1/40 border-divider"
+                            disabled={!isServiceDataActive}
+                        />
+                        <span className="text-muted-foreground shrink-0">=</span>
+                        <div className="relative flex-1 min-w-0">
                             <Input
                                 value={item.value}
                                 onChange={(e) => updateAliasValue(index, e.target.value)}
                                 placeholder={t('custom_service.alias_placeholder_value')}
-                                className="flex-1 h-8 text-xs bg-content1 dark:bg-content1/40 border-divider"
-                                disabled={isLoading || !isServiceDataActive}
+                                className="h-8 text-xs bg-content1 dark:bg-content1/40 border-divider pr-8"
+                                disabled={!isServiceDataActive}
                             />
-                            <Button
-                                variant="ghost"
-                                size="icon"
-                                onClick={() => executeAlias(item)}
-                                disabled={isLoading || !item.key || !item.value}
-                                className="h-8 w-8 text-muted-foreground hover:text-success dark:hover:text-success"
-                                aria-label={t('custom_service.execute_cmd_title')}
-                                title={t('custom_service.execute_cmd_title')}
-                            >
-                                <Play className="h-4 w-4" />
-                            </Button>
                             {isServiceDataActive && (
-                                <Button
-                                    variant="ghost"
-                                    size="icon"
-                                    onClick={() => removeAlias(index)}
-                                    disabled={isLoading}
-                                    className="h-8 w-8 text-muted-foreground  hover:text-danger"
-                                    aria-label={t('common.delete')}
-                                    title={t('common.delete')}
-                                >
-                                    <Trash2 className="h-4 w-4" />
-                                </Button>
+                                <RowDelete onDelete={() => removeAlias(index)} />
                             )}
                         </div>
-                    ))}
-                </div>
-
-                {aliases.length === 0 && (
-                    <div className="text-center py-6 text-muted-foreground bg-content1 rounded-lg border border-dashed border-divider">
-                        <p className="text-sm">{t('custom_service.no_aliases')}</p>
-                        <p className="text-xs mt-1">{t('custom_service.no_aliases_hint')}</p>
+                        <Button
+                            variant="ghost"
+                            size="icon"
+                            onClick={() => executeAlias(item)}
+                            disabled={!isServiceDataActive || !item.key || !item.value}
+                            className="h-8 w-8 shrink-0 text-muted-foreground hover:text-success dark:hover:text-success"
+                            aria-label={t('custom_service.execute_cmd_title')}
+                            title={t('custom_service.execute_cmd_title')}
+                        >
+                            <Play className="h-4 w-4" />
+                        </Button>
                     </div>
-                )}
+                ))}
 
-                <div className="flex items-center space-x-2">
-                    <div className="flex-1" />
-                    <Button
-                        variant="default"
-                        size="sm"
-                        onClick={saveAliases}
-                        disabled={isLoading || !isServiceDataActive}
-                        className="h-8 text-xs"
-                    >
-                        {isLoading ? t('custom_service.saving') : t('custom_service.save_path_config')}
-                    </Button>
-                </div>
-
+                {/* 添加按钮作为列表的最后一项，铺满整行 */}
+                <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={addAlias}
+                    disabled={!isServiceDataActive}
+                    className="w-full h-8 justify-start gap-1.5 text-xs border-dashed text-muted-foreground hover:text-foreground hover:border-default"
+                >
+                    <Plus className="h-3.5 w-3.5" />
+                    {t('custom_service.add_alias')}
+                </Button>
             </div>
         </div>
     )

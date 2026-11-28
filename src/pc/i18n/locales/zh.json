@@ -1513,7 +1513,8 @@
     "opening_terminal": "正在打开终端...",
     "opening_terminal_service": "正在终端中打开 \"{{name}}\"...",
     "open_terminal_failed": "打开终端失败",
-    "project_saved": "项目目录已保存"
+    "project_saved": "项目目录已保存",
+    "saved": "已保存"
   },
   "host_service": {
     "toggle_success": "Host 状态切换成功",
