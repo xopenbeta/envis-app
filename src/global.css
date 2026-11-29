@@ -481,3 +481,18 @@
     scroll-behavior: auto !important;
   }
 }
+
+/*
+ * 行内输入框右侧带悬浮删除按钮（RowDelete）时，文字在接近右边缘处渐隐，
+ * 而不是被内容区硬切断。仅在按钮可见（宿主行 hover / 行内聚焦）时生效；
+ * mask 只作用于内容区，不影响输入框边框与焦点环。
+ */
+.group:hover .input-row-delete,
+.group:focus-within .input-row-delete {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2.25rem), transparent 100%);
+  mask-image: linear-gradient(to right, #000 calc(100% - 2.25rem), transparent 100%);
+  -webkit-mask-origin: content-box;
+  mask-origin: content-box;
+  -webkit-mask-clip: content-box;
+  mask-clip: content-box;
+}

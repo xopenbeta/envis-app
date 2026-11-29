@@ -55,6 +55,40 @@ pub async fn get_nginx_config(
     }
 }
 
+/// 校验 Nginx 配置（nginx -t）
+#[tauri::command]
+pub async fn validate_nginx_config(
+    _environment_id: String,
+    service_data: ServiceData,
+) -> Result<CommandResponse, String> {
+    let nginx_service = NginxService::global();
+    match nginx_service.validate_config(&service_data) {
+        Ok((valid, stdout, stderr)) => {
+            let data = serde_json::json!({
+                "valid": valid,
+                "stdout": stdout,
+                "stderr": stderr,
+            });
+            if valid {
+                Ok(CommandResponse::success(
+                    "Nginx 配置校验通过".to_string(),
+                    Some(data),
+                ))
+            } else {
+                Ok(CommandResponse {
+                    success: false,
+                    message: format!("Nginx 配置校验失败: {}", stderr.trim()),
+                    data: Some(data),
+                })
+            }
+        }
+        Err(error) => Ok(CommandResponse::error(format!(
+            "执行 Nginx 配置校验失败: {}",
+            error
+        ))),
+    }
+}
+
 /// 启动 Nginx 服务
 #[tauri::command]
 pub async fn start_nginx_service(

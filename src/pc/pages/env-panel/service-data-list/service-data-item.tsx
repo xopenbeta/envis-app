@@ -494,9 +494,6 @@ export function SortableServiceItem({
           <div className="flex flex-col min-w-0">
             {/* 服务名字 */}
             <span className="text-md font-medium text-foreground min-w-0 truncate">
-              {serviceData.type === ServiceType.Custom && (
-                <span className="mr-1 px-1.5 py-0.5 text-xs bg-primary/10 text-primary rounded">{t('service_item.custom_tag')}</span>
-              )}
               {serviceData.name}
               {!NoNeedVersionServices.includes(serviceData.type) && (
                 <span className="text-xs text-muted-foreground ml-2">{serviceData.version}</span>

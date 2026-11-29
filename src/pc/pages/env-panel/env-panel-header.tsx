@@ -1,18 +1,31 @@
 import { Button } from "@/components/ui/button"
-import { Bot } from 'lucide-react'
+import { Bot, CircleAlert } from 'lucide-react'
 import { useAtom } from 'jotai'
 import { useTranslation } from 'react-i18next'
 import { isAIPanelOpenAtom } from "@/store"
 import { useEnvironmentServiceData } from '@/hooks/env-serv-data'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip"
+import { ServiceType } from '@/types/index'
+import { openExternal } from '@/lib/tauri-api'
 
 export function EnvPanelHeader() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const [, setIsAIPanelOpen] = useAtom(isAIPanelOpenAtom)
   const { selectedServiceData } = useEnvironmentServiceData()
 
   if (!selectedServiceData) {
     return null
+  }
+
+  const isNodejs = selectedServiceData.type === ServiceType.Nodejs
+  // 站点 URL 的语种段只取主语言（zh-CN → zh、en-US → en）
+  const language = (i18n.resolvedLanguage || i18n.language || 'en').split('-')[0]
+  const nodeVersionsUrl = `https://envis.app/${language}/blog/nodejs-versions/`
+
+  const handleOpenNodeVersions = () => {
+    void openExternal(nodeVersionsUrl).catch((error) => {
+      console.error('打开 Node.js 版本说明失败:', error)
+    })
   }
 
   return (
@@ -23,10 +36,28 @@ export function EnvPanelHeader() {
             <Tooltip>
               <TooltipTrigger asChild>
                 <h2 className="text-base font-semibold text-foreground cursor-default hover:underline underline-offset-4">
-                  {selectedServiceData.name}
-                  <span className="text-xs text-muted-foreground dark:text-muted-foreground">
-                    &nbsp;&nbsp;{selectedServiceData.version}
-                  </span>
+                  {isNodejs ? (
+                    <button
+                      type="button"
+                      onClick={handleOpenNodeVersions}
+                      title={t('node_service.version_blog')}
+                      aria-label={t('node_service.version_blog')}
+                      className="inline-flex items-center gap-1.5 text-left cursor-pointer"
+                    >
+                      {selectedServiceData.name}
+                      <span className="text-xs text-muted-foreground dark:text-muted-foreground">
+                        {selectedServiceData.version}
+                      </span>
+                      <CircleAlert className="h-3.5 w-3.5 text-muted-foreground" aria-hidden="true" />
+                    </button>
+                  ) : (
+                    <>
+                      {selectedServiceData.name}
+                      <span className="text-xs text-muted-foreground dark:text-muted-foreground">
+                        &nbsp;&nbsp;{selectedServiceData.version}
+                      </span>
+                    </>
+                  )}
                 </h2>
               </TooltipTrigger>
               <TooltipContent>

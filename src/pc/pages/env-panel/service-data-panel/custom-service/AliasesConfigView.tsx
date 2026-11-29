@@ -199,7 +199,7 @@ export function AliasesConfigView({
                                 value={item.value}
                                 onChange={(e) => updateAliasValue(index, e.target.value)}
                                 placeholder={t('custom_service.alias_placeholder_value')}
-                                className="h-8 text-xs bg-content1 dark:bg-content1/40 border-divider pr-8"
+                                className="h-8 text-xs bg-content1 dark:bg-content1/40 border-divider pr-8 input-row-delete"
                                 disabled={!isServiceDataActive}
                             />
                             {isServiceDataActive && (

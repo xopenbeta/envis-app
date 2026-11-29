@@ -1,6 +1,7 @@
 import { ServiceData } from "@/types/index";
-import { 
+import {
     ipcGetNginxConfig,
+    ipcValidateNginxConfig,
 } from "../../ipc/services/nginx";
 
 export function useNginxService() {
@@ -10,7 +11,14 @@ export function useNginxService() {
         return ipcRes;
     }
 
+    async function validateNginxConfig(environmentId: string, serviceData: ServiceData) {
+        const ipcRes = await ipcValidateNginxConfig(environmentId, serviceData);
+        console.log(`[hooks/nginx] validateNginxConfig IPC 响应:`, ipcRes);
+        return ipcRes;
+    }
+
     return {
         getNginxConfig,
+        validateNginxConfig,
     }
 }

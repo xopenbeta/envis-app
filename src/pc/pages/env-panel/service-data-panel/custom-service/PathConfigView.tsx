@@ -145,7 +145,7 @@ export function PathConfigView({
                             value={path}
                             onChange={(e) => updatePath(index, e.target.value)}
                             placeholder="/usr/local/bin"
-                            className="h-8 text-xs bg-content1 dark:bg-content1/40 border-divider pr-8"
+                            className="h-8 text-xs bg-content1 dark:bg-content1/40 border-divider pr-8 input-row-delete"
                             disabled={!isServiceDataActive}
                         />
                         {isServiceDataActive && (

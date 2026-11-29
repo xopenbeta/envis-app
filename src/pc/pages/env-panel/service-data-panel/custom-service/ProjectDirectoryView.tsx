@@ -33,6 +33,17 @@ export function ProjectDirectoryView({ selectedEnvironmentId, serviceData, statu
     const [isAdvancedOpen, setIsAdvancedOpen] = useState(false)
     const isServiceDataActive = status === ServiceDataStatus.Active
 
+    // 与后端 custom_commands.rs 中实际调用的命令保持一致，用于 tooltip 提示
+    const isWindows = typeof navigator !== 'undefined' && navigator.userAgent.includes('Windows')
+    const isMac = typeof navigator !== 'undefined' && navigator.userAgent.includes('Mac')
+    const vscodeCommand = isMac ? 'open -a "Visual Studio Code"' : 'code'
+    const folderCommand = isWindows ? 'explorer' : isMac ? 'open' : 'xdg-open'
+    const terminalCommand = isWindows
+        ? 'start cmd /K "cd /d <path>"'
+        : isMac
+            ? 'osascript → Terminal.app'
+            : 'x-terminal-emulator -e bash'
+
     // 最后一次成功落盘的状态：作后端差分的旧值，也用于识别 store 回显
     const lastSavedRef = useRef<ChdirState>({ enabled: false, path: '' })
 
@@ -141,7 +152,7 @@ export function ProjectDirectoryView({ selectedEnvironmentId, serviceData, statu
     }
 
     return (
-        <TooltipProvider>
+        <TooltipProvider delayDuration={0}>
             <div className="p-3 rounded-xl border border-divider bg-content1">
                 {/* 项目目录标题 */}
                 <div className="flex items-start justify-between gap-2 mb-2">
@@ -168,8 +179,8 @@ export function ProjectDirectoryView({ selectedEnvironmentId, serviceData, statu
                     />
                 </div>
 
-                {/* 快速打开按钮组 */}
-                <div className="flex items-center gap-2 mb-3">
+                {/* 快速打开按钮组：名称 + 图标，hover 立即提示实际执行的命令 */}
+                <div className="flex flex-wrap items-center gap-2 mb-3">
                     <Tooltip>
                         <TooltipTrigger asChild>
                             <Button
@@ -178,12 +189,16 @@ export function ProjectDirectoryView({ selectedEnvironmentId, serviceData, statu
                                 onClick={handleOpenVSCode}
                                 disabled={!path.trim() || !isServiceDataActive}
                                 aria-label={t('custom_service.open_vscode_title')}
-                                className="h-8 w-8 p-0"
+                                title={t('custom_service.open_vscode_title')}
+                                className="h-8 px-2 gap-1.5 text-xs"
                             >
                                 <Code2 className="h-4 w-4" />
+                                <span>{t('custom_service.open_vscode_short')}</span>
                             </Button>
                         </TooltipTrigger>
-                        <TooltipContent>{t('custom_service.open_vscode_title')}</TooltipContent>
+                        <TooltipContent>
+                            <p className="text-xs">{t('custom_service.open_with_command', { command: vscodeCommand })}</p>
+                        </TooltipContent>
                     </Tooltip>
 
                     <Tooltip>
@@ -194,12 +209,16 @@ export function ProjectDirectoryView({ selectedEnvironmentId, serviceData, statu
                                 onClick={handleOpenFolder}
                                 disabled={!path.trim() || !isServiceDataActive}
                                 aria-label={t('custom_service.open_folder_title')}
-                                className="h-8 w-8 p-0"
+                                title={t('custom_service.open_folder_title')}
+                                className="h-8 px-2 gap-1.5 text-xs"
                             >
                                 <FolderOpen className="h-4 w-4" />
+                                <span>{t('custom_service.open_folder_short')}</span>
                             </Button>
                         </TooltipTrigger>
-                        <TooltipContent>{t('custom_service.open_folder_title')}</TooltipContent>
+                        <TooltipContent>
+                            <p className="text-xs">{t('custom_service.open_with_command', { command: folderCommand })}</p>
+                        </TooltipContent>
                     </Tooltip>
 
                     <Tooltip>
@@ -210,12 +229,16 @@ export function ProjectDirectoryView({ selectedEnvironmentId, serviceData, statu
                                 onClick={handleOpenTerminal}
                                 disabled={!path.trim() || !isServiceDataActive}
                                 aria-label={t('custom_service.open_terminal_title')}
-                                className="h-8 w-8 p-0"
+                                title={t('custom_service.open_terminal_title')}
+                                className="h-8 px-2 gap-1.5 text-xs"
                             >
                                 <Terminal className="h-4 w-4" />
+                                <span>{t('custom_service.open_terminal_short')}</span>
                             </Button>
                         </TooltipTrigger>
-                        <TooltipContent>{t('custom_service.open_terminal_title')}</TooltipContent>
+                        <TooltipContent>
+                            <p className="text-xs">{t('custom_service.open_with_command', { command: terminalCommand })}</p>
+                        </TooltipContent>
                     </Tooltip>
                 </div>
 

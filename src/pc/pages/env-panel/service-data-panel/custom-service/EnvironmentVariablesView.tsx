@@ -158,7 +158,7 @@ export function EnvironmentVariablesView({
                             value={envVar.key}
                             onChange={(e) => updateEnvVarKey(index, e.target.value)}
                             placeholder={t('custom_service.env_var_key_placeholder')}
-                            className="flex-1 min-w-0 h-8 text-xs bg-content1 dark:bg-content1/40 border-divider"
+                            className="w-1/3 h-8 text-xs bg-content1 dark:bg-content1/40 border-divider"
                             disabled={!isServiceDataActive}
                         />
                         <span className="text-muted-foreground shrink-0">=</span>
@@ -167,7 +167,7 @@ export function EnvironmentVariablesView({
                                 value={envVar.value}
                                 onChange={(e) => updateEnvVarValue(index, e.target.value)}
                                 placeholder={t('custom_service.env_var_value_placeholder')}
-                                className="h-8 text-xs bg-content1 dark:bg-content1/40 border-divider pr-8"
+                                className="h-8 text-xs bg-content1 dark:bg-content1/40 border-divider pr-8 input-row-delete"
                                 disabled={!isServiceDataActive}
                             />
                             {isServiceDataActive && (

@@ -224,6 +224,7 @@ pub fn run(ctx: tauri::Context<tauri::Wry>) {
             get_nginx_download_progress,
             // Nginx 配置命令
             get_nginx_config,
+            validate_nginx_config,
             // Nginx 控制命令
             start_nginx_service,
             stop_nginx_service,
