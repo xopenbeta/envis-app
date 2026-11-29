@@ -1453,7 +1453,19 @@
     "validate_ok": "配置校验通过",
     "validate_failed": "配置校验失败",
     "service_not_active": "服务未激活",
-    "service_not_active_hint": "请先激活 Apache 服务"
+    "service_not_active_hint": "请先激活 Apache 服务",
+    "select_config_file": "选择配置文件",
+    "config_source": "配置源码",
+    "access_log": "访问日志",
+    "server_count": "服务器数量",
+    "server_list": "服务器列表",
+    "domain_label": "域名",
+    "root_label": "根目录",
+    "main_server": "主服务器",
+    "listen_label": "端口",
+    "no_server_config": "未检测到服务器配置",
+    "no_config_content": "暂无配置内容",
+    "validate_failed_detail": "配置校验失败：{{message}}"
   },
   "custom_service": {
     "path_config_label": "路径配置",

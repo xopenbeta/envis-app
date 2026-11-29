@@ -1453,7 +1453,19 @@
     "validate_ok": "Configuration is valid",
     "validate_failed": "Configuration validation failed",
     "service_not_active": "Service not activated",
-    "service_not_active_hint": "Please activate Apache service first"
+    "service_not_active_hint": "Please activate Apache service first",
+    "select_config_file": "Select config file",
+    "config_source": "Configuration Source",
+    "access_log": "Access Log",
+    "server_count": "Servers",
+    "server_list": "Server List",
+    "domain_label": "Domain",
+    "root_label": "Root",
+    "main_server": "Main server",
+    "listen_label": "Port",
+    "no_server_config": "No server configuration detected",
+    "no_config_content": "No configuration content",
+    "validate_failed_detail": "Configuration is invalid: {{message}}"
   },
   "custom_service": {
     "path_config_label": "Path Configuration",
