@@ -12,7 +12,6 @@ import { toast } from 'sonner'
 import { Code2, FolderOpen, Terminal, ChevronDown } from 'lucide-react'
 import { ipcOpenProjectInVSCode, ipcOpenFolderInFinder, ipcOpenTerminalInFolder } from '@/ipc/services/custom'
 import { useTranslation } from 'react-i18next'
-import { SaveStatus } from './ConfigRowParts'
 
 interface ProjectDirectoryViewProps {
     selectedEnvironmentId: string
@@ -91,7 +90,7 @@ export function ProjectDirectoryView({ selectedEnvironmentId, serviceData, statu
         return true
     }, [selectedEnvironmentId, serviceData, applyServiceMetadata, updateCustomServiceChdir, t])
 
-    const { schedule, flush, isSaving, justSaved } = useAutoSave(save)
+    const { schedule, flush } = useAutoSave(save)
 
     // 路径改动后延迟生效
     const handlePathChange = (value: string) => {
@@ -155,18 +154,17 @@ export function ProjectDirectoryView({ selectedEnvironmentId, serviceData, statu
         <TooltipProvider delayDuration={0}>
             <div className="p-3 rounded-xl border border-divider bg-content1">
                 {/* 项目目录标题 */}
-                <div className="flex items-start justify-between gap-2 mb-2">
+                <div className="mb-2">
                     <Label className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
                         {t('custom_service.project_dir_label')}
                     </Label>
-                    <SaveStatus isSaving={isSaving} justSaved={justSaved} />
                 </div>
-                <p className="text-[10px] text-muted-foreground mb-3">
+                <p className="text-[10px] text-muted-foreground">
                     {t('custom_service.project_dir_desc')}
                 </p>
 
                 {/* 输入框：改动后自动生效，回车立即生效 */}
-                <div className="mb-3">
+                <div className="mb-3 mt-1">
                     <Input
                         value={path}
                         onChange={(e) => handlePathChange(e.target.value)}
@@ -260,7 +258,7 @@ export function ProjectDirectoryView({ selectedEnvironmentId, serviceData, statu
                                 <Label className="text-xs font-medium text-foreground">
                                     {t('custom_service.auto_chdir_label')}
                                 </Label>
-                                <p className="text-[10px] text-muted-foreground mt-0.5">
+                                <p className="text-[10px] text-muted-foreground">
                                     {t('custom_service.auto_chdir_desc')}
                                 </p>
                             </div>

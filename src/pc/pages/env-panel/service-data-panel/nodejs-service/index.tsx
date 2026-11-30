@@ -215,7 +215,7 @@ function NodeServiceCard({ serviceData, selectedEnvironmentId }: NodeServiceCard
     }, [selectedEnvironmentId, serviceData, selectedServiceDatas, setNpmRegistry, setConfigPrefix, setPnpmHome, updateServiceData, t])
 
     // 防抖 600ms + 串行保存：连续输入只会落盘一次，保存期间的新输入会在完成后补发
-    const { schedule, flush, isSaving, justSaved } = useAutoSave<NodeSettings>(saveSettings, 600)
+    const { schedule, flush } = useAutoSave<NodeSettings>(saveSettings, 600)
 
     /** 输入时更新本地状态，并安排一次防抖保存 */
     const scheduleSettings = (patch: Partial<NodeSettings>) => {
@@ -295,20 +295,6 @@ function NodeServiceCard({ serviceData, selectedEnvironmentId }: NodeServiceCard
             )}
 
             <div className="w-full p-3 space-y-3 rounded-xl border border-divider bg-content1">
-                {/* 自动保存状态：保存中 / 刚保存成功 */}
-                <div className="flex items-center justify-end h-4 -mb-2">
-                    {isSaving ? (
-                        <span className="inline-flex items-center gap-1 text-[10px] text-muted-foreground">
-                            <Loader2 className="h-3 w-3 animate-spin" />
-                            {t('node_service.saving')}
-                        </span>
-                    ) : justSaved ? (
-                        <span className="inline-flex items-center gap-1 text-[10px] text-muted-foreground">
-                            <Check className="h-3 w-3" />
-                            {t('node_service.saved')}
-                        </span>
-                    ) : null}
-                </div>
 
                 {/* Registry Configuration */}
                 <div>
@@ -328,10 +314,10 @@ function NodeServiceCard({ serviceData, selectedEnvironmentId }: NodeServiceCard
                             </TooltipContent>
                         </Tooltip>
                     </TooltipProvider>
-                    <p className="text-[10px] text-muted-foreground dark:text-muted-foreground mt-1 mb-2">
+                    <p className="text-[10px] text-muted-foreground dark:text-muted-foreground">
                         {t('node_service.registry_tooltip')}
                     </p>
-                    <div className="flex items-center space-x-2">
+                    <div className="flex items-center space-x-2 mt-1">
                         <Input
                             value={registry}
                             onChange={(e) => {
@@ -388,10 +374,10 @@ function NodeServiceCard({ serviceData, selectedEnvironmentId }: NodeServiceCard
                             </TooltipContent>
                         </Tooltip>
                     </TooltipProvider>
-                    <p className="text-[10px] text-muted-foreground dark:text-muted-foreground mt-1 mb-2">
+                    <p className="text-[10px] text-muted-foreground dark:text-muted-foreground">
                         {t('node_service.prefix_tooltip')}
                     </p>
-                    <div className="flex items-center space-x-2">
+                    <div className="flex items-center space-x-2 mt-1">
                         <div className="relative flex-1 min-w-0">
                             <Input
                                 value={prefix}
@@ -437,10 +423,10 @@ function NodeServiceCard({ serviceData, selectedEnvironmentId }: NodeServiceCard
                             </TooltipContent>
                         </Tooltip>
                     </TooltipProvider>
-                    <p className="text-[10px] text-muted-foreground dark:text-muted-foreground mt-1 mb-2">
+                    <p className="text-[10px] text-muted-foreground dark:text-muted-foreground">
                         {t('node_service.pnpm_home_tooltip')}
                     </p>
-                    <div className="flex items-center space-x-2">
+                    <div className="flex items-center space-x-2 mt-1">
                         <div className="relative flex-1 min-w-0">
                             <Input
                                 value={pnpmHome}

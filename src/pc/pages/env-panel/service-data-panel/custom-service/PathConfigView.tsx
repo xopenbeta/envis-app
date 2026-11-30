@@ -9,7 +9,7 @@ import { useCustomService } from '@/hooks/services/custom'
 import { useAutoSave } from '@/hooks/useAutoSave'
 import { toast } from 'sonner'
 import { Trans, useTranslation } from 'react-i18next'
-import { RowDelete, SaveStatus } from './ConfigRowParts'
+import { RowDelete } from './RowDelete'
 
 interface PathConfigViewProps {
     selectedEnvironmentId: string
@@ -66,7 +66,7 @@ export function PathConfigView({
         return true
     }, [selectedEnvironmentId, serviceData, applyServiceMetadata, updateCustomServicePaths, toStored, t])
 
-    const { schedule, isSaving, justSaved } = useAutoSave(save)
+    const { schedule } = useAutoSave(save)
 
     const addPath = () => setPaths(prev => [...prev, ''])
 
@@ -84,7 +84,7 @@ export function PathConfigView({
 
     return (
         <div className="p-3 rounded-xl border border-divider bg-content1">
-            <div className="flex items-start justify-between gap-2 mb-2">
+            <div className="mb-2">
                 <div className="min-w-0">
                     <TooltipProvider>
                         <Tooltip>
@@ -131,16 +131,15 @@ export function PathConfigView({
                             </TooltipContent>
                         </Tooltip>
                     </TooltipProvider>
-                    <p className="text-[10px] text-muted-foreground mt-0.5">
+                    <p className="text-[10px] text-muted-foreground">
                         {t('custom_service.path_config_desc')}
                     </p>
                 </div>
-                <SaveStatus isSaving={isSaving} justSaved={justSaved} />
             </div>
 
             <div className="space-y-2">
                 {paths.map((path, index) => (
-                    <div key={index} className="group relative flex items-center">
+                    <div key={index} className="relative flex items-center">
                         <Input
                             value={path}
                             onChange={(e) => updatePath(index, e.target.value)}

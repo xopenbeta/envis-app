@@ -23,7 +23,7 @@ export function CustomService({ serviceData, selectedEnvironment }: CustomServic
     })
     
     return (
-        <div className="w-full p-3 space-y-4">
+        <div className="w-full p-3 space-y-3">
             {/* Path Configuration */}
             <PathConfigView
                 selectedEnvironmentId={selectedEnvironment.id}

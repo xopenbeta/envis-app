@@ -9,7 +9,7 @@ import { useCustomService } from '@/hooks/services/custom'
 import { useAutoSave } from '@/hooks/useAutoSave'
 import { toast } from 'sonner'
 import { Trans, useTranslation } from 'react-i18next'
-import { RowDelete, SaveStatus } from './ConfigRowParts'
+import { RowDelete } from './RowDelete'
 
 interface EnvironmentVariable {
     key: string
@@ -74,7 +74,7 @@ export function EnvironmentVariablesView({
         return true
     }, [selectedEnvironmentId, serviceData, applyServiceMetadata, updateCustomServiceEnvVars, toStored, t])
 
-    const { schedule, isSaving, justSaved } = useAutoSave(save)
+    const { schedule } = useAutoSave(save)
 
     const addEnvVar = () => setEnvVars(prev => [...prev, { key: '', value: '' }])
 
@@ -97,7 +97,7 @@ export function EnvironmentVariablesView({
 
     return (
         <div className="p-3 rounded-xl border border-divider bg-content1">
-            <div className="flex items-start justify-between gap-2 mb-2">
+            <div className="mb-2">
                 <div className="min-w-0">
                     <TooltipProvider>
                         <Tooltip>
@@ -144,16 +144,15 @@ export function EnvironmentVariablesView({
                             </TooltipContent>
                         </Tooltip>
                     </TooltipProvider>
-                    <p className="text-[10px] text-muted-foreground mt-0.5">
+                    <p className="text-[10px] text-muted-foreground">
                         {t('custom_service.env_var_config_desc')}
                     </p>
                 </div>
-                <SaveStatus isSaving={isSaving} justSaved={justSaved} />
             </div>
 
             <div className="space-y-3">
                 {envVars.map((envVar, index) => (
-                    <div key={index} className="group flex items-center gap-2">
+                    <div key={index} className="flex items-center gap-2">
                         <Input
                             value={envVar.key}
                             onChange={(e) => updateEnvVarKey(index, e.target.value)}

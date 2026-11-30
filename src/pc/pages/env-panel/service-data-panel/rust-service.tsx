@@ -83,10 +83,10 @@ function RustServiceCard({ serviceData, selectedEnvironmentId }: RustServiceCard
                             </Tooltip>
                         </TooltipProvider>
                     </div>
-                    <p className="text-[10px] text-muted-foreground dark:text-muted-foreground mt-1 mb-2">
+                    <p className="text-[10px] text-muted-foreground dark:text-muted-foreground">
                         {t('rust_service.rust_home_desc')}
                     </p>
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-2 mt-1">
                         <Input
                             value={rustHome}
                             readOnly
@@ -126,10 +126,10 @@ function RustServiceCard({ serviceData, selectedEnvironmentId }: RustServiceCard
                             </Tooltip>
                         </TooltipProvider>
                     </div>
-                    <p className="text-[10px] text-muted-foreground dark:text-muted-foreground mt-1 mb-2">
+                    <p className="text-[10px] text-muted-foreground dark:text-muted-foreground">
                         {t('rust_service.cargo_home_desc')}
                     </p>
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-2 mt-1">
                         <Input
                             value={cargoHome}
                             onChange={(e) => setCargoHomeState(e.target.value)}

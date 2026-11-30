@@ -586,7 +586,7 @@ function JavaServiceCard({ serviceData, selectedEnvironmentId }: JavaServiceCard
                                 {t('java_service.java_home_label')}
                             </Label>
                         </div>
-                        <p className="text-[10px] text-muted-foreground dark:text-muted-foreground mb-2">
+                        <p className="text-[10px] text-muted-foreground dark:text-muted-foreground">
                             {t('java_service.java_home_desc')}
                         </p>
                         <Input
@@ -594,7 +594,7 @@ function JavaServiceCard({ serviceData, selectedEnvironmentId }: JavaServiceCard
                             readOnly
                             placeholder="/path/to/java/home"
                             disabled
-                            className="text-xs h-8 bg-content1 dark:bg-content1/40 border-divider"
+                            className="text-xs h-8 bg-content1 dark:bg-content1/40 border-divider mt-1"
                         />
                     </div>
 
@@ -603,10 +603,10 @@ function JavaServiceCard({ serviceData, selectedEnvironmentId }: JavaServiceCard
                         <div className="flex items-center justify-between mb-1">
                         <Label className="text-xs font-medium text-foreground">{t('java_service.java_opts_label')}</Label>
                         </div>
-                        <p className="text-[10px] text-muted-foreground dark:text-muted-foreground mb-2">
+                        <p className="text-[10px] text-muted-foreground dark:text-muted-foreground">
                             {t('java_service.java_opts_desc')}
                         </p>
-                        <div className="flex items-center gap-2">
+                        <div className="flex items-center gap-2 mt-1">
                             <Input
                                 value={javaOpts}
                                 onChange={(e) => setJavaOptsState(e.target.value)}
@@ -770,7 +770,7 @@ function JavaServiceCard({ serviceData, selectedEnvironmentId }: JavaServiceCard
                                         </Tooltip>
                                     </TooltipProvider>
                                 </div>
-                                <p className="text-[10px] text-muted-foreground dark:text-muted-foreground mt-1 mb-2">
+                                <p className="text-[10px] text-muted-foreground dark:text-muted-foreground">
                                     {t('java_service.maven_home_desc')}
                                 </p>
 
@@ -779,7 +779,7 @@ function JavaServiceCard({ serviceData, selectedEnvironmentId }: JavaServiceCard
                                     readOnly
                                     placeholder={t('java_service.maven_home_placeholder')}
                                     disabled
-                                    className="text-xs h-8 bg-content1 dark:bg-content1/40 border-divider"
+                                    className="text-xs h-8 bg-content1 dark:bg-content1/40 border-divider mt-1"
                                 />
                             </div>
 
@@ -799,11 +799,11 @@ function JavaServiceCard({ serviceData, selectedEnvironmentId }: JavaServiceCard
                                         </Tooltip>
                                     </TooltipProvider>
                                 </div>
-                                <p className="text-[10px] text-muted-foreground dark:text-muted-foreground mt-1 mb-2">
+                                <p className="text-[10px] text-muted-foreground dark:text-muted-foreground">
                                     {t('java_service.maven_repo_desc')}
                                 </p>
 
-                                <div className="flex items-center gap-2">
+                                <div className="flex items-center gap-2 mt-1">
                                     <Input
                                         value={mavenRepository}
                                         onChange={(e) => setMavenRepositoryState(e.target.value)}
@@ -872,10 +872,10 @@ function JavaServiceCard({ serviceData, selectedEnvironmentId }: JavaServiceCard
                                         </Tooltip>
                                     </TooltipProvider>
                                 </div>
-                                <p className="text-[10px] text-muted-foreground dark:text-muted-foreground mt-1 mb-2">
+                                <p className="text-[10px] text-muted-foreground dark:text-muted-foreground">
                                     {t('java_service.maven_local_repo_desc')}
                                 </p>
-                                <div className="flex items-center gap-2">
+                                <div className="flex items-center gap-2 mt-1">
                                     <Input
                                         value={mavenLocalRepo}
                                         onChange={(e) => setMavenLocalRepoState(e.target.value)}
@@ -968,10 +968,10 @@ function JavaServiceCard({ serviceData, selectedEnvironmentId }: JavaServiceCard
                                         </Tooltip>
                                     </TooltipProvider>
                                 </div>
-                                <p className="text-[10px] text-muted-foreground dark:text-muted-foreground mt-1 mb-2">
+                                <p className="text-[10px] text-muted-foreground dark:text-muted-foreground">
                                     {t('java_service.gradle_home_desc')}
                                 </p>
-                                <div className="flex items-center gap-2">
+                                <div className="flex items-center gap-2 mt-1">
                                     <Input
                                         value={gradleHome}
                                         onChange={(e) => setGradleHomeState(e.target.value)}
@@ -1014,10 +1014,10 @@ function JavaServiceCard({ serviceData, selectedEnvironmentId }: JavaServiceCard
                                         </Tooltip>
                                     </TooltipProvider>
                                 </div>
-                                <p className="text-[10px] text-muted-foreground dark:text-muted-foreground mt-1 mb-2">
+                                <p className="text-[10px] text-muted-foreground dark:text-muted-foreground">
                                     {t('java_service.gradle_user_home_desc')}
                                 </p>
-                                <div className="flex items-center gap-2">
+                                <div className="flex items-center gap-2 mt-1">
                                     <Input
                                         value={gradleUserHome}
                                         onChange={(e) => setGradleUserHomeState(e.target.value)}

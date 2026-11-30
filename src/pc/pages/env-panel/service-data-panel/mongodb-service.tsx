@@ -1279,6 +1279,7 @@ export function MongoDBService({ serviceData }: MongoDBServiceProps) {
               {/* 数据目录 */}
               <div className="pt-2 border-t border-divider">
                 <Label className="text-xs font-medium text-foreground">{t('mongodb.data_dir')}</Label>
+                <p className="text-[10px] text-muted-foreground">{t('mongodb.from_config_file')}</p>
                 <div className="flex items-center gap-2 mt-1">
                   <Input
                     value={mongoConfig?.dataPath || t('mongodb.not_configured')}
@@ -1319,6 +1320,7 @@ export function MongoDBService({ serviceData }: MongoDBServiceProps) {
               {/* 日志路径 */}
               <div>
                 <Label className="text-xs font-medium text-foreground">{t('mongodb.log_file')}</Label>
+                <p className="text-[10px] text-muted-foreground">{t('mongodb.from_config_file')}</p>
                 <div className="flex items-center gap-2 mt-1">
                   <Input
                     value={mongoConfig?.logPath || t('mongodb.not_configured')}
@@ -1360,18 +1362,20 @@ export function MongoDBService({ serviceData }: MongoDBServiceProps) {
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <Label className="text-xs font-medium text-foreground">{t('mongodb.host')}</Label>
+                  <p className="text-[10px] text-muted-foreground">{t('mongodb.from_config_file')}</p>
                   <Input
                     value={mongoConfig?.bindIp || 'localhost'}
                     readOnly
-                    className="text-xs h-8 mt-1 bg-content2 cursor-not-allowed border-divider"
+                    className="text-xs h-8 bg-content2 cursor-not-allowed border-divider mt-1"
                   />
                 </div>
                 <div>
                   <Label className="text-xs font-medium text-foreground">{t('mongodb.port_readonly')}</Label>
+                  <p className="text-[10px] text-muted-foreground">{t('mongodb.from_config_file')}</p>
                   <Input
                     value={mongoConfig?.port || 27017}
                     readOnly
-                    className="text-xs h-8 mt-1 bg-content2 cursor-not-allowed border-divider"
+                    className="text-xs h-8 bg-content2 cursor-not-allowed border-divider mt-1"
                   />
                 </div>
               </div>
