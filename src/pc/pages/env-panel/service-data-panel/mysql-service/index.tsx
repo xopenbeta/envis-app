@@ -1163,12 +1163,12 @@ export function MySQLService({ serviceData }: MySQLServiceProps) {
               {/* 配置文件路径 */}
               <div>
                 <Label className="text-xs font-medium text-foreground">{t('mysql_service.config_file_label')}</Label>
-                <div className="flex items-center gap-2 mt-1">
+                <div className="flex items-center gap-2 mt-2">
                   <Input
                     value={configPath}
                     readOnly
                     placeholder={t('mysql_service.config_path_placeholder')}
-                    className="flex-1 h-8 text-xs bg-content2 cursor-not-allowed border-divider"
+                    className="flex-1 h-8 text-xs bg-content2 border-divider"
                   />
                   <Button
                     size="sm"
@@ -1187,12 +1187,12 @@ export function MySQLService({ serviceData }: MySQLServiceProps) {
               {/* 数据目录 */}
               <div className="pt-2 border-t border-divider">
                 <Label className="text-xs font-medium text-foreground">{t('mysql_service.data_dir_label')}</Label>
-                <div className="flex items-center gap-2 mt-1">
+                <div className="flex items-center gap-2 mt-2">
                   <Input
                     value={mysqlConfig?.dataPath || t('mysql_service.not_configured')}
                     readOnly
                     className={cn(
-                      "flex-1 h-8 text-xs bg-content2 cursor-not-allowed border-divider",
+                      "flex-1 h-8 text-xs bg-content2 border-divider",
                       !mysqlConfig?.dataPath && "text-muted-foreground"
                     )}
                   />
@@ -1213,12 +1213,12 @@ export function MySQLService({ serviceData }: MySQLServiceProps) {
               {/* 日志文件 */}
               <div>
                 <Label className="text-xs font-medium text-foreground">{t('mysql_service.log_file_label')}</Label>
-                <div className="flex items-center gap-2 mt-1">
+                <div className="flex items-center gap-2 mt-2">
                   <Input
                     value={mysqlConfig?.logPath || t('mysql_service.not_configured')}
                     readOnly
                     className={cn(
-                      "flex-1 h-8 text-xs bg-content2 cursor-not-allowed border-divider",
+                      "flex-1 h-8 text-xs bg-content2 border-divider",
                       !mysqlConfig?.logPath && "text-muted-foreground"
                     )}
                   />
@@ -1243,7 +1243,7 @@ export function MySQLService({ serviceData }: MySQLServiceProps) {
                   <Input
                     value={mysqlConfig?.bindIp || t('mysql_service.not_configured')}
                     readOnly
-                    className="text-xs h-8 mt-1 bg-content2 cursor-not-allowed border-divider"
+                    className="text-xs h-8 mt-2 bg-content2 border-divider"
                   />
                 </div>
                 <div>
@@ -1251,7 +1251,7 @@ export function MySQLService({ serviceData }: MySQLServiceProps) {
                   <Input
                     value={mysqlConfig?.port ?? t('mysql_service.not_configured')}
                     readOnly
-                    className="text-xs h-8 mt-1 bg-content2 cursor-not-allowed border-divider"
+                    className="text-xs h-8 mt-2 bg-content2 border-divider"
                   />
                 </div>
               </div>
@@ -1259,12 +1259,12 @@ export function MySQLService({ serviceData }: MySQLServiceProps) {
               {/* Root 密码 */}
               <div className="pt-2 border-t border-divider">
                 <Label className="text-xs font-medium text-foreground">{t('mysql_service.root_password_label')}</Label>
-                <div className="relative mt-1">
+                <div className="relative mt-2">
                   <Input
                     type={showPassword ? 'text' : 'password'}
                     value={serviceData.metadata?.['MYSQL_ROOT_PASSWORD'] || t('mysql_service.not_set')}
                     readOnly
-                    className="h-8 text-xs bg-content2 cursor-not-allowed pr-10 border-divider"
+                    className="h-8 text-xs bg-content2 pr-10 border-divider"
                   />
                   <Button
                     size="sm"

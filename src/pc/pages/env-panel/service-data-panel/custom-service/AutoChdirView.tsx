@@ -126,7 +126,7 @@ export function AutoChdirView({ selectedEnvironmentId, serviceData }: AutoChdirV
                     <Label className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
                         {t('custom_service.auto_chdir_label')}
                     </Label>
-                    <p className="text-[10px] text-muted-foreground mt-0.5">
+                    <p className="text-[10px] text-muted-foreground">
                         {t('custom_service.auto_chdir_desc')}
                     </p>
                 </div>

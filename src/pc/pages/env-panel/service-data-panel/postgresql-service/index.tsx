@@ -917,12 +917,12 @@ export function PostgreSQLService({ serviceData }: PostgreSQLServiceProps) {
             <div className="space-y-4">
               <div>
                 <Label className="text-xs font-medium text-foreground">{t('postgresql_service.config_file_label')}</Label>
-                <div className="flex items-center gap-2 mt-1">
+                <div className="flex items-center gap-2 mt-2">
                   <Input
                     value={configPath}
                     readOnly
                     placeholder={t('postgresql_service.config_path_placeholder')}
-                    className="flex-1 h-8 text-xs bg-content2 cursor-not-allowed border-divider"
+                    className="flex-1 h-8 text-xs bg-content2 border-divider"
                   />
                   <Button
                     size="sm"
@@ -940,12 +940,12 @@ export function PostgreSQLService({ serviceData }: PostgreSQLServiceProps) {
 
               <div className="pt-2 border-t border-divider">
                 <Label className="text-xs font-medium text-foreground">{t('postgresql_service.data_dir_label')}</Label>
-                <div className="flex items-center gap-2 mt-1">
+                <div className="flex items-center gap-2 mt-2">
                   <Input
                     value={postgresqlConfig?.dataPath || t('postgresql_service.not_configured')}
                     readOnly
                     className={cn(
-                      'flex-1 h-8 text-xs bg-content2 cursor-not-allowed border-divider',
+                      'flex-1 h-8 text-xs bg-content2 border-divider',
                       !postgresqlConfig?.dataPath && 'text-muted-foreground'
                     )}
                   />
@@ -965,12 +965,12 @@ export function PostgreSQLService({ serviceData }: PostgreSQLServiceProps) {
 
               <div>
                 <Label className="text-xs font-medium text-foreground">{t('postgresql_service.log_file_label')}</Label>
-                <div className="flex items-center gap-2 mt-1">
+                <div className="flex items-center gap-2 mt-2">
                   <Input
                     value={postgresqlConfig?.logPath || t('postgresql_service.not_configured')}
                     readOnly
                     className={cn(
-                      'flex-1 h-8 text-xs bg-content2 cursor-not-allowed border-divider',
+                      'flex-1 h-8 text-xs bg-content2 border-divider',
                       !postgresqlConfig?.logPath && 'text-muted-foreground'
                     )}
                   />
@@ -994,7 +994,7 @@ export function PostgreSQLService({ serviceData }: PostgreSQLServiceProps) {
                   <Input
                     value={postgresqlConfig?.bindIp || t('postgresql_service.not_configured')}
                     readOnly
-                    className="text-xs h-8 mt-1 bg-content2 cursor-not-allowed border-divider"
+                    className="text-xs h-8 mt-2 bg-content2 border-divider"
                   />
                 </div>
                 <div>
@@ -1002,7 +1002,7 @@ export function PostgreSQLService({ serviceData }: PostgreSQLServiceProps) {
                   <Input
                     value={postgresqlConfig?.port ?? t('postgresql_service.not_configured')}
                     readOnly
-                    className="text-xs h-8 mt-1 bg-content2 cursor-not-allowed border-divider"
+                    className="text-xs h-8 mt-2 bg-content2 border-divider"
                   />
                 </div>
               </div>

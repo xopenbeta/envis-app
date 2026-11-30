@@ -337,7 +337,7 @@ export function RedisService({ serviceData }: RedisServiceProps) {
         <div className="grid grid-cols-1 gap-3 text-xs">
           <div>
             <Label className="text-xs font-medium text-foreground">{t('redis_service.config_file_label')}</Label>
-            <div className="flex items-center gap-2 mt-1">
+            <div className="flex items-center gap-2 mt-2">
               <Input
                 value={editConfigPath}
                 onChange={(e) => setEditConfigPath(e.target.value)}
@@ -381,7 +381,7 @@ export function RedisService({ serviceData }: RedisServiceProps) {
           <div className="pt-2 border-t border-divider space-y-3">
             <div>
               <Label className="text-xs font-medium text-foreground">{t('redis_service.log_file_label')}</Label>
-              <div className="flex items-center gap-2 mt-1">
+              <div className="flex items-center gap-2 mt-2">
                 <Input
                   value={runtimeConfig.logPath}
                   disabled
@@ -402,7 +402,7 @@ export function RedisService({ serviceData }: RedisServiceProps) {
             </div>
             <div>
               <Label className="text-xs font-medium text-foreground">{t('redis_service.data_dir_label')}</Label>
-              <div className="flex items-center gap-2 mt-1">
+              <div className="flex items-center gap-2 mt-2">
                 <Input
                   value={runtimeConfig.dataPath}
                   disabled
@@ -424,7 +424,7 @@ export function RedisService({ serviceData }: RedisServiceProps) {
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <Label className="text-xs font-medium text-foreground">{t('redis_service.bind_address_label')}</Label>
-                <div className="mt-1">
+                <div className="mt-2">
                   <Input
                     value={runtimeConfig.bindIp}
                     disabled
@@ -434,7 +434,7 @@ export function RedisService({ serviceData }: RedisServiceProps) {
               </div>
               <div>
                 <Label className="text-xs font-medium text-foreground">{t('redis_service.port_label')}</Label>
-                <div className="mt-1">
+                <div className="mt-2">
                   <Input
                     value={String(runtimeConfig.port)}
                     disabled
@@ -497,15 +497,15 @@ export function RedisService({ serviceData }: RedisServiceProps) {
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-3">
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <Label>{t('redis_service.port_label')}</Label>
               <Input value={dialogData.port} onChange={(e) => setDialogData(prev => ({ ...prev, port: e.target.value }))} placeholder="6379" />
             </div>
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <Label>{t('redis_service.bind_address_label')}</Label>
               <Input value={dialogData.bindIp} onChange={(e) => setDialogData(prev => ({ ...prev, bindIp: e.target.value }))} placeholder="127.0.0.1" />
             </div>
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <Label>{t('redis_service.password_label')}</Label>
               <Input value={dialogData.password} onChange={(e) => setDialogData(prev => ({ ...prev, password: e.target.value }))} placeholder={t('redis_service.password_placeholder')} />
             </div>
@@ -545,15 +545,15 @@ export function RedisService({ serviceData }: RedisServiceProps) {
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-3">
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <Label>{t('redis_service.port_label')}</Label>
               <Input value={dialogData.port} onChange={(e) => setDialogData(prev => ({ ...prev, port: e.target.value }))} />
             </div>
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <Label>{t('redis_service.bind_address_label')}</Label>
               <Input value={dialogData.bindIp} onChange={(e) => setDialogData(prev => ({ ...prev, bindIp: e.target.value }))} />
             </div>
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <Label>{t('redis_service.password_label')}</Label>
               <Input value={dialogData.password} onChange={(e) => setDialogData(prev => ({ ...prev, password: e.target.value }))} />
             </div>

@@ -360,6 +360,7 @@ Select 内容区 / Popover / HoverCard / Tooltip / Toast / Command 弹层。
 | 正文 | `text-sm text-foreground` | 段落、说明 |
 | 次要文字 | `text-xs text-muted-foreground` | 描述、提示、时间 |
 | 表单标签 | `text-sm font-medium text-foreground` | 所有字段 Label |
+| 字段描述（desc） | `text-3xs text-muted-foreground`（紧贴标题，**不加任何 margin**） | 表单字段标题下方的一行说明 |
 | 表单值 / 等宽值 | `text-sm font-mono text-foreground` | 路径、命令、端口 |
 | 数据数字 | `text-sm tabular-nums` | 进度、进程数、内存 |
 | 对话框标题 | `text-lg font-semibold leading-none tracking-tight` | DialogTitle |
@@ -437,7 +438,7 @@ Select 内容区 / Popover / HoverCard / Tooltip / Toast / Command 弹层。
 | 面板内边距 | `p-4` |
 | 对话框内边距 | `p-6`，标题与内容 `gap-4` |
 | 表单字段纵向间距 | `space-y-4`；同一网段多字段用 `space-y-3` |
-| 表单 标签→控件 | `space-y-1.5` |
+| 表单 标签/描述→控件 | 控件行 `mt-1`（有描述）或 `mt-2`（无描述），**不用 `mb`**（见 §4.5） |
 | 表单行内 标签↔控件（横排） | `gap-4`，标签固定 `w-[100px]` 右对齐 |
 | 列表行内边距 | `px-2 py-1.5`（紧凑）～ `px-3 py-2`（常规） |
 | 列表行间距 | `space-y-1` 或 `space-y-0.5` |
@@ -463,6 +464,49 @@ Select 内容区 / Popover / HoverCard / Tooltip / Toast / Command 弹层。
 - 对话框宽度按内容定档：简单确认 `max-w-md`(448)、表单 `max-w-lg`(512)、
   复杂配置 `max-w-2xl`(672)、引导/向导 `max-w-3xl`(768)。**禁止 `w-[625px]` 这种魔数**。
 - 列表/表格中的 ID、哈希、路径必须 `truncate` + `title` 提示完整值。
+
+### 4.5 表单字段三件套：标题 / 描述 / 输入框
+
+表单字段由三件构成：`Label`（标题）、可选的 `<p>`（描述）、控件。间距**一律用 `mt`**，
+即「后一个元素自己往上让」，不在前一个元素上加 `mb`。
+
+| 情况 | 描述的 `mt` | 控件的 `mt` | 实际效果 |
+| --- | --- | --- | --- |
+| **有描述** | `0`（不写任何 margin） | `mt-1` | 标题与描述贴合；描述与控件 4px |
+| **无描述** | — | `mt-2` | 标题与控件 8px |
+
+```tsx
+// 有描述
+<Label className="text-xs font-medium text-foreground">{t('...')}</Label>
+<p className="text-3xs text-muted-foreground">{t('..._desc')}</p>
+<div className="flex items-center gap-2 mt-1">
+  <Input className="h-8 rounded-lg border-divider bg-content2 text-xs" />
+</div>
+
+// 无描述
+<Label className="text-xs font-medium text-foreground">{t('...')}</Label>
+<div className="flex items-center gap-2 mt-2">
+  <Input className="h-8 rounded-lg border-divider bg-content2 text-xs" />
+</div>
+```
+
+四条判定细则：
+
+1. **`mt` 加在控件那一行上。** 控件被 `<div className="flex items-center gap-2">` 包着，
+   就加在行容器；`<Input>` 直接跟在 Label 后面，就加在 Input 的 `className` 里；
+   写成 `className={cn(...)}` 的，把 `mt-2` 放进 `cn()` 的第一个字符串参数。
+2. **描述不写 margin。** 出现 `mt-0.5`、`mt-1 mb-2`、`mb-2` 都是历史写法，按上表改。
+3. **判断「有描述」看控件的上方**，不是下方。`Label → Input → 提示文字` 是「提示在控件下面」，
+   属于**无描述**，它与 Label 的间距由外层 `space-y-*` 提供。
+4. **不要重复给间距。** 同样一个 8px 可能来自控件自身 `mt-2`、外层 `space-y-2`、或更外层容器。
+   已经由 `space-y-2` 提供 8px 的字段**不要再加 `mt-2`**，否则变成 16px。
+   `space-y-1.5`（6px）不在允许档内，应统一到 `space-y-2`。
+
+> **为什么用 `mt` 而不是 `mb`**：间距绑定在控件上，无论它上面是标题还是描述都成立；
+> 用 `mb` 则要按「前面有没有描述」写两套值，字段被复制到别处时很容易漏掉。
+
+> **现状与迁移**：服务面板里大量字段描述目前写的是 `text-[10px]`（与 `text-3xs` 同为 10px），
+> 按 §14 的禁令应统一替换为 `text-3xs`。这是待办，不属于本轮改动。
 
 ---
 
@@ -550,6 +594,7 @@ Select 内容区 / Popover / HoverCard / Tooltip / Toast / Command 弹层。
 | **命中区** | 图标按钮 ≥ 28×28（`h-7 w-7`）；导航栏/工具栏的主操作 32×32（`h-8 w-8`） | 只给图标本身尺寸（16×16）的做法，hover 背景就只有 16px 见方，明显偏小 |
 | **图标尺寸** | 行内 14px（`h-3.5 w-3.5`）为下限；按钮与导航项默认 16px（`h-4 w-4`） | 12px 图标在密集界面里几乎看不清 |
 | **hover 填充** | 用 `content4`，不要在 `background`/`content1` 面上用 `content2`/`content3` | `content2`(96.5%) 压在 `background`(98%) 上只差 1.5 个明度点，hover 几乎看不见 |
+| **可见性** | 行内操作图标**常驻可见**，悬停只变色（如删除 `hover:text-danger`） | **禁止** `opacity-0 group-hover:opacity-100` 这类渐显：渐显等于隐藏——键盘用户永远看不到，鼠标用户要试探性划过才知道有操作 |
 | **按下反馈** | 用更深的填充（`active:bg-pressed`）或 `active:scale-95` | **禁止按下时变淡**（`active:text-muted-foreground/70`、`active:opacity-60`）——按下应该更强调，不是更弱 |
 
 **禁令：不要拿「某个参考设计里信息图标的浅灰处理」套到主操作上。**
@@ -680,7 +725,8 @@ destructive   danger        danger-fg   —                 删除/停止等不�
 | 填充 | `bg-content2`（**不是** `bg-background` —— 输入框是"控件"不是"面板"） |
 | 描边 | `border-divider`；聚焦时 `border-focus` **且** 有 `ring-2 ring-focus` |
 | 占位符 | `placeholder:text-muted-foreground` |
-| 禁用 | `disabled:opacity-50 disabled:cursor-not-allowed` |
+| 禁用 / 只读 | **灰底 `bg-content2` + 正常指针 + 不淡化**（`opacity-100`）。不用 `cursor-not-allowed`，不用 `disabled:opacity-50` |
+| 展示型值（不可编辑但需复制） | 用 `readOnly` 而不是 `disabled`：`readOnly` 可聚焦、可选中复制，`disabled` 在浏览器里**无法选中文本** |
 | 错误 | `border-danger` + 下方 `text-xs text-danger` 说明 |
 
 **聚焦必须有可见反馈。** 现状 `input.tsx` 聚焦时 `focus:border-divider` —— 和静止态
@@ -691,6 +737,16 @@ destructive   danger        danger-fg   —                 删除/停止等不�
 
 **密码/密钥字段**：必须带显示/隐藏切换（眼睛图标），
 且默认 `type="password"`。现有大量数据库密码字段缺这个。
+
+**不可编辑态的两种语义，不要混用**：
+
+| 语义 | 用法 | 为什么 |
+| --- | --- | --- |
+| 展示一个值（配置里的路径、端口、主机） | `readOnly` + `bg-content2` | 用户可以选中复制；这是 MongoDB / MySQL 配置区的做法 |
+| 临时不能改（初始化中、服务未启动） | `disabled` | 这类字段短暂不可交互，不承担「复制」职责 |
+
+两种状态的视觉是同一套：灰底、正常指针、不淡化。不要用 `disabled:opacity-50`（淡化）或
+`cursor-not-allowed`（禁止符）——淡化会让文字对比度掉到不达标，禁止符会让「想复制一下」的用户以为点不了。
 
 ### 8.3 Select
 
@@ -794,6 +850,9 @@ DialogFooter        按钮右对齐，取消在左、主操作在右
 | 长值 | `truncate` + `title`；路径/命令用 `font-mono` |
 | 排序 | 表头可点击，激活列显示方向箭头 |
 | 批量操作 | 出现选择框时，顶部替换为操作条，显示"已选 N 项" |
+| 添加按钮 | 作为列表的**最后一项**：`w-full`、虚线描边、左对齐加号（`justify-start`） |
+| 空状态 | 有添加按钮时**不要再放空状态**——两者是同一个引导，重复出现反而多一层噪声 |
+| 行内删除 | 放在输入框**内部**右侧，常驻可见，悬停 `hover:text-danger`；输入框需留 `pr-8` 让位 |
 
 **拖动排序**：把手必须始终可见（`GripVertical`，`h-4 w-4`，`text-muted-foreground`），
 hover 变 `text-foreground`；拖动中 `opacity-50` + `shadow-pop`；
@@ -829,6 +888,27 @@ hover 变 `text-foreground`；拖动中 `opacity-50` + `shadow-pop`；
 ### 8.11 状态指示（StatusView）
 
 见 §9。**绝不允许只输出一个颜色不同的文本。**
+
+### 8.12 自动保存（配置类面板）
+
+配置类的面板（自定义服务的路径 / 环境变量 / Alias、Node.js 设置等）**不设「保存」按钮**，
+改动即生效。统一用 `src/pc/hooks/useAutoSave.ts`（只返回 `{ schedule, flush }`）：
+
+- **600ms 防抖**，合并连续输入；
+- **串行**，同一时刻只有一个保存在进行；
+- **合并**，保存期间产生的新改动在上一次完成后立刻补发，永远以最新值落盘。
+
+**为什么必须串行**：后端 `update_custom_service_*` 是「先删旧值、再加新值」做差分的，
+并发写会让 shell 配置里残留脏数据。
+
+两条实现约束：
+
+1. **旧值取「最后一次成功落盘的值」**，不要用 store 里的 metadata —— store 回填有延迟，
+   拿它当旧值会漏删。相关 hook 支持显式传入旧值（`oldPathsOverride` 等）。
+2. **store 回显要过滤**：保存成功后 metadata 会更新，若直接拿它覆盖本地 state，
+   会把用户正在输入的行冲掉。做法是记住 lastSaved，回显与它相等时跳过同步。
+
+保存状态**不做常驻指示**（不显示「保存中 / 已保存」），失败用 toast 报错即可。
 
 ---
 
@@ -1135,6 +1215,10 @@ npm run build          # 上面两个守卫 → tsc → vite build
 | `size="icon"` 无 `aria-label` | 加 `aria-label` + Tooltip |
 | `DialogContent` 无 `DialogTitle` | 补 Title + Description |
 | 两套 toast / 两套图标库 | sonner + lucide |
+| `opacity-0` + `group-hover:opacity-100` 的渐显按钮 | 常驻可见，悬停只变色（见 §6.4） |
+| 用 `mb-*` 表达「标题/描述 → 控件」的间距 | 用控件自身的 `mt-1` / `mt-2`（见 §4.5） |
+| 空状态与添加按钮同时出现 | 只保留添加按钮（见 §8.8） |
+| Input 上的 `cursor-not-allowed` / `disabled:opacity-50` | 灰底 + 正常指针 + 不淡化（见 §8.2） |
 
 ---
 
