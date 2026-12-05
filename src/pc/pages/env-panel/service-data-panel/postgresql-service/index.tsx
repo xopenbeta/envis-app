@@ -917,93 +917,76 @@ export function PostgreSQLService({ serviceData }: PostgreSQLServiceProps) {
             <div className="space-y-4">
               <div>
                 <h1 className="text-sm font-semibold text-foreground">{t('postgresql_service.config_file_label')}</h1>
-                <div className="flex items-center gap-2 mt-1">
+                <div className="relative mt-2">
                   <Input
                     value={configPath}
                     readOnly
                     placeholder={t('postgresql_service.config_path_placeholder')}
-                    className="flex-1 h-8 text-xs bg-content2 cursor-not-allowed border-divider"
+                    className="h-8 text-xs bg-content2 cursor-not-allowed border-divider pr-8"
                   />
-                  <Button
-                    size="sm"
-                    variant="outline"
+                  <button
+                    type="button"
                     onClick={() => configPath && openFolderInFinder(configPath)}
                     disabled={!configPath}
-                    className="h-8 px-2 bg-content1 dark:bg-content1/40 border-divider"
                     aria-label={t('postgresql_service.open_config_dir_title')}
                     title={t('postgresql_service.open_config_dir_title')}
+                    className="absolute right-1 top-1/2 -translate-y-1/2 inline-flex h-6 w-6 items-center justify-center rounded-xs text-muted-foreground hover:text-foreground hover:bg-content2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus disabled:pointer-events-none disabled:opacity-50"
                   >
                     <FolderOpen className="h-3.5 w-3.5" />
-                  </Button>
+                  </button>
                 </div>
               </div>
 
+              {/* 配置概览 */}
               <div className="pt-2 border-t border-divider">
-                <Label className="text-xs font-medium text-foreground">{t('postgresql_service.data_dir_label')}</Label>
-                <div className="flex items-center gap-2 mt-1">
-                  <Input
-                    value={postgresqlConfig?.dataPath || t('postgresql_service.not_configured')}
-                    readOnly
-                    className={cn(
-                      'flex-1 h-8 text-xs bg-content2 cursor-not-allowed border-divider',
-                      !postgresqlConfig?.dataPath && 'text-muted-foreground'
-                    )}
-                  />
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    onClick={() => postgresqlConfig?.dataPath && openFolderInFinder(postgresqlConfig.dataPath)}
-                    disabled={!postgresqlConfig?.dataPath}
-                    className="h-8 px-2 bg-content1 dark:bg-content1/40 border-divider"
-                    aria-label={t('postgresql_service.open_dir_title')}
-                    title={t('postgresql_service.open_dir_title')}
-                  >
-                    <FolderOpen className="h-3.5 w-3.5" />
-                  </Button>
-                </div>
-              </div>
-
-              <div>
-                <Label className="text-xs font-medium text-foreground">{t('postgresql_service.log_file_label')}</Label>
-                <div className="flex items-center gap-2 mt-1">
-                  <Input
-                    value={postgresqlConfig?.logPath || t('postgresql_service.not_configured')}
-                    readOnly
-                    className={cn(
-                      'flex-1 h-8 text-xs bg-content2 cursor-not-allowed border-divider',
-                      !postgresqlConfig?.logPath && 'text-muted-foreground'
-                    )}
-                  />
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    onClick={() => postgresqlConfig?.logPath && openFolderInFinder(postgresqlConfig.logPath)}
-                    disabled={!postgresqlConfig?.logPath}
-                    className="h-8 px-2 bg-content1 dark:bg-content1/40 border-divider"
-                    aria-label={t('postgresql_service.open_dir_title')}
-                    title={t('postgresql_service.open_dir_title')}
-                  >
-                    <FolderOpen className="h-3.5 w-3.5" />
-                  </Button>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <Label className="text-xs font-medium text-foreground">{t('postgresql_service.host_label')}</Label>
-                  <Input
-                    value={postgresqlConfig?.bindIp || t('postgresql_service.not_configured')}
-                    readOnly
-                    className="text-xs h-8 mt-1 bg-content2 cursor-not-allowed border-divider"
-                  />
-                </div>
-                <div>
-                  <Label className="text-xs font-medium text-foreground">{t('postgresql_service.port_from_config')}</Label>
-                  <Input
-                    value={postgresqlConfig?.port ?? t('postgresql_service.not_configured')}
-                    readOnly
-                    className="text-xs h-8 mt-1 bg-content2 cursor-not-allowed border-divider"
-                  />
+                <h2 className="text-xs font-medium text-foreground mb-1">{t('postgresql_service.config_overview')}</h2>
+                <div className="text-xs divide-y divide-divider">
+                  <div className="flex items-center justify-between gap-2 py-1.5">
+                    <span className="text-muted-foreground shrink-0">{t('postgresql_service.data_dir_label')}</span>
+                    <div className="flex items-center gap-1 min-w-0">
+                      <span className="font-mono truncate" title={postgresqlConfig?.dataPath || undefined}>
+                        {postgresqlConfig?.dataPath || t('postgresql_service.not_configured')}
+                      </span>
+                      {postgresqlConfig?.dataPath && (
+                        <button
+                          type="button"
+                          onClick={() => postgresqlConfig?.dataPath && openFolderInFinder(postgresqlConfig.dataPath)}
+                          aria-label={t('postgresql_service.open_dir_title')}
+                          title={t('postgresql_service.open_dir_title')}
+                          className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-xs text-muted-foreground hover:text-foreground hover:bg-content2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
+                        >
+                          <FolderOpen className="h-3.5 w-3.5" />
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                  <div className="flex items-center justify-between gap-2 py-1.5">
+                    <span className="text-muted-foreground shrink-0">{t('postgresql_service.log_file_label')}</span>
+                    <div className="flex items-center gap-1 min-w-0">
+                      <span className="font-mono truncate" title={postgresqlConfig?.logPath || undefined}>
+                        {postgresqlConfig?.logPath || t('postgresql_service.not_configured')}
+                      </span>
+                      {postgresqlConfig?.logPath && (
+                        <button
+                          type="button"
+                          onClick={() => postgresqlConfig?.logPath && openFolderInFinder(postgresqlConfig.logPath)}
+                          aria-label={t('postgresql_service.open_dir_title')}
+                          title={t('postgresql_service.open_dir_title')}
+                          className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-xs text-muted-foreground hover:text-foreground hover:bg-content2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
+                        >
+                          <FolderOpen className="h-3.5 w-3.5" />
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                  <div className="flex items-center justify-between gap-2 py-1.5">
+                    <span className="text-muted-foreground shrink-0">{t('postgresql_service.host_label')}</span>
+                    <span className="font-mono">{postgresqlConfig?.bindIp || t('postgresql_service.not_configured')}</span>
+                  </div>
+                  <div className="flex items-center justify-between gap-2 py-1.5">
+                    <span className="text-muted-foreground shrink-0">{t('postgresql_service.port_from_config')}</span>
+                    <span className="font-mono">{postgresqlConfig?.port ?? t('postgresql_service.not_configured')}</span>
+                  </div>
                 </div>
               </div>
 

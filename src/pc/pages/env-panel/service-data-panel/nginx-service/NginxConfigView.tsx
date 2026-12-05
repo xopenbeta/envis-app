@@ -484,61 +484,61 @@ export function NginxConfigView({
             <div className="p-3 rounded-xl border border-divider bg-content1">
                 {isServiceActive ? (
                     <div className="space-y-4">
-                        {/* 卡片标题即内容：配置文件 */}
-                        <TooltipProvider>
-                            <Tooltip>
-                                <TooltipTrigger asChild>
-                                    <h1 className="cursor-help flex items-center gap-1.5 text-sm font-semibold text-foreground">
-                                        {t('nginx_service.config_file_label')}
-                                        <Info className="h-3 w-3 text-muted-foreground" />
-                                    </h1>
-                                </TooltipTrigger>
-                                <TooltipContent>
-                                    <div className="text-xs">{t('nginx_service.config_file_tooltip')}</div>
-                                </TooltipContent>
-                            </Tooltip>
-                        </TooltipProvider>
+                        {/* 卡片标题即内容：配置文件；校验按钮与标题同一行，不撑高 */}
+                        <div className="flex items-center justify-between gap-2">
+                            <TooltipProvider>
+                                <Tooltip>
+                                    <TooltipTrigger asChild>
+                                        <h1 className="cursor-help flex items-center gap-1.5 text-sm font-semibold text-foreground">
+                                            {t('nginx_service.config_file_label')}
+                                            <Info className="h-3 w-3 text-muted-foreground" />
+                                        </h1>
+                                    </TooltipTrigger>
+                                    <TooltipContent>
+                                        <div className="text-xs">{t('nginx_service.config_file_tooltip')}</div>
+                                    </TooltipContent>
+                                </Tooltip>
+                            </TooltipProvider>
+                            <Button
+                                size="sm"
+                                variant="outline"
+                                onClick={handleValidateConfig}
+                                disabled={!configPath || isValidating}
+                                className="h-5 shrink-0 px-1.5 gap-1 text-xs leading-none bg-content1 dark:bg-content1/40 border-divider"
+                                aria-label={t('nginx_service.validate')}
+                                title={t('nginx_service.validate')}
+                            >
+                                {isValidating ? (
+                                    <RefreshCw className="h-3 w-3 animate-spin" />
+                                ) : (
+                                    <ShieldCheck className="h-3 w-3 text-success" />
+                                )}
+                                {t('nginx_service.validate')}
+                            </Button>
+                        </div>
 
-                        <div className="flex items-center gap-2 mt-1">
-                                <div className="relative flex-1 min-w-0">
-                                    <Input
-                                        value={configPath}
-                                        readOnly
-                                        placeholder={t('nginx_service.config_path_placeholder')}
-                                        className="h-8 text-xs bg-content2 border-divider cursor-default focus-visible:ring-0 pr-8"
-                                    />
-                                    <button
-                                        type="button"
-                                        onClick={handleSelectConfigFile}
-                                        disabled={isSelectingFile}
-                                        aria-label={t('nginx_service.select_config_file')}
-                                        title={t('nginx_service.select_config_file')}
-                                        className="absolute right-1 top-1/2 -translate-y-1/2 inline-flex h-6 w-6 items-center justify-center rounded-xs text-muted-foreground hover:text-foreground hover:bg-content2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus disabled:pointer-events-none disabled:opacity-50"
-                                    >
-                                        {isSelectingFile ? (
-                                            <RefreshCw className="h-3.5 w-3.5 animate-spin" />
-                                        ) : (
-                                            <FolderOpen className="h-3.5 w-3.5" />
-                                        )}
-                                    </button>
-                                </div>
-                                <Button
-                                    size="sm"
-                                    variant="outline"
-                                    onClick={handleValidateConfig}
-                                    disabled={!configPath || isValidating}
-                                    className="h-8 px-2 gap-1 text-xs bg-content1 dark:bg-content1/40 border-divider"
-                                    aria-label={t('nginx_service.validate')}
-                                    title={t('nginx_service.validate')}
-                                >
-                                    {isValidating ? (
-                                        <RefreshCw className="h-3.5 w-3.5 animate-spin" />
-                                    ) : (
-                                        <ShieldCheck className="h-3.5 w-3.5 text-success" />
-                                    )}
-                                    {t('nginx_service.validate')}
-                                </Button>
-                            </div>
+                        <div className="relative mt-1">
+                            <Input
+                                value={configPath}
+                                readOnly
+                                placeholder={t('nginx_service.config_path_placeholder')}
+                                className="h-8 text-xs bg-content2 border-divider cursor-default focus-visible:ring-0 pr-8"
+                            />
+                            <button
+                                type="button"
+                                onClick={handleSelectConfigFile}
+                                disabled={isSelectingFile}
+                                aria-label={t('nginx_service.select_config_file')}
+                                title={t('nginx_service.select_config_file')}
+                                className="absolute right-1 top-1/2 -translate-y-1/2 inline-flex h-6 w-6 items-center justify-center rounded-xs text-muted-foreground hover:text-foreground hover:bg-content2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus disabled:pointer-events-none disabled:opacity-50"
+                            >
+                                {isSelectingFile ? (
+                                    <RefreshCw className="h-3.5 w-3.5 animate-spin" />
+                                ) : (
+                                    <FolderOpen className="h-3.5 w-3.5" />
+                                )}
+                            </button>
+                        </div>
 
                         {/* 配置概览 / 配置源码 */}
                         <div className="pt-2 border-t border-divider">

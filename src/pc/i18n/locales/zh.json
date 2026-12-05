@@ -947,6 +947,7 @@
     "issue_cert_failed": "证书签发失败"
   },
   "mariadb_service": {
+    "config_overview": "配置概览",
     "db_create_success": "数据库创建成功",
     "db_create_failed": "创建数据库失败: {{message}}",
     "user_create_success": "用户 '{{username}}' 创建成功",
@@ -1056,6 +1057,7 @@
     "open_dir_title": "打开目录"
   },
   "mysql_service": {
+    "config_overview": "配置概览",
     "db_create_success": "数据库创建成功",
     "db_create_failed": "创建数据库失败: {{message}}",
     "user_create_success": "用户 '{{username}}' 创建成功",
@@ -1239,6 +1241,7 @@
     "enable_aof": "启用 AOF 持久化"
   },
   "postgresql_service": {
+    "config_overview": "配置概览",
     "db_create_success": "数据库创建成功",
     "db_create_failed": "创建数据库失败: {{message}}",
     "role_create_success": "角色 '{{roleName}}' 创建成功",

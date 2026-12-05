@@ -1215,27 +1215,39 @@ export function MongoDBService({ serviceData }: MongoDBServiceProps) {
                 <TooltipProvider>
                   <Tooltip>
                     <TooltipTrigger asChild>
-                      <Label className="cursor-help flex items-center gap-1.5 text-xs font-medium text-foreground">
+                      <h1 className="cursor-help flex items-center gap-1.5 text-sm font-semibold text-foreground">
                         {t('mongodb.config_file')}
                         <Info className="h-3 w-3 text-muted-foreground" />
-                      </Label>
+                      </h1>
                     </TooltipTrigger>
                     <TooltipContent>
                       <div className="text-xs">{t('mongodb.config_file_tooltip')}</div>
                     </TooltipContent>
                   </Tooltip>
                 </TooltipProvider>
-                <div className="flex items-center gap-2 mt-1">
-                  <Input
-                    value={editingConfigPath}
-                    onChange={(e) => setEditingConfigPath(e.target.value)}
-                    placeholder={t('mongodb.config_file_placeholder')}
-                    disabled={isLoading}
-                    className={cn(
-                      "flex-1 h-8 text-xs bg-content2 border-divider",
-                      mongoConfig?.parseError && " border-danger focus-visible:ring-danger"
-                    )}
-                  />
+                <div className="flex items-center gap-2 mt-2">
+                  <div className="relative flex-1 min-w-0">
+                    <Input
+                      value={editingConfigPath}
+                      onChange={(e) => setEditingConfigPath(e.target.value)}
+                      placeholder={t('mongodb.config_file_placeholder')}
+                      disabled={isLoading}
+                      className={cn(
+                        "h-8 text-xs bg-content2 border-divider pr-8",
+                        mongoConfig?.parseError && " border-danger focus-visible:ring-danger"
+                      )}
+                    />
+                    <button
+                      type="button"
+                      onClick={() => configPath && openFolderInFinder(configPath)}
+                      disabled={!configPath}
+                      aria-label={t('mongodb.open_dir')}
+                      title={t('mongodb.open_dir')}
+                      className="absolute right-1 top-1/2 -translate-y-1/2 inline-flex h-6 w-6 items-center justify-center rounded-xs text-muted-foreground hover:text-foreground hover:bg-content2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus disabled:pointer-events-none disabled:opacity-50"
+                    >
+                      <FolderOpen className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
                   <Button
                     size="sm"
                     variant="outline"
@@ -1262,17 +1274,6 @@ export function MongoDBService({ serviceData }: MongoDBServiceProps) {
                   >
                     <Copy className="h-3.5 w-3.5" />
                   </Button> */}
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    onClick={() => configPath && openFolderInFinder(configPath)}
-                    disabled={!configPath}
-                    className="h-8 px-2 bg-content1 dark:bg-content1/40 border-divider"
-                    aria-label={t('mongodb.open_dir')}
-                    title={t('mongodb.open_dir')}
-                  >
-                    <FolderOpen className="h-3.5 w-3.5" />
-                  </Button>
                 </div>
               </div>
 

@@ -947,6 +947,7 @@
     "issue_cert_failed": "Failed to issue certificate"
   },
   "mariadb_service": {
+    "config_overview": "Configuration Overview",
     "db_create_success": "Database created successfully",
     "db_create_failed": "Failed to create database: {{message}}",
     "user_create_success": "User '{{username}}' created successfully",
@@ -1056,6 +1057,7 @@
     "open_dir_title": "Open directory"
   },
   "mysql_service": {
+    "config_overview": "Configuration Overview",
     "db_create_success": "Database created successfully",
     "db_create_failed": "Failed to create database: {{message}}",
     "user_create_success": "User '{{username}}' created successfully",
@@ -1239,6 +1241,7 @@
     "enable_aof": "Enable AOF persistence"
   },
   "postgresql_service": {
+    "config_overview": "Configuration Overview",
     "db_create_success": "Database created successfully",
     "db_create_failed": "Failed to create database: {{message}}",
     "role_create_success": "Role '{{roleName}}' created successfully",

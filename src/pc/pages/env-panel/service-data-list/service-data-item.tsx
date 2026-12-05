@@ -499,7 +499,7 @@ export function SortableServiceItem({
                 <span className="text-xs text-muted-foreground ml-2">{serviceData.version}</span>
               )}
             </span>
-            <span className={cn("text-xs truncate font-mono flex items-center gap-1.5", serviceDataStatus === ServiceDataStatus.Active ? " text-success dark:text-success" : " text-muted-foreground")}>
+            <span className={cn("text-xs truncate font-mono flex items-center gap-1.5 h-4 leading-none", serviceDataStatus === ServiceDataStatus.Active ? " text-success dark:text-success" : " text-muted-foreground")}>
               {/* 服务状态 */}
               <StatusView />
               {/* 下载进度展示区域 */}
