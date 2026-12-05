@@ -29,7 +29,6 @@ import {
   Settings,
   Terminal,
   Activity,
-  Save,
   Copy,
   AlertTriangle,
   Key,
@@ -88,8 +87,7 @@ export function MongoDBService({ serviceData }: MongoDBServiceProps) {
   // MongoDB 配置状态
   const [mongoConfig, setMongoConfig] = useState<MongoDBConfig | null>(null)
 
-  // 编辑中的配置路径
-  const [editingConfigPath, setEditingConfigPath] = useState<string>('')
+  // 正在加载
 
   // 初始化状态
   const [isInitialized, setIsInitialized] = useState<boolean | null>(null)
@@ -612,11 +610,6 @@ export function MongoDBService({ serviceData }: MongoDBServiceProps) {
     { enabled: isServiceActive && Boolean(isInitialized) && serviceStatus === ServiceStatus.Running },
   )
 
-  // 当 configPath 变化时，更新编辑状态
-  useEffect(() => {
-    setEditingConfigPath(configPath || '')
-  }, [configPath])
-
   const loadMongoConfig = async (serviceData: ServiceData) => {
     // 只有在服务激活时才加载配置
     if (!isServiceActive) return
@@ -770,36 +763,6 @@ export function MongoDBService({ serviceData }: MongoDBServiceProps) {
   }
 
   // 设置配置文件路径
-  const handleSetConfigPath = async () => {
-    if (!serviceData?.version) return
-    if (!editingConfigPath) {
-      toast.error(t('mongodb.config_path_required'))
-      return
-    }
-
-    setIsLoading(true)
-    try {
-      const newMetadata: MongoDBMetadata = { ...(serviceData.metadata || {}) }
-      newMetadata['MONGODB_CONFIG'] = editingConfigPath
-      const updatedServiceData = await updateServiceData({
-        environmentId: selectedEnvironmentId,
-        serviceId: serviceData.id,
-        updates: { metadata: newMetadata },
-        serviceDatas: selectedServiceDatas,
-      })
-      if (updatedServiceData) {
-        toast.success(t('mongodb.config_path_set_success'))
-        loadMongoConfig(updatedServiceData)
-      } else {
-        toast.error(t('mongodb.config_path_set_failed'))
-      }
-    } catch (error) {
-      toast.error(t('mongodb.config_path_set_failed_with_message', { message: error }))
-    } finally {
-      setIsLoading(false)
-    }
-  }
-
   return (
     <div className="p-3">
       {/* 初始化对话框 */}
@@ -1225,155 +1188,77 @@ export function MongoDBService({ serviceData }: MongoDBServiceProps) {
                     </TooltipContent>
                   </Tooltip>
                 </TooltipProvider>
-                <div className="flex items-center gap-2 mt-2">
-                  <div className="relative flex-1 min-w-0">
-                    <Input
-                      value={editingConfigPath}
-                      onChange={(e) => setEditingConfigPath(e.target.value)}
-                      placeholder={t('mongodb.config_file_placeholder')}
-                      disabled={isLoading}
-                      className={cn(
-                        "h-8 text-xs bg-content2 border-divider pr-8",
-                        mongoConfig?.parseError && " border-danger focus-visible:ring-danger"
-                      )}
-                    />
-                    <button
-                      type="button"
-                      onClick={() => configPath && openFolderInFinder(configPath)}
-                      disabled={!configPath}
-                      aria-label={t('mongodb.open_dir')}
-                      title={t('mongodb.open_dir')}
-                      className="absolute right-1 top-1/2 -translate-y-1/2 inline-flex h-6 w-6 items-center justify-center rounded-xs text-muted-foreground hover:text-foreground hover:bg-content2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus disabled:pointer-events-none disabled:opacity-50"
-                    >
-                      <FolderOpen className="h-3.5 w-3.5" />
-                    </button>
-                  </div>
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    onClick={handleSetConfigPath}
-                    disabled={isLoading || !editingConfigPath || editingConfigPath === configPath}
-                    className="h-8 px-2 bg-content1 dark:bg-content1/40 border-divider"
-                    aria-label={t('common.save')}
-                    title={t('common.save')}
-                  >
-                    <Save className="h-3.5 w-3.5" />
-                  </Button>
-                  {/* <Button
-                    size="sm"
-                    variant="outline"
-                    onClick={() => {
-                      if (configPath) {
-                        navigator.clipboard.writeText(configPath)
-                        toast.success('配置文件路径已复制到剪贴板')
-                      }
-                    }}
+                <div className="relative mt-2">
+                  <Input
+                    value={configPath}
+                    readOnly
+                    placeholder={t('mongodb.config_file_placeholder')}
+                    className={cn(
+                      "h-8 text-xs bg-content2 cursor-default border-divider pr-8",
+                      mongoConfig?.parseError && " border-danger"
+                    )}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => configPath && openFolderInFinder(configPath)}
                     disabled={!configPath}
-                    className="h-8 px-2 bg-content1 dark:bg-content1/40 border-divider"
-                    title="复制"
+                    aria-label={t('mongodb.open_dir')}
+                    title={t('mongodb.open_dir')}
+                    className="absolute right-1 top-1/2 -translate-y-1/2 inline-flex h-6 w-6 items-center justify-center rounded-xs text-muted-foreground hover:text-foreground hover:bg-content2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus disabled:pointer-events-none disabled:opacity-50"
                   >
-                    <Copy className="h-3.5 w-3.5" />
-                  </Button> */}
+                    <FolderOpen className="h-3.5 w-3.5" />
+                  </button>
                 </div>
               </div>
 
-              {/* 数据目录 */}
+              {/* 配置概览 */}
               <div className="pt-2 border-t border-divider">
-                <Label className="text-xs font-medium text-foreground">{t('mongodb.data_dir')}</Label>
-                <div className="flex items-center gap-2 mt-1">
-                  <Input
-                    value={mongoConfig?.dataPath || t('mongodb.not_configured')}
-                    readOnly
-                    className={cn(
-                      "flex-1 h-8 text-xs bg-content2 cursor-not-allowed border-divider",
-                      !mongoConfig?.dataPath && "text-muted-foreground"
-                    )}
-                  />
-                  {/* <Button
-                    size="sm"
-                    variant="outline"
-                    onClick={() => {
-                      if (mongoConfig?.dataPath) {
-                        navigator.clipboard.writeText(mongoConfig.dataPath)
-                        toast.success('数据目录路径已复制到剪贴板')
-                      }
-                    }}
-                    disabled={!mongoConfig?.dataPath}
-                    className="h-8 px-2 bg-content1 dark:bg-content1/40 border-divider"
-                  >
-                    <Copy className="h-3.5 w-3.5" />
-                  </Button> */}
-                  <Button
-                    aria-label={t('common.open_folder')}
-                    title={t('common.open_folder')}
-                    size="sm"
-                    variant="outline"
-                    onClick={() => mongoConfig?.dataPath && openFolderInFinder(mongoConfig.dataPath)}
-                    disabled={!mongoConfig?.dataPath}
-                    className="h-8 px-2 bg-content1 dark:bg-content1/40 border-divider"
-                  >
-                    <FolderOpen className="h-3.5 w-3.5" />
-                  </Button>
-                </div>
-              </div>
-
-              {/* 日志路径 */}
-              <div>
-                <Label className="text-xs font-medium text-foreground">{t('mongodb.log_file')}</Label>
-                <div className="flex items-center gap-2 mt-1">
-                  <Input
-                    value={mongoConfig?.logPath || t('mongodb.not_configured')}
-                    readOnly
-                    className={cn(
-                      "flex-1 h-8 text-xs bg-content2 cursor-not-allowed border-divider",
-                      !mongoConfig?.logPath && "text-muted-foreground"
-                    )}
-                  />
-                  {/* <Button
-                    size="sm"
-                    variant="outline"
-                    onClick={() => {
-                      if (mongoConfig?.logPath) {
-                        navigator.clipboard.writeText(mongoConfig.logPath)
-                        toast.success('日志路径已复制到剪贴板')
-                      }
-                    }}
-                    disabled={!mongoConfig?.logPath}
-                    className="h-8 px-2 bg-content1 dark:bg-content1/40 border-divider"
-                  >
-                    <Copy className="h-3.5 w-3.5" />
-                  </Button> */}
-                  <Button
-                    aria-label={t('common.open_folder')}
-                    title={t('common.open_folder')}
-                    size="sm"
-                    variant="outline"
-                    onClick={() => mongoConfig?.logPath && openFolderInFinder(mongoConfig.logPath)}
-                    disabled={!mongoConfig?.logPath}
-                    className="h-8 px-2 bg-content1 dark:bg-content1/40 border-divider"
-                  >
-                    <FolderOpen className="h-3.5 w-3.5" />
-                  </Button>
-                </div>
-              </div>
-
-              {/* 主机 & 端口 */}
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <Label className="text-xs font-medium text-foreground">{t('mongodb.host')}</Label>
-                  <Input
-                    value={mongoConfig?.bindIp || 'localhost'}
-                    readOnly
-                    className="text-xs h-8 mt-1 bg-content2 cursor-not-allowed border-divider"
-                  />
-                </div>
-                <div>
-                  <Label className="text-xs font-medium text-foreground">{t('mongodb.port_readonly')}</Label>
-                  <Input
-                    value={mongoConfig?.port || 27017}
-                    readOnly
-                    className="text-xs h-8 mt-1 bg-content2 cursor-not-allowed border-divider"
-                  />
+                <h2 className="text-xs font-medium text-foreground mb-1">{t('mongodb.config_overview')}</h2>
+                <div className="text-xs divide-y divide-divider">
+                  <div className="flex items-center justify-between gap-2 py-1.5">
+                    <span className="text-muted-foreground shrink-0">{t('mongodb.data_dir')}</span>
+                    <div className="flex items-center gap-1 min-w-0">
+                      <span className="font-mono truncate" title={mongoConfig?.dataPath || undefined}>
+                        {mongoConfig?.dataPath || t('mongodb.not_configured')}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => mongoConfig?.dataPath && openFolderInFinder(mongoConfig.dataPath)}
+                        disabled={!mongoConfig?.dataPath}
+                        aria-label={t('common.open_folder')}
+                        title={t('common.open_folder')}
+                        className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-xs text-muted-foreground hover:text-foreground hover:bg-content2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus disabled:pointer-events-none disabled:opacity-50"
+                      >
+                        <FolderOpen className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  </div>
+                  <div className="flex items-center justify-between gap-2 py-1.5">
+                    <span className="text-muted-foreground shrink-0">{t('mongodb.log_file')}</span>
+                    <div className="flex items-center gap-1 min-w-0">
+                      <span className="font-mono truncate" title={mongoConfig?.logPath || undefined}>
+                        {mongoConfig?.logPath || t('mongodb.not_configured')}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => mongoConfig?.logPath && openFolderInFinder(mongoConfig.logPath)}
+                        disabled={!mongoConfig?.logPath}
+                        aria-label={t('common.open_folder')}
+                        title={t('common.open_folder')}
+                        className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-xs text-muted-foreground hover:text-foreground hover:bg-content2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus disabled:pointer-events-none disabled:opacity-50"
+                      >
+                        <FolderOpen className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  </div>
+                  <div className="flex items-center justify-between gap-2 py-1.5">
+                    <span className="text-muted-foreground shrink-0">{t('mongodb.host')}</span>
+                    <span className="font-mono">{mongoConfig?.bindIp || 'localhost'}</span>
+                  </div>
+                  <div className="flex items-center justify-between gap-2 py-1.5">
+                    <span className="text-muted-foreground shrink-0">{t('mongodb.port_readonly')}</span>
+                    <span className="font-mono">{mongoConfig?.port || 27017}</span>
+                  </div>
                 </div>
               </div>
 

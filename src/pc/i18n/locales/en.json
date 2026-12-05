@@ -80,6 +80,7 @@
     "serv_id": "Serv ID: "
   },
   "mongodb": {
+    "config_overview": "Configuration Overview",
     "steps": {
       "check_installation": "Checking installation",
       "reset": "Cleaning data",

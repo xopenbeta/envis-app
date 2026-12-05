@@ -80,6 +80,7 @@
     "serv_id": "服务ID: "
   },
   "mongodb": {
+    "config_overview": "配置概览",
     "steps": {
       "check_installation": "检查安装状态",
       "reset": "清理数据",
