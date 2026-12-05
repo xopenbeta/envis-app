@@ -434,7 +434,7 @@ export function ApacheConfigView({
             {/* 配置管理 */}
             <div className="p-3 rounded-xl border border-divider bg-content1">
                 {isServiceActive ? (
-                    <div className="space-y-4">
+                    <div>
                         {/* 卡片标题即内容：配置文件；校验按钮与标题同一行，不撑高 */}
                         <div className="flex items-center justify-between gap-2">
                             <TooltipProvider>
@@ -468,12 +468,12 @@ export function ApacheConfigView({
                             </Button>
                         </div>
 
-                        <div className="relative mt-1">
+                        <div className="relative mt-2">
                             <Input
                                 value={configPath}
                                 readOnly
                                 placeholder={t('apache_service.config_path_placeholder')}
-                                className="h-8 text-xs bg-content2 border-divider cursor-default focus-visible:ring-0 pr-8"
+                                className="h-8 text-xs bg-content2 border-divider focus-visible:ring-0 pr-8"
                             />
                             <button
                                 type="button"
@@ -492,7 +492,7 @@ export function ApacheConfigView({
                         </div>
 
                         {/* 配置概览 / 配置源码 */}
-                        <div className="pt-2 border-t border-divider">
+                        <div className="pt-2">
                             <div className="flex items-center gap-4 border-b border-divider">
                                 {tabs.map((tab) => (
                                     <button

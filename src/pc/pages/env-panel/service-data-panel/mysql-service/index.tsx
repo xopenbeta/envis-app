@@ -1190,39 +1190,33 @@ export function MySQLService({ serviceData }: MySQLServiceProps) {
                   <div className="flex items-center justify-between gap-2 py-1.5">
                     <span className="text-muted-foreground shrink-0">{t('mysql_service.data_dir_label')}</span>
                     <div className="flex items-center gap-1 min-w-0">
-                      <span className="font-mono truncate" title={mysqlConfig?.dataPath || undefined}>
-                        {mysqlConfig?.dataPath || t('mysql_service.not_configured')}
-                      </span>
-                      {mysqlConfig?.dataPath && (
-                        <button
-                          type="button"
-                          onClick={() => mysqlConfig?.dataPath && openFolderInFinder(mysqlConfig.dataPath)}
-                          aria-label={t('mysql_service.open_dir_title')}
-                          title={t('mysql_service.open_dir_title')}
-                          className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-xs text-muted-foreground hover:text-foreground hover:bg-content2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
-                        >
-                          <FolderOpen className="h-3.5 w-3.5" />
-                        </button>
-                      )}
+                      <span className="font-mono truncate" title={mysqlConfig?.dataPath || undefined}>{mysqlConfig?.dataPath || t('mysql_service.not_configured')}</span>
+                      <button
+                        type="button"
+                        onClick={() => mysqlConfig?.dataPath && openFolderInFinder(mysqlConfig.dataPath)}
+                        disabled={!mysqlConfig?.dataPath}
+                        aria-label={t('mysql_service.open_dir_title')}
+                        title={t('mysql_service.open_dir_title')}
+                        className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-xs text-muted-foreground hover:text-foreground hover:bg-content2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus disabled:pointer-events-none disabled:opacity-50"
+                      >
+                        <FolderOpen className="h-3.5 w-3.5" />
+                      </button>
                     </div>
                   </div>
                   <div className="flex items-center justify-between gap-2 py-1.5">
                     <span className="text-muted-foreground shrink-0">{t('mysql_service.log_file_label')}</span>
                     <div className="flex items-center gap-1 min-w-0">
-                      <span className="font-mono truncate" title={mysqlConfig?.logPath || undefined}>
-                        {mysqlConfig?.logPath || t('mysql_service.not_configured')}
-                      </span>
-                      {mysqlConfig?.logPath && (
-                        <button
-                          type="button"
-                          onClick={() => mysqlConfig?.logPath && openFolderInFinder(mysqlConfig.logPath)}
-                          aria-label={t('mysql_service.open_dir_title')}
-                          title={t('mysql_service.open_dir_title')}
-                          className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-xs text-muted-foreground hover:text-foreground hover:bg-content2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
-                        >
-                          <FolderOpen className="h-3.5 w-3.5" />
-                        </button>
-                      )}
+                      <span className="font-mono truncate" title={mysqlConfig?.logPath || undefined}>{mysqlConfig?.logPath || t('mysql_service.not_configured')}</span>
+                      <button
+                        type="button"
+                        onClick={() => mysqlConfig?.logPath && openFolderInFinder(mysqlConfig.logPath)}
+                        disabled={!mysqlConfig?.logPath}
+                        aria-label={t('mysql_service.open_dir_title')}
+                        title={t('mysql_service.open_dir_title')}
+                        className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-xs text-muted-foreground hover:text-foreground hover:bg-content2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus disabled:pointer-events-none disabled:opacity-50"
+                      >
+                        <FolderOpen className="h-3.5 w-3.5" />
+                      </button>
                     </div>
                   </div>
                   <div className="flex items-center justify-between gap-2 py-1.5">

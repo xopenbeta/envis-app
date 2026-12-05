@@ -886,7 +886,7 @@ export function MariaDBService({ serviceData }: MariaDBServiceProps) {
                     value={configPath}
                     readOnly
                     placeholder={t('mariadb_service.config_path_placeholder')}
-                    className="h-8 text-xs bg-content2 cursor-not-allowed border-divider pr-8"
+                    className="h-8 text-xs bg-content2 border-divider pr-8"
                   />
                   <button
                     type="button"
@@ -911,17 +911,6 @@ export function MariaDBService({ serviceData }: MariaDBServiceProps) {
                       <span className="font-mono truncate" title={mariadbConfig?.dataPath || undefined}>
                         {mariadbConfig?.dataPath || t('mariadb_service.not_configured')}
                       </span>
-                      {mariadbConfig?.dataPath && (
-                        <button
-                          type="button"
-                          onClick={() => mariadbConfig?.dataPath && openFolderInFinder(mariadbConfig.dataPath)}
-                          aria-label={t('mariadb_service.open_dir_title')}
-                          title={t('mariadb_service.open_dir_title')}
-                          className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-xs text-muted-foreground hover:text-foreground hover:bg-content2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
-                        >
-                          <FolderOpen className="h-3.5 w-3.5" />
-                        </button>
-                      )}
                     </div>
                   </div>
                   <div className="flex items-center justify-between gap-2 py-1.5">
@@ -930,17 +919,6 @@ export function MariaDBService({ serviceData }: MariaDBServiceProps) {
                       <span className="font-mono truncate" title={mariadbConfig?.logPath || undefined}>
                         {mariadbConfig?.logPath || t('mariadb_service.not_configured')}
                       </span>
-                      {mariadbConfig?.logPath && (
-                        <button
-                          type="button"
-                          onClick={() => mariadbConfig?.logPath && openFolderInFinder(mariadbConfig.logPath)}
-                          aria-label={t('mariadb_service.open_dir_title')}
-                          title={t('mariadb_service.open_dir_title')}
-                          className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-xs text-muted-foreground hover:text-foreground hover:bg-content2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
-                        >
-                          <FolderOpen className="h-3.5 w-3.5" />
-                        </button>
-                      )}
                     </div>
                   </div>
                   <div className="flex items-center justify-between gap-2 py-1.5">
