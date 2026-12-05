@@ -408,6 +408,55 @@ Select 内容区 / Popover / HoverCard / Tooltip / Toast / Command 弹层。
 - 中文不使用 `italic`。
 - 数字对齐场景必须 `tabular-nums`。
 
+### 3.7 标题语义层级（Heading）
+
+视觉层级见 §3.5，这里约束的是 **HTML 语义标题**，两者分离、互不替代。
+
+1. **服务面板中的每一个卡片，有且只有一个 `<h1>`**，且这个 `<h1>` 必须是卡片**第一块实际内容/配置项**的名字：
+   - ✅ `Registry（仓库地址）`、`配置文件`、`服务控制`、`数据库管理`
+   - ❌ `Node.js 配置`、`Java 配置`、`XX 管理` —— 这类容器名/泛称不能当 h1
+2. **一个卡片包含多个同级内容块时，第一块用 `<h1>`，后面的内容块用 `<h2>`**。
+   例如 Node.js 配置卡片：`h1 Registry`、`h2 配置前缀`、`h2 PNPM_HOME`。
+3. `<h1>` 之后的所有小节标题一律使用 `<h2>`；**禁止出现第二个 `<h1>`**。
+4. 卡片内只有两级标题，**禁止跳级使用 `<h3>` / `<h4>`**。
+5. 表单字段的 `<Label>`、tab 按钮、行内小标题、数据行标签都不参与标题层级，不要写成 heading。
+
+```html
+<!-- ✅ 单块卡片：h1 就是实际内容 -->
+<section class="card">
+  <h1 class="text-sm font-semibold text-foreground">配置文件</h1>
+  <input ... />
+</section>
+
+<!-- ✅ 多块卡片：第一块内容 = h1，后面的内容块 = h2 -->
+<section class="card">
+  <h1 class="text-sm font-semibold text-foreground">Registry（仓库地址）</h1>
+  <input ... />
+  <h2 class="text-xs font-medium text-foreground">配置前缀</h2>
+  <input ... />
+  <h2 class="text-xs font-medium text-foreground">PNPM_HOME</h2>
+  <input ... />
+</section>
+
+<!-- ❌ h1 用容器名，真正的内容被降成 h2 -->
+<h1>Node.js 配置</h1>
+<h2>Registry</h2>
+
+<!-- ❌ h1 已经叫「配置文件」，下面又用同名 h2 重复 -->
+<h1>配置文件</h1>
+<h2>配置文件</h2>
+
+<!-- ❌ 一个卡片两个 h1 -->
+<h1>服务控制</h1>
+<h1>配置管理</h1>
+
+<!-- ❌ 有 h1 却没有 h2，直接出现 h3 -->
+<h1>配置文件</h1>
+<h3>日志</h3>
+```
+
+标题的视觉样式继续套用 §3.5：卡片标题 `text-sm font-semibold text-foreground`，小节标题 `text-xs font-medium text-foreground`；不要因为语义升级就放大字号。
+
 ---
 
 ## 4. 间距与布局栅格

@@ -1139,9 +1139,9 @@ export function MongoDBService({ serviceData }: MongoDBServiceProps) {
         {/* MongoDB 状态 */}
         <div className="p-3 rounded-xl border border-divider bg-content1">
           <div className="flex items-center justify-between mb-2">
-            <Label className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
+            <h1 className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
               {t('mongodb.service_control')}
-            </Label>
+            </h1>
             <div className="flex items-center gap-2">
               <div className={cn(
                 "w-2 h-2 rounded-full",
@@ -1446,10 +1446,10 @@ export function MongoDBService({ serviceData }: MongoDBServiceProps) {
         {/* 数据库管理 */}
         <div className="p-3 rounded-xl border border-divider bg-content1">
           <div className="flex items-center justify-between mb-2">
-            <Label className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
+            <h1 className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
               {/* <Database className="w-3.5 h-3.5" /> */}
               {t('mongodb.database_management')}
-            </Label>
+            </h1>
             {isServiceActive && isInitialized && serviceStatus === ServiceStatus.Running && (
               <Button
                 variant="outline"
@@ -1591,9 +1591,9 @@ export function MongoDBService({ serviceData }: MongoDBServiceProps) {
         {/* Users */}
         <div className="p-3 rounded-xl border border-divider bg-content1">
           <div className="flex items-center justify-between mb-2">
-            <Label className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
+            <h1 className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
               {t('mongodb.user_management')}
-            </Label>
+            </h1>
             {isServiceActive && isInitialized && serviceStatus === ServiceStatus.Running && (
               <Button
                 variant="outline"
@@ -1996,10 +1996,10 @@ export function MongoDBService({ serviceData }: MongoDBServiceProps) {
 
         {/* Other Operations */}
         <div className="p-3 rounded-xl border border-divider bg-content1">
-          <Label className="flex items-center gap-1.5 text-sm font-semibold text-foreground mb-2">
+          <h1 className="flex items-center gap-1.5 text-sm font-semibold text-foreground mb-2">
             {/* <MoreHorizontal className="w-3.5 h-3.5" /> */}
             {t('mongodb.other_operations')}
-          </Label>
+          </h1>
 
           {isServiceActive && isInitialized ? (
             <div className="flex gap-2">

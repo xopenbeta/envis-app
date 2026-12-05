@@ -5,7 +5,6 @@ import {
     Info
 } from 'lucide-react'
 import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
 import { useState, useEffect } from "react"
 import { Button } from "@/components/ui/button"
 import { toast } from 'sonner'
@@ -72,10 +71,10 @@ function RustServiceCard({ serviceData, selectedEnvironmentId }: RustServiceCard
                         <TooltipProvider>
                             <Tooltip>
                                 <TooltipTrigger asChild>
-                                    <Label className="cursor-help flex items-center gap-1.5 text-xs font-medium text-foreground">
+                                    <h1 className="cursor-help flex items-center gap-1.5 text-sm font-semibold text-foreground">
                                         {t('rust_service.rust_home_label')}
                                         <Info className="h-3 w-3 text-muted-foreground" />
-                                    </Label>
+                                    </h1>
                                 </TooltipTrigger>
                                 <TooltipContent>
                                     <div className="text-xs font-mono">RUST_HOME</div>
@@ -115,10 +114,10 @@ function RustServiceCard({ serviceData, selectedEnvironmentId }: RustServiceCard
                         <TooltipProvider>
                             <Tooltip>
                                 <TooltipTrigger asChild>
-                                    <Label className="cursor-help flex items-center gap-1.5 text-xs font-medium text-foreground">
+                                    <h2 className="cursor-help flex items-center gap-1.5 text-xs font-medium text-foreground">
                                         {t('rust_service.cargo_home_label')}
                                         <Info className="h-3 w-3 text-muted-foreground" />
-                                    </Label>
+                                    </h2>
                                 </TooltipTrigger>
                                 <TooltipContent>
                                     <div className="text-xs font-mono">CARGO_HOME</div>

@@ -1101,9 +1101,9 @@ export function MySQLService({ serviceData }: MySQLServiceProps) {
         {/* 服务控制 */}
         <div className="p-3 rounded-xl border border-divider bg-content1">
           <div className="flex items-center justify-between mb-2">
-            <Label className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
+            <h1 className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
               {t('mysql_service.service_control')}
-            </Label>
+            </h1>
             <div className="flex items-center gap-2">
               <div className={cn(
                 "w-2 h-2 rounded-full",
@@ -1162,7 +1162,7 @@ export function MySQLService({ serviceData }: MySQLServiceProps) {
             <div className="space-y-4">
               {/* 配置文件路径 */}
               <div>
-                <Label className="text-xs font-medium text-foreground">{t('mysql_service.config_file_label')}</Label>
+                <h1 className="text-sm font-semibold text-foreground">{t('mysql_service.config_file_label')}</h1>
                 <div className="flex items-center gap-2 mt-1">
                   <Input
                     value={configPath}
@@ -1332,9 +1332,9 @@ export function MySQLService({ serviceData }: MySQLServiceProps) {
         {/* 数据库管理 */}
         <div className="p-3 rounded-xl border border-divider bg-content1">
           <div className="flex items-center justify-between mb-2">
-            <Label className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
+            <h1 className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
               {t('mysql_service.db_management')}
-            </Label>
+            </h1>
             {isServiceActive && isInitialized && serviceStatus === ServiceStatus.Running && (
               <Button
                 variant="outline"
@@ -1517,9 +1517,9 @@ export function MySQLService({ serviceData }: MySQLServiceProps) {
         {/* 用户管理 */}
         <div className="p-3 rounded-xl border border-divider bg-content1">
           <div className="flex items-center justify-between mb-2">
-            <Label className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
+            <h1 className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
               {t('mysql_service.user_management')}
-            </Label>
+            </h1>
             {isServiceActive && isInitialized && serviceStatus === ServiceStatus.Running && (
               <Button
                 variant="outline"
@@ -1622,9 +1622,9 @@ export function MySQLService({ serviceData }: MySQLServiceProps) {
 
         {/* 其他操作 */}
         <div className="p-3 rounded-xl border border-divider bg-content1">
-          <Label className="flex items-center gap-1.5 text-sm font-semibold text-foreground mb-2">
+          <h1 className="flex items-center gap-1.5 text-sm font-semibold text-foreground mb-2">
             {t('mysql_service.other_operations')}
-          </Label>
+          </h1>
           {isServiceActive && isInitialized ? (
             <div className="flex gap-2">
               <Button

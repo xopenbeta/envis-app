@@ -206,10 +206,10 @@ export function VenvView({ selectedEnvironmentId, serviceData }: VenvViewProps) 
                         <TooltipProvider>
                             <Tooltip>
                                 <TooltipTrigger asChild>
-                                    <Label className="cursor-help flex items-center gap-1.5 text-sm font-semibold text-foreground">
+                                    <h1 className="cursor-help flex items-center gap-1.5 text-sm font-semibold text-foreground">
                                         {t('python_service.venv_title')}
                                         <Info className="h-3 w-3 text-muted-foreground" />
-                                    </Label>
+                                    </h1>
                                 </TooltipTrigger>
                                 <TooltipContent>
                                     <div className="text-xs space-y-1">

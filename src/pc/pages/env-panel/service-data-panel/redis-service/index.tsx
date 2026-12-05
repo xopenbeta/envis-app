@@ -301,10 +301,10 @@ export function RedisService({ serviceData }: RedisServiceProps) {
 
       <div className="p-3 rounded-xl border border-divider bg-content1">
         <div className="flex items-center justify-between mb-2">
-          <Label className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
+          <h1 className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
             <Database className="h-3.5 w-3.5" />
             {t('redis_service.service_control')}
-          </Label>
+          </h1>
           <div className="flex items-center gap-2">
             <div className={cn(
               "w-2 h-2 rounded-full",
@@ -336,7 +336,7 @@ export function RedisService({ serviceData }: RedisServiceProps) {
       <div className="p-3 rounded-xl border border-divider bg-content1 space-y-3">
         <div className="grid grid-cols-1 gap-3 text-xs">
           <div>
-            <Label className="text-xs font-medium text-foreground">{t('redis_service.config_file_label')}</Label>
+            <h1 className="text-sm font-semibold text-foreground">{t('redis_service.config_file_label')}</h1>
             <div className="flex items-center gap-2 mt-1">
               <Input
                 value={editConfigPath}
@@ -474,7 +474,7 @@ export function RedisService({ serviceData }: RedisServiceProps) {
       </div>
 
       <div className="p-3 rounded-xl border border-divider bg-content1 space-y-3">
-        <Label className="text-sm font-semibold text-foreground">{t('redis_service.other_operations')}</Label>
+        <h1 className="text-sm font-semibold text-foreground">{t('redis_service.other_operations')}</h1>
         <div className="flex flex-wrap gap-2">
           <Button
             size="sm"

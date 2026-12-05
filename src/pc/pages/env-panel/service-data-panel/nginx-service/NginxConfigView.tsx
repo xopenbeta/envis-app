@@ -1,6 +1,5 @@
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip"
 import { toast } from 'sonner'
 import {
@@ -10,11 +9,8 @@ import {
     FolderOpen,
     Info,
     Settings,
-    FileText,
     Server,
-    Cpu,
     RotateCw,
-    ScrollText,
     ShieldCheck
 } from 'lucide-react'
 import type { ReactNode } from 'react'
@@ -427,9 +423,9 @@ export function NginxConfigView({
             {/* Nginx 状态 */}
             <div className="p-3 rounded-xl border border-divider bg-content1">
                 <div className="flex items-center justify-between mb-2">
-                    <Label className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
+                    <h1 className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
                         {t('nginx_service.service_control')}
-                    </Label>
+                    </h1>
                     <div className="flex items-center gap-2">
                         <div className={cn(
                             "w-2 h-2 rounded-full",
@@ -488,22 +484,22 @@ export function NginxConfigView({
             <div className="p-3 rounded-xl border border-divider bg-content1">
                 {isServiceActive ? (
                     <div className="space-y-4">
-                        {/* 配置文件路径：只读，靠右侧按钮选择文件 */}
-                        <div>
-                            <TooltipProvider>
-                                <Tooltip>
-                                    <TooltipTrigger asChild>
-                                        <Label className="cursor-help flex items-center gap-1.5 text-xs font-medium text-foreground">
-                                            {t('nginx_service.config_file_label')}
-                                            <Info className="h-3 w-3 text-muted-foreground" />
-                                        </Label>
-                                    </TooltipTrigger>
-                                    <TooltipContent>
-                                        <div className="text-xs">{t('nginx_service.config_file_tooltip')}</div>
-                                    </TooltipContent>
-                                </Tooltip>
-                            </TooltipProvider>
-                            <div className="flex items-center gap-2 mt-1">
+                        {/* 卡片标题即内容：配置文件 */}
+                        <TooltipProvider>
+                            <Tooltip>
+                                <TooltipTrigger asChild>
+                                    <h1 className="cursor-help flex items-center gap-1.5 text-sm font-semibold text-foreground">
+                                        {t('nginx_service.config_file_label')}
+                                        <Info className="h-3 w-3 text-muted-foreground" />
+                                    </h1>
+                                </TooltipTrigger>
+                                <TooltipContent>
+                                    <div className="text-xs">{t('nginx_service.config_file_tooltip')}</div>
+                                </TooltipContent>
+                            </Tooltip>
+                        </TooltipProvider>
+
+                        <div className="flex items-center gap-2 mt-1">
                                 <div className="relative flex-1 min-w-0">
                                     <Input
                                         value={configPath}
@@ -543,7 +539,6 @@ export function NginxConfigView({
                                     {t('nginx_service.validate')}
                                 </Button>
                             </div>
-                        </div>
 
                         {/* 配置概览 / 配置源码 */}
                         <div className="pt-2 border-t border-divider">
@@ -572,82 +567,65 @@ export function NginxConfigView({
                                 {activeTab === 'overview' ? (
                                     parsedConfig ? (
                                         <div className="space-y-3">
-                                            {/* 关键配置 */}
-                                            <div className="grid grid-cols-2 gap-2">
-                                                <div className="rounded border border-divider bg-white dark:bg-content1/40 p-2">
-                                                    <div className="text-[10px] text-muted-foreground flex items-center gap-1">
-                                                        <ScrollText className="h-3 w-3" />
-                                                        {t('nginx_service.error_log')}
+                                            {/* 关键配置：扁平 key-value 列表 */}
+                                            <div className="text-xs divide-y divide-divider">
+                                                {parsedConfig.errorLog && (
+                                                    <div className="flex items-start justify-between gap-4 py-1.5">
+                                                        <span className="text-muted-foreground shrink-0">{t('nginx_service.error_log')}</span>
+                                                        <span className="font-mono text-right break-all" title={parsedConfig.errorLog}>
+                                                            {parsedConfig.errorLog}
+                                                        </span>
                                                     </div>
-                                                    <div className="font-mono text-xs break-all mt-0.5">
-                                                        {parsedConfig.errorLog || '-'}
+                                                )}
+                                                {parsedConfig.accessLog && (
+                                                    <div className="flex items-start justify-between gap-4 py-1.5">
+                                                        <span className="text-muted-foreground shrink-0">{t('nginx_service.access_log')}</span>
+                                                        <span className="font-mono text-right break-all" title={parsedConfig.accessLog}>
+                                                            {parsedConfig.accessLog}
+                                                        </span>
                                                     </div>
-                                                </div>
-                                                <div className="rounded border border-divider bg-white dark:bg-content1/40 p-2">
-                                                    <div className="text-[10px] text-muted-foreground flex items-center gap-1">
-                                                        <FileText className="h-3 w-3" />
-                                                        {t('nginx_service.access_log')}
+                                                )}
+                                                {parsedConfig.workerProcesses && (
+                                                    <div className="flex items-start justify-between gap-4 py-1.5">
+                                                        <span className="text-muted-foreground shrink-0">{t('nginx_service.worker_processes')}</span>
+                                                        <span className="font-mono text-right">{parsedConfig.workerProcesses}</span>
                                                     </div>
-                                                    <div className="font-mono text-xs break-all mt-0.5">
-                                                        {parsedConfig.accessLog || '-'}
-                                                    </div>
-                                                </div>
-                                                <div className="rounded border border-divider bg-white dark:bg-content1/40 p-2">
-                                                    <div className="text-[10px] text-muted-foreground flex items-center gap-1">
-                                                        <Cpu className="h-3 w-3" />
-                                                        {t('nginx_service.worker_processes')}
-                                                    </div>
-                                                    <div className="font-mono text-xs mt-0.5">
-                                                        {parsedConfig.workerProcesses || '-'}
-                                                    </div>
-                                                </div>
-                                                <div className="rounded border border-divider bg-white dark:bg-content1/40 p-2">
-                                                    <div className="text-[10px] text-muted-foreground flex items-center gap-1">
-                                                        <Server className="h-3 w-3" />
-                                                        {t('nginx_service.server_count')}
-                                                    </div>
-                                                    <div className="font-mono text-xs mt-0.5">
-                                                        {parsedConfig.servers.length}
-                                                    </div>
+                                                )}
+                                                <div className="flex items-start justify-between gap-4 py-1.5">
+                                                    <span className="text-muted-foreground shrink-0">{t('nginx_service.server_list')}</span>
+                                                    <span className="font-mono text-right">{parsedConfig.servers.length}</span>
                                                 </div>
                                             </div>
 
-                                            {/* 服务器列表 */}
-                                            <div className="space-y-2">
-                                                <div className="text-xs text-muted-foreground flex items-center gap-1">
-                                                    <Server className="h-3 w-3" />
-                                                    {t('nginx_service.server_list')}
-                                                </div>
-                                                {parsedConfig.servers.length > 0 ? (
-                                                    parsedConfig.servers.map((server, idx) => (
-                                                        <div
-                                                            key={idx}
-                                                            className="rounded border border-divider bg-white dark:bg-content1/40 p-2 text-xs space-y-1"
-                                                        >
-                                                            <div className="flex items-center justify-between gap-2">
-                                                                <span className="text-muted-foreground shrink-0">{t('nginx_service.domain_label')}</span>
-                                                                <span className="font-mono truncate">
-                                                                    {server.serverName.join(', ') || 'localhost'}
+                                            {/* 服务器：每台一行，域名 · 端口 · 根目录 */}
+                                            {parsedConfig.servers.length > 0 ? (
+                                                <div className="text-xs divide-y divide-divider">
+                                                    {parsedConfig.servers.map((server, idx) => {
+                                                        const domains = server.serverName.join(', ') || 'localhost'
+                                                        const ports = server.listen.join(', ') || '80'
+                                                        return (
+                                                            <div key={idx} className="flex items-center gap-2 py-1.5 min-w-0">
+                                                                <span className="font-mono truncate max-w-[45%]" title={domains}>
+                                                                    {domains}
                                                                 </span>
+                                                                <span className="font-mono text-muted-foreground shrink-0">{ports}</span>
+                                                                {server.root && (
+                                                                    <span
+                                                                        className="font-mono text-muted-foreground truncate flex-1 text-right"
+                                                                        title={server.root}
+                                                                    >
+                                                                        {server.root}
+                                                                    </span>
+                                                                )}
                                                             </div>
-                                                            <div className="flex items-center justify-between gap-2">
-                                                                <span className="text-muted-foreground shrink-0">{t('nginx_service.listen_label')}</span>
-                                                                <span className="font-mono">{server.listen.join(', ') || '80'}</span>
-                                                            </div>
-                                                            {server.root && (
-                                                                <div className="flex items-center justify-between gap-2">
-                                                                    <span className="text-muted-foreground shrink-0">{t('nginx_service.root_label')}</span>
-                                                                    <span className="font-mono truncate">{server.root}</span>
-                                                                </div>
-                                                            )}
-                                                        </div>
-                                                    ))
-                                                ) : (
-                                                    <div className="text-xs text-muted-foreground text-center py-2">
-                                                        {t('nginx_service.no_server_config')}
-                                                    </div>
-                                                )}
-                                            </div>
+                                                        )
+                                                    })}
+                                                </div>
+                                            ) : (
+                                                <div className="text-xs text-muted-foreground py-2">
+                                                    {t('nginx_service.no_server_config')}
+                                                </div>
+                                            )}
                                         </div>
                                     ) : (
                                         <div className="text-xs text-muted-foreground text-center py-2">

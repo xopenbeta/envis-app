@@ -388,10 +388,10 @@ export function HostManagementView({
             <div className="p-3 rounded-xl border border-divider bg-content1">
                 <div className="flex justify-between w-full items-center mb-4">
                     <div>
-                        <Label className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
+                        <h1 className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
                             <Globe className="h-3.5 w-3.5" />
                             {t('host_service.hosts_management')}
-                        </Label>
+                        </h1>
                     </div>
                     <div className="flex gap-2">
                         <Button

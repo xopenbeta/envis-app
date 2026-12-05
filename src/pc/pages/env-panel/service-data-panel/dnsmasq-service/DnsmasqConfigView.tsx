@@ -181,9 +181,9 @@ export function DnsmasqConfigView({
             {/* 控制面板 */}
             <div className="p-3 rounded-xl border border-divider bg-content1">
                 <div className="flex items-center justify-between mb-2">
-                    <Label className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
+                    <h1 className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
                         {t('dnsmasq_service.service_control')}
-                    </Label>
+                    </h1>
                     <div className="flex items-center gap-2">
                         <div className={cn(
                             "w-2 h-2 rounded-full",
@@ -232,9 +232,9 @@ export function DnsmasqConfigView({
 
             {/* 配置路径设置 */}
             <div className="p-3 rounded-xl border border-divider bg-content1">
-                <Label className="flex items-center gap-1.5 text-sm font-semibold text-foreground mb-2">
+                <h1 className="flex items-center gap-1.5 text-sm font-semibold text-foreground mb-2">
                     {t('dnsmasq_service.config_file_settings')}
-                </Label>
+                </h1>
                 <div className="space-y-4">
                     <div className="space-y-2">
                         <Label htmlFor="config-path" className="text-xs text-muted-foreground font-normal">{t('dnsmasq_service.config_path_label')}</Label>

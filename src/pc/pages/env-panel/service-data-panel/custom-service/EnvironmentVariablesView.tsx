@@ -102,10 +102,10 @@ export function EnvironmentVariablesView({
                     <TooltipProvider>
                         <Tooltip>
                             <TooltipTrigger asChild>
-                                <Label className="cursor-help flex items-center gap-1.5 text-sm font-semibold text-foreground">
+                                <h1 className="cursor-help flex items-center gap-1.5 text-sm font-semibold text-foreground">
                                     {t('custom_service.env_var_config_label')}
                                     <Info className="h-3 w-3 text-muted-foreground" />
-                                </Label>
+                                </h1>
                             </TooltipTrigger>
                             <TooltipContent>
                                 <div className="text-xs space-y-1">

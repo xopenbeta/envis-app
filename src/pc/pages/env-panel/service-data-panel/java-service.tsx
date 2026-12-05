@@ -582,9 +582,9 @@ function JavaServiceCard({ serviceData, selectedEnvironmentId }: JavaServiceCard
                     {/* JAVA_HOME 配置 */}
                     <div>
                         <div className="flex items-center justify-between mb-1">
-                            <Label className="text-sm font-semibold text-foreground">
+                            <h1 className="text-sm font-semibold text-foreground">
                                 {t('java_service.java_home_label')}
-                            </Label>
+                            </h1>
                         </div>
                         <p className="text-[10px] text-muted-foreground dark:text-muted-foreground mb-2">
                             {t('java_service.java_home_desc')}
@@ -601,7 +601,7 @@ function JavaServiceCard({ serviceData, selectedEnvironmentId }: JavaServiceCard
                     {/* JAVA_OPTS 配置 */}
                     <div>
                         <div className="flex items-center justify-between mb-1">
-                        <Label className="text-xs font-medium text-foreground">{t('java_service.java_opts_label')}</Label>
+                        <h2 className="text-xs font-medium text-foreground">{t('java_service.java_opts_label')}</h2>
                         </div>
                         <p className="text-[10px] text-muted-foreground dark:text-muted-foreground mb-2">
                             {t('java_service.java_opts_desc')}
@@ -633,9 +633,9 @@ function JavaServiceCard({ serviceData, selectedEnvironmentId }: JavaServiceCard
                             <Collapsible open={isJavaInfoExpanded} onOpenChange={setIsJavaInfoExpanded}>
                                 <CollapsibleTrigger asChild>
                                     <div className="flex items-center justify-between mb-2 cursor-pointer">
-                                        <Label className="text-xs font-medium text-foreground flex items-center gap-1">
+                                        <h2 className="text-xs font-medium text-foreground flex items-center gap-1">
                                             {t('java_service.java_version_info')}
-                                        </Label>
+                                        </h2>
                                         <ChevronDown className={`h-3.5 w-3.5 text-muted-foreground transition-transform ${isJavaInfoExpanded ? 'rotate-180' : ''}`} />
                                     </div>
                                 </CollapsibleTrigger>
@@ -759,10 +759,10 @@ function JavaServiceCard({ serviceData, selectedEnvironmentId }: JavaServiceCard
                                     <TooltipProvider>
                                         <Tooltip>
                                             <TooltipTrigger asChild>
-                                                <Label className="cursor-help flex items-center gap-1.5 text-xs font-medium text-foreground">
+                                                <h1 className="cursor-help flex items-center gap-1.5 text-sm font-semibold text-foreground">
                                                     {t('java_service.maven_home_label')}
                                                     <Info className="h-3 w-3 text-muted-foreground" />
-                                                </Label>
+                                                </h1>
                                             </TooltipTrigger>
                                             <TooltipContent>
                                                 <div className="text-xs font-mono">MAVEN_HOME | M2_HOME</div>
@@ -788,10 +788,10 @@ function JavaServiceCard({ serviceData, selectedEnvironmentId }: JavaServiceCard
                                     <TooltipProvider>
                                         <Tooltip>
                                             <TooltipTrigger asChild>
-                                                <Label className="cursor-help flex items-center gap-1.5 text-xs font-medium text-foreground">
+                                                <h2 className="cursor-help flex items-center gap-1.5 text-xs font-medium text-foreground">
                                                     {t('java_service.maven_repo_label')}
                                                     <Info className="h-3 w-3 text-muted-foreground" />
-                                                </Label>
+                                                </h2>
                                             </TooltipTrigger>
                                             <TooltipContent>
                                                 <div className="text-xs font-mono">MAVEN_REPO_URL</div>
@@ -861,10 +861,10 @@ function JavaServiceCard({ serviceData, selectedEnvironmentId }: JavaServiceCard
                                     <TooltipProvider>
                                         <Tooltip>
                                             <TooltipTrigger asChild>
-                                                <Label className="cursor-help flex items-center gap-1.5 text-xs font-medium text-foreground">
+                                                <h2 className="cursor-help flex items-center gap-1.5 text-xs font-medium text-foreground">
                                                     {t('java_service.maven_local_repo_label')}
                                                     <Info className="h-3 w-3 text-muted-foreground" />
-                                                </Label>
+                                                </h2>
                                             </TooltipTrigger>
                                             <TooltipContent>
                                                 <div className="text-xs font-mono">MAVEN_LOCAL_REPO</div>
@@ -957,10 +957,10 @@ function JavaServiceCard({ serviceData, selectedEnvironmentId }: JavaServiceCard
                                     <TooltipProvider>
                                         <Tooltip>
                                             <TooltipTrigger asChild>
-                                                <Label className="cursor-help flex items-center gap-1.5 text-xs font-medium text-foreground">
+                                                <h1 className="cursor-help flex items-center gap-1.5 text-sm font-semibold text-foreground">
                                                     {t('java_service.gradle_home_label')}
                                                     <Info className="h-3 w-3 text-muted-foreground" />
-                                                </Label>
+                                                </h1>
                                             </TooltipTrigger>
                                             <TooltipContent>
                                                 <div className="text-xs font-mono">GRADLE_HOME</div>
@@ -1003,10 +1003,10 @@ function JavaServiceCard({ serviceData, selectedEnvironmentId }: JavaServiceCard
                                     <TooltipProvider>
                                         <Tooltip>
                                             <TooltipTrigger asChild>
-                                                <Label className="cursor-help flex items-center gap-1.5 text-xs font-medium text-foreground">
+                                                <h2 className="cursor-help flex items-center gap-1.5 text-xs font-medium text-foreground">
                                                     {t('java_service.gradle_user_home_label')}
                                                     <Info className="h-3 w-3 text-muted-foreground" />
-                                                </Label>
+                                                </h2>
                                             </TooltipTrigger>
                                             <TooltipContent>
                                                 <div className="text-xs font-mono">GRADLE_USER_HOME</div>
