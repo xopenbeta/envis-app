@@ -504,27 +504,28 @@ export function NginxConfigView({
                                 </Tooltip>
                             </TooltipProvider>
                             <div className="flex items-center gap-2 mt-1">
-                                <Input
-                                    value={configPath}
-                                    readOnly
-                                    placeholder={t('nginx_service.config_path_placeholder')}
-                                    className="flex-1 h-8 text-xs bg-content2 border-divider cursor-default focus-visible:ring-0"
-                                />
-                                <Button
-                                    size="sm"
-                                    variant="outline"
-                                    onClick={handleSelectConfigFile}
-                                    disabled={isSelectingFile}
-                                    className="h-8 px-2 gap-1 text-xs bg-content1 dark:bg-content1/40 border-divider"
-                                    aria-label={t('nginx_service.select_config_file')}
-                                    title={t('nginx_service.select_config_file')}
-                                >
-                                    {isSelectingFile ? (
-                                        <RefreshCw className="h-3.5 w-3.5 animate-spin" />
-                                    ) : (
-                                        <FolderOpen className="h-3.5 w-3.5" />
-                                    )}
-                                </Button>
+                                <div className="relative flex-1 min-w-0">
+                                    <Input
+                                        value={configPath}
+                                        readOnly
+                                        placeholder={t('nginx_service.config_path_placeholder')}
+                                        className="h-8 text-xs bg-content2 border-divider cursor-default focus-visible:ring-0 pr-8"
+                                    />
+                                    <button
+                                        type="button"
+                                        onClick={handleSelectConfigFile}
+                                        disabled={isSelectingFile}
+                                        aria-label={t('nginx_service.select_config_file')}
+                                        title={t('nginx_service.select_config_file')}
+                                        className="absolute right-1 top-1/2 -translate-y-1/2 inline-flex h-6 w-6 items-center justify-center rounded-xs text-muted-foreground hover:text-foreground hover:bg-content2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus disabled:pointer-events-none disabled:opacity-50"
+                                    >
+                                        {isSelectingFile ? (
+                                            <RefreshCw className="h-3.5 w-3.5 animate-spin" />
+                                        ) : (
+                                            <FolderOpen className="h-3.5 w-3.5" />
+                                        )}
+                                    </button>
+                                </div>
                                 <Button
                                     size="sm"
                                     variant="outline"

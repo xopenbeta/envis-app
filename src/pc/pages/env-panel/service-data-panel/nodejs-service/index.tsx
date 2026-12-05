@@ -295,20 +295,6 @@ function NodeServiceCard({ serviceData, selectedEnvironmentId }: NodeServiceCard
             )}
 
             <div className="w-full p-3 space-y-3 rounded-xl border border-divider bg-content1">
-                {/* 自动保存状态：保存中 / 刚保存成功 */}
-                <div className="flex items-center justify-end h-4 -mb-2">
-                    {isSaving ? (
-                        <span className="inline-flex items-center gap-1 text-[10px] text-muted-foreground">
-                            <Loader2 className="h-3 w-3 animate-spin" />
-                            {t('node_service.saving')}
-                        </span>
-                    ) : justSaved ? (
-                        <span className="inline-flex items-center gap-1 text-[10px] text-muted-foreground">
-                            <Check className="h-3 w-3" />
-                            {t('node_service.saved')}
-                        </span>
-                    ) : null}
-                </div>
 
                 {/* Registry Configuration */}
                 <div>
