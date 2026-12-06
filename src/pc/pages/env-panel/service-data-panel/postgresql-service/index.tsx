@@ -945,18 +945,12 @@ export function PostgreSQLService({ serviceData }: PostgreSQLServiceProps) {
                     <span className="text-muted-foreground shrink-0">{t('postgresql_service.data_dir_label')}</span>
                     <div className="flex items-center gap-1 min-w-0">
                       <span className="font-mono truncate" title={postgresqlConfig?.dataPath || undefined}>{postgresqlConfig?.dataPath || t('postgresql_service.not_configured')}</span>
-                      <button type="button" onClick={() => postgresqlConfig?.dataPath && openFolderInFinder(postgresqlConfig.dataPath)} disabled={!postgresqlConfig?.dataPath} aria-label={t('postgresql_service.open_dir_title')} title={t('postgresql_service.open_dir_title')} className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-xs text-muted-foreground hover:text-foreground hover:bg-content2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus disabled:pointer-events-none disabled:opacity-50">
-                        <FolderOpen className="h-3.5 w-3.5" />
-                      </button>
                     </div>
                   </div>
                   <div className="flex items-center justify-between gap-2 py-1.5">
                     <span className="text-muted-foreground shrink-0">{t('postgresql_service.log_file_label')}</span>
                     <div className="flex items-center gap-1 min-w-0">
                       <span className="font-mono truncate" title={postgresqlConfig?.logPath || undefined}>{postgresqlConfig?.logPath || t('postgresql_service.not_configured')}</span>
-                      <button type="button" onClick={() => postgresqlConfig?.logPath && openFolderInFinder(postgresqlConfig.logPath)} disabled={!postgresqlConfig?.logPath} aria-label={t('postgresql_service.open_dir_title')} title={t('postgresql_service.open_dir_title')} className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-xs text-muted-foreground hover:text-foreground hover:bg-content2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus disabled:pointer-events-none disabled:opacity-50">
-                        <FolderOpen className="h-3.5 w-3.5" />
-                      </button>
                     </div>
                   </div>
                   <div className="flex items-center justify-between gap-2 py-1.5">

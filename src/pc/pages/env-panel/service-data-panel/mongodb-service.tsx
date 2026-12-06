@@ -1221,16 +1221,6 @@ export function MongoDBService({ serviceData }: MongoDBServiceProps) {
                       <span className="font-mono truncate" title={mongoConfig?.dataPath || undefined}>
                         {mongoConfig?.dataPath || t('mongodb.not_configured')}
                       </span>
-                      <button
-                        type="button"
-                        onClick={() => mongoConfig?.dataPath && openFolderInFinder(mongoConfig.dataPath)}
-                        disabled={!mongoConfig?.dataPath}
-                        aria-label={t('common.open_folder')}
-                        title={t('common.open_folder')}
-                        className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-xs text-muted-foreground hover:text-foreground hover:bg-content2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus disabled:pointer-events-none disabled:opacity-50"
-                      >
-                        <FolderOpen className="h-3.5 w-3.5" />
-                      </button>
                     </div>
                   </div>
                   <div className="flex items-center justify-between gap-2 py-1.5">
@@ -1239,16 +1229,6 @@ export function MongoDBService({ serviceData }: MongoDBServiceProps) {
                       <span className="font-mono truncate" title={mongoConfig?.logPath || undefined}>
                         {mongoConfig?.logPath || t('mongodb.not_configured')}
                       </span>
-                      <button
-                        type="button"
-                        onClick={() => mongoConfig?.logPath && openFolderInFinder(mongoConfig.logPath)}
-                        disabled={!mongoConfig?.logPath}
-                        aria-label={t('common.open_folder')}
-                        title={t('common.open_folder')}
-                        className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-xs text-muted-foreground hover:text-foreground hover:bg-content2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus disabled:pointer-events-none disabled:opacity-50"
-                      >
-                        <FolderOpen className="h-3.5 w-3.5" />
-                      </button>
                     </div>
                   </div>
                   <div className="flex items-center justify-between gap-2 py-1.5">
