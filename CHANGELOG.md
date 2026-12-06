@@ -1,5 +1,19 @@
 # 更新日志 / Changelog
 
+## [0.16.0] - 2026-12-06
+
+### 新增 / Added
+- ✨ Config tabs: Nginx/Apache and MySQL/MariaDB/PostgreSQL/MongoDB/Redis now provide "Overview / Source" tabs with syntax-highlighted configuration source.
+- ✨ 配置 Tab：Nginx/Apache 与 MySQL/MariaDB/PostgreSQL/MongoDB/Redis 配置区新增「配置概览 / 配置源码」切换，源码带语法高亮。
+- ✨ Database config overview: MySQL, MariaDB, PostgreSQL and MongoDB show a flat key-value overview (config file, data directory, log file, host, port).
+- ✨ 数据库配置概览：MySQL、MariaDB、PostgreSQL、MongoDB 以扁平 key-value 展示配置文件、数据目录、日志文件、主机与端口。
+- ✨ Nginx config validation: new `nginx -t` check with a pass/fail toast.
+- ✨ Nginx 配置校验：新增 `nginx -t` 校验，结果以 toast 提示。
+- ✨ Node.js settings auto-save: registry, config prefix and PNPM_HOME are saved with 600ms debounce, folder picker and save status.
+- ✨ Node.js 设置自动保存：仓库地址、配置前缀、PNPM_HOME 支持 600ms 防抖自动保存，并带文件夹选择与保存状态提示。
+- ✨ Node.js version docs: the panel title and icon link to the localized envis.app Node.js versions article.
+- ✨ Node.js 版本说明入口：面板标题与图标可跳转到对应语言的 envis.app Node.js 版本说明。
+
 ## [0.15.0] - 2026-11-28
 
 ### 新增 / Added
