@@ -5,6 +5,7 @@ import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { toast } from 'sonner'
 import { useTranslation } from 'react-i18next'
+import { ConfigTabsPanel } from '../common/ConfigTabs'
 import {
   Database,
   BarChart3,
@@ -901,10 +902,13 @@ export function MariaDBService({ serviceData }: MariaDBServiceProps) {
                 </div>
               </div>
 
-              {/* 配置概览 */}
-              <div className="pt-2 border-t border-divider">
-                <h2 className="text-xs font-medium text-foreground mb-1">{t('mariadb_service.config_overview')}</h2>
-                <div className="text-xs divide-y divide-divider">
+              {/* 配置概览 / 配置源码 */}
+              <ConfigTabsPanel
+                configPath={configPath}
+                language="ini"
+                emptyText={t('common.no_config_content')}
+                overview={
+                  <div className="text-xs divide-y divide-divider">
                   <div className="flex items-center justify-between gap-2 py-1.5">
                     <span className="text-muted-foreground shrink-0">{t('mariadb_service.data_dir_label')}</span>
                     <div className="flex items-center gap-1 min-w-0">
@@ -929,8 +933,9 @@ export function MariaDBService({ serviceData }: MariaDBServiceProps) {
                     <span className="text-muted-foreground shrink-0">{t('mariadb_service.port_from_config')}</span>
                     <span className="font-mono">{mariadbConfig?.port ?? t('mariadb_service.not_configured')}</span>
                   </div>
-                </div>
-              </div>
+                  </div>
+                }
+              />
 
               {/* 管理工具 */}
               <div>

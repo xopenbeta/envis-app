@@ -55,6 +55,7 @@ import { cn } from '@/lib/utils'
 import { ServiceData, ServiceDataStatus, ServiceStatus } from '@/types/index'
 import { useState, useEffect, useMemo, useCallback, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
+import { ConfigTabsPanel } from './common/ConfigTabs'
 import { useAtom } from 'jotai'
 import { selectedEnvironmentIdAtom } from '../../../store/environment'
 import { useFileOperations } from "@/hooks/file-operations"
@@ -1211,10 +1212,13 @@ export function MongoDBService({ serviceData }: MongoDBServiceProps) {
                 </div>
               </div>
 
-              {/* 配置概览 */}
-              <div className="pt-2 border-t border-divider">
-                <h2 className="text-xs font-medium text-foreground mb-1">{t('mongodb.config_overview')}</h2>
-                <div className="text-xs divide-y divide-divider">
+              {/* 配置概览 / 配置源码 */}
+              <ConfigTabsPanel
+                configPath={configPath}
+                language="yaml"
+                emptyText={t('common.no_config_content')}
+                overview={
+                  <div className="text-xs divide-y divide-divider">
                   <div className="flex items-center justify-between gap-2 py-1.5">
                     <span className="text-muted-foreground shrink-0">{t('mongodb.data_dir')}</span>
                     <div className="flex items-center gap-1 min-w-0">
@@ -1239,8 +1243,9 @@ export function MongoDBService({ serviceData }: MongoDBServiceProps) {
                     <span className="text-muted-foreground shrink-0">{t('mongodb.port_readonly')}</span>
                     <span className="font-mono">{mongoConfig?.port || 27017}</span>
                   </div>
-                </div>
-              </div>
+                  </div>
+                }
+              />
 
               {/* 管理工具 */}
               <div>

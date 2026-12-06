@@ -1,5 +1,8 @@
 {
   "common": {
+    "config_overview": "配置概览",
+    "config_source": "配置源码",
+    "no_config_content": "暂无配置内容",
     "cancel": "取消",
     "confirm": "确定",
     "create": "创建",

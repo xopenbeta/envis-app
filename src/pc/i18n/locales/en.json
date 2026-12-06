@@ -1,5 +1,8 @@
 {
   "common": {
+    "config_overview": "Configuration Overview",
+    "config_source": "Configuration Source",
+    "no_config_content": "No configuration content",
     "cancel": "Cancel",
     "confirm": "Confirm",
     "create": "Create",

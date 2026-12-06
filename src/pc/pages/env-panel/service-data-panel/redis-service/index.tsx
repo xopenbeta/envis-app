@@ -5,6 +5,7 @@ import { Label } from "@/components/ui/label"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { toast } from 'sonner'
 import { useTranslation } from 'react-i18next'
+import { ConfigTabsPanel } from '../common/ConfigTabs'
 import { Database, FolderOpen, Power, PowerOff, RefreshCw, RotateCw, FileText, Settings, Terminal } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { DownloadStatus, NeedDownloadServices, ServiceData, ServiceDataStatus, ServiceStatus } from '@/types/index'
@@ -378,9 +379,15 @@ export function RedisService({ serviceData }: RedisServiceProps) {
               )}
             </div>
           </div>
-          <div className="pt-2 border-t border-divider space-y-3">
-            <div>
-              <Label className="text-xs font-medium text-foreground">{t('redis_service.log_file_label')}</Label>
+        {/* 配置概览 / 配置源码 */}
+        <ConfigTabsPanel
+          configPath={runtimeConfig.configPath || configPath}
+          language="redis"
+          emptyText={t('common.no_config_content')}
+          overview={
+            <>
+          <div>
+            <Label className="text-xs font-medium text-foreground">{t('redis_service.log_file_label')}</Label>
               <div className="flex items-center gap-2 mt-1">
                 <Input
                   value={runtimeConfig.logPath}
@@ -443,8 +450,12 @@ export function RedisService({ serviceData }: RedisServiceProps) {
                 </div>
               </div>
             </div>
-            <div>
-              <Label className="text-xs font-medium text-foreground">{t('redis_service.management_tools')}</Label>
+            </>
+          }
+        />
+
+        <div>
+          <Label className="text-xs font-medium text-foreground">{t('redis_service.management_tools')}</Label>
               <div className="flex items-center gap-2 mt-1">
                 <Button
                   size="sm"
@@ -469,7 +480,6 @@ export function RedisService({ serviceData }: RedisServiceProps) {
                 </Button>
               </div>
             </div>
-          </div>
         </div>
       </div>
 
