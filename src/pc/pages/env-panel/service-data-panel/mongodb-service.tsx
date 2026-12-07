@@ -56,6 +56,8 @@ import { cn } from '@/lib/utils'
 import { ServiceData, ServiceDataStatus, ServiceStatus } from '@/types/index'
 import { useState, useEffect, useMemo, useCallback, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
+import ReactMarkdown from 'react-markdown'
+import rehypeHighlight from 'rehype-highlight'
 import { useAtom } from 'jotai'
 import { selectedEnvironmentIdAtom } from '../../../store/environment'
 import { useFileOperations } from "@/hooks/file-operations"
@@ -87,6 +89,9 @@ export function MongoDBService({ serviceData }: MongoDBServiceProps) {
 
   // MongoDB 配置状态
   const [mongoConfig, setMongoConfig] = useState<MongoDBConfig | null>(null)
+  // 配置文件原文（「配置源码」tab 用）
+  const [rawConfig, setRawConfig] = useState('')
+  const [activeTab, setActiveTab] = useState<'overview' | 'source'>('overview')
 
   // 初始化状态
   const [isInitialized, setIsInitialized] = useState<boolean | null>(null)
@@ -128,8 +133,6 @@ export function MongoDBService({ serviceData }: MongoDBServiceProps) {
   const [isStopping, setIsStopping] = useState(false)
   const [isRestarting, setIsRestarting] = useState(false)
 
-  // 当前选中的 Tab
-  const [activeTab, setActiveTab] = useState<'connection' | 'config'>('config')
 
   // 用户管理相关状态
   const [users, setUsers] = useState<Array<{
@@ -506,6 +509,7 @@ export function MongoDBService({ serviceData }: MongoDBServiceProps) {
     } else {
       // 服务未激活时清空配置
       setMongoConfig(null)
+      setRawConfig('')
       return () => { } // 确保所有路径都有返回值
     }
   }, [isServiceActive, isInitialized])
@@ -615,11 +619,9 @@ export function MongoDBService({ serviceData }: MongoDBServiceProps) {
     console.log('zws 加载 MongoDB 配置', serviceData)
     setIsLoading(true)
     try {
-      const config = await getMongodbConfig(selectedEnvironmentId, serviceData)
-      console.log(`zws 2452`, config)
-      if (config) {
-        setMongoConfig(config)
-      }
+      const { config, raw } = await getMongodbConfig(selectedEnvironmentId, serviceData)
+      if (config) setMongoConfig(config)
+      setRawConfig(raw)
     } catch (error) {
       toast.error(t('mongodb.config_load_error', { message: error }))
     } finally {
@@ -1161,6 +1163,33 @@ export function MongoDBService({ serviceData }: MongoDBServiceProps) {
         <div className="p-3 rounded-xl border border-divider bg-content1">
           {isServiceActive && isInitialized ? (
             <div className="space-y-4">
+              {/* 概览 / 源码 切换 */}
+              <div className="flex items-center gap-4 border-b border-divider">
+                {([
+                  { key: 'overview' as const, label: t('mongodb.config_overview') },
+                  { key: 'source' as const, label: t('mongodb.config_source') },
+                ]).map((tab) => (
+                  <button
+                    key={tab.key}
+                    type="button"
+                    onClick={() => setActiveTab(tab.key)}
+                    className={cn(
+                      "relative -mb-px pb-2 text-xs font-medium transition-colors",
+                      activeTab === tab.key
+                        ? "text-foreground"
+                        : "text-muted-foreground hover:text-foreground"
+                    )}
+                  >
+                    {tab.label}
+                    {activeTab === tab.key && (
+                      <span className="absolute inset-x-0 -bottom-px h-0.5 rounded-full bg-primary" />
+                    )}
+                  </button>
+                ))}
+              </div>
+
+              {activeTab === 'overview' ? (
+                <>
               {/* 解析错误提示 */}
               {mongoConfig?.parseError && (
                 <Alert variant="destructive" className="border-danger p-2">
@@ -1212,12 +1241,11 @@ export function MongoDBService({ serviceData }: MongoDBServiceProps) {
               {/* 数据目录 */}
               <div className="pt-2 border-t border-divider">
                 <Label className="text-xs font-medium text-foreground">{t('mongodb.data_dir')}</Label>
-                <p className="text-[10px] text-muted-foreground">{t('mongodb.from_config_file')}</p>
                 <Input
                   value={mongoConfig?.dataPath || t('mongodb.not_configured')}
                   readOnly
                   className={cn(
-                    "h-8 text-xs mt-1 bg-content2 border-divider",
+                    "h-8 text-xs mt-2 bg-content2 border-divider",
                     !mongoConfig?.dataPath && "text-muted-foreground"
                   )}
                 />
@@ -1226,12 +1254,11 @@ export function MongoDBService({ serviceData }: MongoDBServiceProps) {
               {/* 日志路径 */}
               <div>
                 <Label className="text-xs font-medium text-foreground">{t('mongodb.log_file')}</Label>
-                <p className="text-[10px] text-muted-foreground">{t('mongodb.from_config_file')}</p>
                 <Input
                   value={mongoConfig?.logPath || t('mongodb.not_configured')}
                   readOnly
                   className={cn(
-                    "h-8 text-xs mt-1 bg-content2 border-divider",
+                    "h-8 text-xs mt-2 bg-content2 border-divider",
                     !mongoConfig?.logPath && "text-muted-foreground"
                   )}
                 />
@@ -1241,20 +1268,18 @@ export function MongoDBService({ serviceData }: MongoDBServiceProps) {
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <Label className="text-xs font-medium text-foreground">{t('mongodb.host')}</Label>
-                  <p className="text-[10px] text-muted-foreground">{t('mongodb.from_config_file')}</p>
-                  <Input
+                    <Input
                     value={mongoConfig?.bindIp || 'localhost'}
                     readOnly
-                    className="text-xs h-8 bg-content2 border-divider mt-1"
+                    className="text-xs h-8 bg-content2 border-divider mt-2"
                   />
                 </div>
                 <div>
                   <Label className="text-xs font-medium text-foreground">{t('mongodb.port_readonly')}</Label>
-                  <p className="text-[10px] text-muted-foreground">{t('mongodb.from_config_file')}</p>
-                  <Input
+                    <Input
                     value={mongoConfig?.port || 27017}
                     readOnly
-                    className="text-xs h-8 bg-content2 border-divider mt-1"
+                    className="text-xs h-8 bg-content2 border-divider mt-2"
                   />
                 </div>
               </div>
@@ -1307,6 +1332,22 @@ export function MongoDBService({ serviceData }: MongoDBServiceProps) {
                   </Button>
                 </div>
               </div>
+                  </>
+                ) : (
+                  <div className="max-h-[420px] overflow-auto">
+                    {rawConfig ? (
+                      <div className="md">
+                        <ReactMarkdown rehypePlugins={[rehypeHighlight]}>
+                          {'````yaml\n' + rawConfig + '\n````'}
+                        </ReactMarkdown>
+                      </div>
+                    ) : (
+                      <div className="text-xs text-muted-foreground text-center py-2">
+                        {t('mongodb.no_config_content')}
+                      </div>
+                    )}
+                  </div>
+                )}
             </div>
           ) : (
             <div className="text-center py-6 text-muted-foreground bg-content1 rounded-lg border border-dashed border-divider">

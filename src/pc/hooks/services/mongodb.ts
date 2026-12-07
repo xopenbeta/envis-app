@@ -26,11 +26,13 @@ export async function getMongodbConfig(environmentId: string, serviceData: Servi
     const result = await ipcGetMongoConfig(environmentId, serviceData);
     console.log('zws MongoDB 配置结果:', result);
     // 如果成功且有内容,解析 YAML 配置并返回完整结果
+    // raw 是配置文件原文：「配置源码」tab 要展示原文，不能只留解析后的字段
     if (result.success && result.data?.content) {
-        return parseMongoDBYamlConfig(result.data.content);
+        const raw = result.data.content;
+        return { config: parseMongoDBYamlConfig(raw), raw };
     }
-    
-    return null;
+
+    return { config: null, raw: '' };
 }
 
 /**
