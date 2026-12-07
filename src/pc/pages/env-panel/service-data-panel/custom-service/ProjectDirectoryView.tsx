@@ -154,10 +154,11 @@ export function ProjectDirectoryView({ selectedEnvironmentId, serviceData, statu
         <TooltipProvider delayDuration={0}>
             <div className="p-3 rounded-xl border border-divider bg-content1">
                 {/* 项目目录标题 */}
-                <div className="mb-2">
-                    <Label className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
+                <div className="flex items-start justify-between gap-2 mb-2">
+                    <h1 className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
                         {t('custom_service.project_dir_label')}
-                    </Label>
+                    </h1>
+                    <SaveStatus isSaving={isSaving} justSaved={justSaved} />
                 </div>
                 <p className="text-[10px] text-muted-foreground">
                     {t('custom_service.project_dir_desc')}

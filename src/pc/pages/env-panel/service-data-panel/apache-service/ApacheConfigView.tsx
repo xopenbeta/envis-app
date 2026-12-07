@@ -11,9 +11,6 @@ import {
     PowerOff,
     RefreshCw,
     RotateCw,
-    ScrollText,
-    FileText,
-    Server,
     Settings,
     ShieldCheck,
 } from 'lucide-react'
@@ -381,9 +378,9 @@ export function ApacheConfigView({
             {/* 服务控制 */}
             <div className="p-3 rounded-xl border border-divider bg-content1">
                 <div className="flex items-center justify-between mb-2">
-                    <Label className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
+                    <h1 className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
                         {t('apache_service.service_control')}
-                    </Label>
+                    </h1>
                     <div className="flex items-center gap-2">
                         <div className={cn(
                             "w-2 h-2 rounded-full",
@@ -437,66 +434,65 @@ export function ApacheConfigView({
             {/* 配置管理 */}
             <div className="p-3 rounded-xl border border-divider bg-content1">
                 {isServiceActive ? (
-                    <div className="space-y-4">
-                        {/* 配置文件路径：只读，靠右侧按钮选择文件 */}
-                        <div>
+                    <div>
+                        {/* 卡片标题即内容：配置文件；校验按钮与标题同一行，不撑高 */}
+                        <div className="flex items-center justify-between gap-2">
                             <TooltipProvider>
                                 <Tooltip>
                                     <TooltipTrigger asChild>
-                                        <Label className="cursor-help flex items-center gap-1.5 text-xs font-medium text-foreground">
+                                        <h1 className="cursor-help flex items-center gap-1.5 text-sm font-semibold text-foreground">
                                             {t('apache_service.config_file_label')}
                                             <Info className="h-3 w-3 text-muted-foreground" />
-                                        </Label>
+                                        </h1>
                                     </TooltipTrigger>
                                     <TooltipContent>
                                         <div className="text-xs">{t('apache_service.config_file_tooltip')}</div>
                                     </TooltipContent>
                                 </Tooltip>
                             </TooltipProvider>
-                            <div className="flex items-center gap-2 mt-1">
-                                <Input
-                                    value={configPath}
-                                    readOnly
-                                    placeholder={t('apache_service.config_path_placeholder')}
-                                    className="flex-1 h-8 text-xs bg-content2 border-divider cursor-default focus-visible:ring-0"
-                                />
-                                <Button
-                                    size="sm"
-                                    variant="outline"
-                                    onClick={handleSelectConfigFile}
-                                    disabled={isSelectingFile}
-                                    className="h-8 px-2 gap-1 text-xs bg-content1 dark:bg-content1/40 border-divider"
-                                    aria-label={t('apache_service.select_config_file')}
-                                    title={t('apache_service.select_config_file')}
-                                >
-                                    {isSelectingFile ? (
-                                        <RefreshCw className="h-3.5 w-3.5 animate-spin" />
-                                    ) : (
-                                        <FolderOpen className="h-3.5 w-3.5" />
-                                    )}
-                                    {t('apache_service.select_config_file')}
-                                </Button>
-                                <Button
-                                    size="sm"
-                                    variant="outline"
-                                    onClick={handleValidateConfig}
-                                    disabled={!configPath || isValidating}
-                                    className="h-8 px-2 gap-1 text-xs bg-content1 dark:bg-content1/40 border-divider"
-                                    aria-label={t('apache_service.validate')}
-                                    title={t('apache_service.validate')}
-                                >
-                                    {isValidating ? (
-                                        <RefreshCw className="h-3.5 w-3.5 animate-spin" />
-                                    ) : (
-                                        <ShieldCheck className="h-3.5 w-3.5 text-success" />
-                                    )}
-                                    {isValidating ? t('apache_service.validating') : t('apache_service.validate')}
-                                </Button>
-                            </div>
+                            <Button
+                                size="sm"
+                                variant="outline"
+                                onClick={handleValidateConfig}
+                                disabled={!configPath || isValidating}
+                                className="h-5 shrink-0 px-1.5 gap-1 text-xs leading-none bg-content1 dark:bg-content1/40 border-divider"
+                                aria-label={t('apache_service.validate')}
+                                title={t('apache_service.validate')}
+                            >
+                                {isValidating ? (
+                                    <RefreshCw className="h-3 w-3 animate-spin" />
+                                ) : (
+                                    <ShieldCheck className="h-3 w-3 text-success" />
+                                )}
+                                {isValidating ? t('apache_service.validating') : t('apache_service.validate')}
+                            </Button>
+                        </div>
+
+                        <div className="relative mt-2">
+                            <Input
+                                value={configPath}
+                                readOnly
+                                placeholder={t('apache_service.config_path_placeholder')}
+                                className="h-8 text-xs bg-content2 border-divider focus-visible:ring-0 pr-8"
+                            />
+                            <button
+                                type="button"
+                                onClick={handleSelectConfigFile}
+                                disabled={isSelectingFile}
+                                aria-label={t('apache_service.select_config_file')}
+                                title={t('apache_service.select_config_file')}
+                                className="absolute right-1 top-1/2 -translate-y-1/2 inline-flex h-6 w-6 items-center justify-center rounded-xs text-muted-foreground hover:text-foreground hover:bg-content2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus disabled:pointer-events-none disabled:opacity-50"
+                            >
+                                {isSelectingFile ? (
+                                    <RefreshCw className="h-3.5 w-3.5 animate-spin" />
+                                ) : (
+                                    <FolderOpen className="h-3.5 w-3.5" />
+                                )}
+                            </button>
                         </div>
 
                         {/* 配置概览 / 配置源码 */}
-                        <div className="pt-2 border-t border-divider">
+                        <div className="pt-2">
                             <div className="flex items-center gap-4 border-b border-divider">
                                 {tabs.map((tab) => (
                                     <button
@@ -522,106 +518,92 @@ export function ApacheConfigView({
                                 {activeTab === 'overview' ? (
                                     parsedConfig ? (
                                         <div className="space-y-3">
-                                            {/* 关键配置 */}
-                                            <div className="grid grid-cols-2 gap-2">
-                                                <div className="rounded border border-divider bg-white dark:bg-content1/40 p-2">
-                                                    <div className="text-[10px] text-muted-foreground flex items-center gap-1">
-                                                        <ScrollText className="h-3 w-3" />
-                                                        {t('apache_service.error_log')}
+                                            {/* 关键配置：扁平 key-value 列表 */}
+                                            <div className="text-xs divide-y divide-divider">
+                                                {parsedConfig.errorLog && (
+                                                    <div className="flex items-start justify-between gap-4 py-1.5">
+                                                        <span className="text-muted-foreground shrink-0">{t('apache_service.error_log')}</span>
+                                                        <span className="font-mono text-right break-all" title={parsedConfig.errorLog}>
+                                                            {parsedConfig.errorLog}
+                                                        </span>
                                                     </div>
-                                                    <div className="font-mono text-xs break-all mt-0.5">
-                                                        {parsedConfig.errorLog || '-'}
+                                                )}
+                                                {parsedConfig.accessLog && (
+                                                    <div className="flex items-start justify-between gap-4 py-1.5">
+                                                        <span className="text-muted-foreground shrink-0">{t('apache_service.access_log')}</span>
+                                                        <span className="font-mono text-right break-all" title={parsedConfig.accessLog}>
+                                                            {parsedConfig.accessLog}
+                                                        </span>
                                                     </div>
-                                                </div>
-                                                <div className="rounded border border-divider bg-white dark:bg-content1/40 p-2">
-                                                    <div className="text-[10px] text-muted-foreground flex items-center gap-1">
-                                                        <FileText className="h-3 w-3" />
-                                                        {t('apache_service.access_log')}
-                                                    </div>
-                                                    <div className="font-mono text-xs break-all mt-0.5">
-                                                        {parsedConfig.accessLog || '-'}
-                                                    </div>
-                                                </div>
-                                                <div className="rounded border border-divider bg-white dark:bg-content1/40 p-2">
-                                                    <div className="text-[10px] text-muted-foreground flex items-center gap-1">
-                                                        <Server className="h-3 w-3" />
-                                                        {t('apache_service.listen_ports')}
-                                                    </div>
-                                                    <div className="font-mono text-xs break-all mt-0.5">
+                                                )}
+                                                <div className="flex items-start justify-between gap-4 py-1.5">
+                                                    <span className="text-muted-foreground shrink-0">{t('apache_service.listen_ports')}</span>
+                                                    <span className="font-mono text-right break-all">
                                                         {parsedConfig.listenPorts.join(', ') || '-'}
-                                                    </div>
+                                                    </span>
                                                 </div>
-                                                <div className="rounded border border-divider bg-white dark:bg-content1/40 p-2">
-                                                    <div className="text-[10px] text-muted-foreground flex items-center gap-1">
-                                                        <Server className="h-3 w-3" />
-                                                        {t('apache_service.server_count')}
-                                                    </div>
-                                                    <div className="font-mono text-xs mt-0.5">
-                                                        {serverCount}
-                                                    </div>
+                                                <div className="flex items-start justify-between gap-4 py-1.5">
+                                                    <span className="text-muted-foreground shrink-0">{t('apache_service.server_list')}</span>
+                                                    <span className="font-mono text-right">{serverCount}</span>
                                                 </div>
                                             </div>
 
-                                            {/* 服务器列表 */}
-                                            <div className="space-y-2">
-                                                <div className="text-xs text-muted-foreground flex items-center gap-1">
-                                                    <Server className="h-3 w-3" />
-                                                    {t('apache_service.server_list')}
+                                            {/* 服务器：每台一行，域名 · 端口 · 根目录 */}
+                                            {!hasMainServer && parsedConfig.virtualHosts.length === 0 ? (
+                                                <div className="text-xs text-muted-foreground py-2">
+                                                    {t('apache_service.no_server_config')}
                                                 </div>
-
-                                                {!hasMainServer && parsedConfig.virtualHosts.length === 0 ? (
-                                                    <div className="text-xs text-muted-foreground text-center py-2">
-                                                        {t('apache_service.no_server_config')}
-                                                    </div>
-                                                ) : (
-                                                    <>
-                                                        {hasMainServer && (
-                                                            <div className="rounded border border-divider bg-white dark:bg-content1/40 p-2 text-xs space-y-1">
-                                                                <div className="flex items-center justify-between gap-2">
-                                                                    <span className="text-muted-foreground shrink-0">{t('apache_service.main_server')}</span>
-                                                                    <span className="font-mono truncate">
-                                                                        {[parsedConfig.serverName, ...parsedConfig.serverAliases].filter(Boolean).join(', ') || '-'}
-                                                                    </span>
-                                                                </div>
-                                                                <div className="flex items-center justify-between gap-2">
-                                                                    <span className="text-muted-foreground shrink-0">{t('apache_service.listen_label')}</span>
-                                                                    <span className="font-mono">{parsedConfig.listenPorts.join(', ') || '80'}</span>
-                                                                </div>
+                                            ) : (
+                                                <div className="text-xs divide-y divide-divider">
+                                                    {hasMainServer && (() => {
+                                                        const domains = [parsedConfig.serverName, ...parsedConfig.serverAliases]
+                                                            .filter(Boolean)
+                                                            .join(', ') || 'localhost'
+                                                        const ports = parsedConfig.listenPorts.join(', ') || '80'
+                                                        return (
+                                                            <div className="flex items-center gap-2 py-1.5 min-w-0">
+                                                                <span className="font-mono truncate max-w-[45%]" title={domains}>
+                                                                    {domains}
+                                                                </span>
+                                                                <span className="font-mono text-muted-foreground shrink-0">{ports}</span>
                                                                 {parsedConfig.documentRoot && (
-                                                                    <div className="flex items-center justify-between gap-2">
-                                                                        <span className="text-muted-foreground shrink-0">{t('apache_service.root_label')}</span>
-                                                                        <span className="font-mono truncate">{parsedConfig.documentRoot}</span>
-                                                                    </div>
+                                                                    <span
+                                                                        className="font-mono text-muted-foreground truncate flex-1 text-right"
+                                                                        title={parsedConfig.documentRoot}
+                                                                    >
+                                                                        {parsedConfig.documentRoot}
+                                                                    </span>
                                                                 )}
                                                             </div>
-                                                        )}
+                                                        )
+                                                    })()}
 
-                                                        {parsedConfig.virtualHosts.map((host, index) => (
+                                                    {parsedConfig.virtualHosts.map((host, index) => {
+                                                        const domains = [host.serverName, ...host.serverAliases]
+                                                            .filter(Boolean)
+                                                            .join(', ') || host.address
+                                                        return (
                                                             <div
                                                                 key={`${host.address}-${index}`}
-                                                                className="rounded border border-divider bg-white dark:bg-content1/40 p-2 text-xs space-y-1"
+                                                                className="flex items-center gap-2 py-1.5 min-w-0"
                                                             >
-                                                                <div className="flex items-center justify-between gap-2">
-                                                                    <span className="text-muted-foreground shrink-0">VirtualHost</span>
-                                                                    <span className="font-mono">{host.address}</span>
-                                                                </div>
-                                                                <div className="flex items-center justify-between gap-2">
-                                                                    <span className="text-muted-foreground shrink-0">{t('apache_service.domain_label')}</span>
-                                                                    <span className="font-mono truncate">
-                                                                        {[host.serverName, ...host.serverAliases].filter(Boolean).join(', ') || '-'}
-                                                                    </span>
-                                                                </div>
+                                                                <span className="font-mono truncate max-w-[45%]" title={domains}>
+                                                                    {domains}
+                                                                </span>
+                                                                <span className="font-mono text-muted-foreground shrink-0">{host.address}</span>
                                                                 {host.documentRoot && (
-                                                                    <div className="flex items-center justify-between gap-2">
-                                                                        <span className="text-muted-foreground shrink-0">{t('apache_service.root_label')}</span>
-                                                                        <span className="font-mono truncate">{host.documentRoot}</span>
-                                                                    </div>
+                                                                    <span
+                                                                        className="font-mono text-muted-foreground truncate flex-1 text-right"
+                                                                        title={host.documentRoot}
+                                                                    >
+                                                                        {host.documentRoot}
+                                                                    </span>
                                                                 )}
                                                             </div>
-                                                        ))}
-                                                    </>
-                                                )}
-                                            </div>
+                                                        )
+                                                    })}
+                                                </div>
+                                            )}
                                         </div>
                                     ) : (
                                         <div className="text-xs text-muted-foreground text-center py-2">

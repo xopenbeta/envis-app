@@ -29,7 +29,6 @@ import {
   Settings,
   Terminal,
   Activity,
-  Save,
   Copy,
   AlertTriangle,
   Key,
@@ -58,6 +57,7 @@ import { useState, useEffect, useMemo, useCallback, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import ReactMarkdown from 'react-markdown'
 import rehypeHighlight from 'rehype-highlight'
+import { ConfigTabsPanel } from './common/ConfigTabs'
 import { useAtom } from 'jotai'
 import { selectedEnvironmentIdAtom } from '../../../store/environment'
 import { useFileOperations } from "@/hooks/file-operations"
@@ -763,6 +763,7 @@ export function MongoDBService({ serviceData }: MongoDBServiceProps) {
     }
   }
 
+  // 设置配置文件路径
   return (
     <div className="p-3">
       {/* 初始化对话框 */}
@@ -1102,9 +1103,9 @@ export function MongoDBService({ serviceData }: MongoDBServiceProps) {
         {/* MongoDB 状态 */}
         <div className="p-3 rounded-xl border border-divider bg-content1">
           <div className="flex items-center justify-between mb-2">
-            <Label className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
+            <h1 className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
               {t('mongodb.service_control')}
-            </Label>
+            </h1>
             <div className="flex items-center gap-2">
               <div className={cn(
                 "w-2 h-2 rounded-full",
@@ -1205,10 +1206,10 @@ export function MongoDBService({ serviceData }: MongoDBServiceProps) {
                 <TooltipProvider>
                   <Tooltip>
                     <TooltipTrigger asChild>
-                      <Label className="cursor-help flex items-center gap-1.5 text-xs font-medium text-foreground">
+                      <h1 className="cursor-help flex items-center gap-1.5 text-sm font-semibold text-foreground">
                         {t('mongodb.config_file')}
                         <Info className="h-3 w-3 text-muted-foreground" />
-                      </Label>
+                      </h1>
                     </TooltipTrigger>
                     <TooltipContent>
                       <div className="text-xs">{t('mongodb.config_file_tooltip')}</div>
@@ -1217,12 +1218,12 @@ export function MongoDBService({ serviceData }: MongoDBServiceProps) {
                 </TooltipProvider>
                 <div className="relative mt-2">
                   <Input
-                    value={configPath || t('mongodb.not_configured')}
-                    placeholder={t('mongodb.config_file_placeholder')}
+                    value={configPath}
                     readOnly
+                    placeholder={t('mongodb.config_file_placeholder')}
                     className={cn(
-                      "h-8 text-xs bg-content2 border-divider pr-8",
-                      mongoConfig?.parseError && " border-danger focus-visible:ring-danger"
+                      "h-8 text-xs bg-content2 cursor-default border-divider pr-8",
+                      mongoConfig?.parseError && " border-danger"
                     )}
                   />
                   <button
@@ -1231,58 +1232,47 @@ export function MongoDBService({ serviceData }: MongoDBServiceProps) {
                     disabled={!configPath}
                     aria-label={t('mongodb.open_dir')}
                     title={t('mongodb.open_dir')}
-                    className="absolute right-1 top-1/2 -translate-y-1/2 inline-flex h-6 w-6 items-center justify-center rounded-xs text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus disabled:pointer-events-none disabled:opacity-50"
+                    className="absolute right-1 top-1/2 -translate-y-1/2 inline-flex h-6 w-6 items-center justify-center rounded-xs text-muted-foreground hover:text-foreground hover:bg-content2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus disabled:pointer-events-none disabled:opacity-50"
                   >
                     <FolderOpen className="h-3.5 w-3.5" />
                   </button>
                 </div>
               </div>
 
-              {/* 数据目录 */}
-              <div className="pt-2 border-t border-divider">
-                <Label className="text-xs font-medium text-foreground">{t('mongodb.data_dir')}</Label>
-                <Input
-                  value={mongoConfig?.dataPath || t('mongodb.not_configured')}
-                  readOnly
-                  className={cn(
-                    "h-8 text-xs mt-2 bg-content2 border-divider",
-                    !mongoConfig?.dataPath && "text-muted-foreground"
-                  )}
-                />
-              </div>
-
-              {/* 日志路径 */}
-              <div>
-                <Label className="text-xs font-medium text-foreground">{t('mongodb.log_file')}</Label>
-                <Input
-                  value={mongoConfig?.logPath || t('mongodb.not_configured')}
-                  readOnly
-                  className={cn(
-                    "h-8 text-xs mt-2 bg-content2 border-divider",
-                    !mongoConfig?.logPath && "text-muted-foreground"
-                  )}
-                />
-              </div>
-
-              {/* 主机 & 端口 */}
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <Label className="text-xs font-medium text-foreground">{t('mongodb.host')}</Label>
-                    <Input
-                    value={mongoConfig?.bindIp || 'localhost'}
-                    readOnly
-                    className="text-xs h-8 bg-content2 border-divider mt-2"
-                  />
-                </div>
-                <div>
-                  <Label className="text-xs font-medium text-foreground">{t('mongodb.port_readonly')}</Label>
-                    <Input
-                    value={mongoConfig?.port || 27017}
-                    readOnly
-                    className="text-xs h-8 bg-content2 border-divider mt-2"
-                  />
-                </div>
-              </div>
+              {/* 配置概览 / 配置源码 */}
+              <ConfigTabsPanel
+                configPath={configPath}
+                language="yaml"
+                emptyText={t('common.no_config_content')}
+                overview={
+                  <div className="text-xs divide-y divide-divider">
+                  <div className="flex items-center justify-between gap-2 py-1.5">
+                    <span className="text-muted-foreground shrink-0">{t('mongodb.data_dir')}</span>
+                    <div className="flex items-center gap-1 min-w-0">
+                      <span className="font-mono truncate" title={mongoConfig?.dataPath || undefined}>
+                        {mongoConfig?.dataPath || t('mongodb.not_configured')}
+                      </span>
+                    </div>
+                  </div>
+                  <div className="flex items-center justify-between gap-2 py-1.5">
+                    <span className="text-muted-foreground shrink-0">{t('mongodb.log_file')}</span>
+                    <div className="flex items-center gap-1 min-w-0">
+                      <span className="font-mono truncate" title={mongoConfig?.logPath || undefined}>
+                        {mongoConfig?.logPath || t('mongodb.not_configured')}
+                      </span>
+                    </div>
+                  </div>
+                  <div className="flex items-center justify-between gap-2 py-1.5">
+                    <span className="text-muted-foreground shrink-0">{t('mongodb.host')}</span>
+                    <span className="font-mono">{mongoConfig?.bindIp || 'localhost'}</span>
+                  </div>
+                  <div className="flex items-center justify-between gap-2 py-1.5">
+                    <span className="text-muted-foreground shrink-0">{t('mongodb.port_readonly')}</span>
+                    <span className="font-mono">{mongoConfig?.port || 27017}</span>
+                  </div>
+                  </div>
+                }
+              />
 
               {/* 管理工具 */}
               <div>
@@ -1370,10 +1360,10 @@ export function MongoDBService({ serviceData }: MongoDBServiceProps) {
         {/* 数据库管理 */}
         <div className="p-3 rounded-xl border border-divider bg-content1">
           <div className="flex items-center justify-between mb-2">
-            <Label className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
+            <h1 className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
               {/* <Database className="w-3.5 h-3.5" /> */}
               {t('mongodb.database_management')}
-            </Label>
+            </h1>
             {isServiceActive && isInitialized && serviceStatus === ServiceStatus.Running && (
               <Button
                 variant="outline"
@@ -1515,9 +1505,9 @@ export function MongoDBService({ serviceData }: MongoDBServiceProps) {
         {/* Users */}
         <div className="p-3 rounded-xl border border-divider bg-content1">
           <div className="flex items-center justify-between mb-2">
-            <Label className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
+            <h1 className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
               {t('mongodb.user_management')}
-            </Label>
+            </h1>
             {isServiceActive && isInitialized && serviceStatus === ServiceStatus.Running && (
               <Button
                 variant="outline"
@@ -1920,10 +1910,10 @@ export function MongoDBService({ serviceData }: MongoDBServiceProps) {
 
         {/* Other Operations */}
         <div className="p-3 rounded-xl border border-divider bg-content1">
-          <Label className="flex items-center gap-1.5 text-sm font-semibold text-foreground mb-2">
+          <h1 className="flex items-center gap-1.5 text-sm font-semibold text-foreground mb-2">
             {/* <MoreHorizontal className="w-3.5 h-3.5" /> */}
             {t('mongodb.other_operations')}
-          </Label>
+          </h1>
 
           {isServiceActive && isInitialized ? (
             <div className="flex gap-2">

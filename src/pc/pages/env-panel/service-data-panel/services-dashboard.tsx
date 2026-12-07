@@ -217,7 +217,7 @@ export function ServicesDashboard() {
         </div>
       </div>
 
-      <div className="flex-1 min-h-0 overflow-auto p-4 space-y-4 bg-gradient-to-br from-background/50 to-content1/30">
+      <div className="flex-1 min-h-0 overflow-auto p-4 space-y-4">
 
         {/* System Monitor */}
         <SystemMonitor systemInfo={systemInfo} />

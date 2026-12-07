@@ -13,8 +13,8 @@ import {
     FolderOpen
 } from 'lucide-react'
 import { Input } from "@/components/ui/input"
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
 import { Label } from "@/components/ui/label"
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
 import { TooltipProvider, Tooltip, TooltipTrigger, TooltipContent } from "@/components/ui/tooltip"
 import { useState, useEffect, useRef, useCallback } from "react"
 import { Button } from "@/components/ui/button"
@@ -301,10 +301,10 @@ function NodeServiceCard({ serviceData, selectedEnvironmentId }: NodeServiceCard
                     <TooltipProvider>
                         <Tooltip>
                             <TooltipTrigger asChild>
-                                <Label className="cursor-help flex items-center gap-1.5 text-sm font-semibold text-foreground">
+                                <h1 className="cursor-help flex items-center gap-1.5 text-sm font-semibold text-foreground">
                                     {t('node_service.registry_url')}
                                     <Info className="h-3 w-3 text-muted-foreground" />
-                                </Label>
+                                </h1>
                             </TooltipTrigger>
                             <TooltipContent>
                                 <div className="text-xs space-y-1">
@@ -361,10 +361,10 @@ function NodeServiceCard({ serviceData, selectedEnvironmentId }: NodeServiceCard
                     <TooltipProvider>
                         <Tooltip>
                             <TooltipTrigger asChild>
-                                <Label className="cursor-help flex items-center gap-1.5 text-xs font-medium text-foreground">
+                                <h2 className="cursor-help flex items-center gap-1.5 text-xs font-medium text-foreground">
                                     {t('node_service.config_prefix')}
                                     <Info className="h-3 w-3 text-muted-foreground" />
-                                </Label>
+                                </h2>
                             </TooltipTrigger>
                             <TooltipContent>
                                 <div className="text-xs space-y-1">
@@ -410,10 +410,10 @@ function NodeServiceCard({ serviceData, selectedEnvironmentId }: NodeServiceCard
                     <TooltipProvider>
                         <Tooltip>
                             <TooltipTrigger asChild>
-                                <Label className="cursor-help flex items-center gap-1.5 text-xs font-medium text-foreground">
+                                <h2 className="cursor-help flex items-center gap-1.5 text-xs font-medium text-foreground">
                                     PNPM_HOME
                                     <Info className="h-3 w-3 text-muted-foreground" />
-                                </Label>
+                                </h2>
                             </TooltipTrigger>
                             <TooltipContent>
                                 <div className="text-xs space-y-1">
@@ -461,9 +461,9 @@ function NodeServiceCard({ serviceData, selectedEnvironmentId }: NodeServiceCard
                     <div>
                         <div className="flex items-center gap-2">
                             {/* <Package className="h-4 w-4 text-muted-foreground dark:text-muted-foreground" /> */}
-                            <Label className="text-sm font-semibold text-foreground">
+                            <h1 className="text-sm font-semibold text-foreground">
                                 {t('node_service.global_packages')}
-                            </Label>
+                            </h1>
                             {isServiceDataActive && (
                                 <span className="text-[10px] text-muted-foreground dark:text-muted-foreground">
                                     ({globalPackages.length})

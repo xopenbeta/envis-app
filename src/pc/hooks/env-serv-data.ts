@@ -4,7 +4,7 @@ import { toast } from 'sonner'
 import { ipcActivateServiceData, ipcCreateServiceData, ipcDeactivateServiceData, ipcDeleteServiceData, ipcGetEnvAllServDatas, ipcGetServiceData, ipcRestartServiceData, ipcUpdateServiceData, ipcStartServiceData, ipcStoppedServiceData } from "../ipc/env-serv-data"
 import { ipcGetAllEnvironments, ipcActivateEnvironmentAndServices, ipcDeactivateEnvironmentAndServices, ipcSwitchEnvironmentAndServices } from "../ipc/environment"
 import { isAppLoadingAtom } from "../store/app"
-import { environmentsAtom, selectedEnvironmentIdAtom, selectedServiceDatasAtom, selectedServiceDataIdAtom, envActivationEventAtom } from "../store/environment"
+import { environmentsAtom, selectedEnvironmentIdAtom, selectedServiceDatasAtom, selectedServiceDataIdAtom, envActivationEventAtom, isServiceDataLoadedAtom } from "../store/environment"
 import { useSettings } from "./appSettings"
 import { useEnvironment } from "./environment"
 import { useService } from "./service"
@@ -61,6 +61,7 @@ export function useEnvironmentServiceData() {
     const [environments, setEnvironments] = useAtom(environmentsAtom)
     const [selectedEnvironmentId, setSelectedEnvironmentId] = useAtom(selectedEnvironmentIdAtom)
     const [selectedServiceDatas, setSelectedServiceDatas] = useAtom(selectedServiceDatasAtom)
+    const [, setIsServiceDataLoaded] = useAtom(isServiceDataLoadedAtom)
     const [selectedServiceDataId, setSelectedServiceDataId] = useAtom(selectedServiceDataIdAtom)
     const [, setEnvActivationEvent] = useAtom(envActivationEventAtom)
     const { } = useEnvironment();
@@ -328,16 +329,21 @@ export function useEnvironmentServiceData() {
     // 切换 selected 环境
     const switchEnvAndServDatas = async (environment: Environment | null) => {
         const newEnvId = environment?.id || '';
+        setIsServiceDataLoaded(false)
         setSelectedEnvironmentId(newEnvId)
-        if (newEnvId) {
-            const serviceDatasRes = await getAllServiceDatas(newEnvId)
-            if (serviceDatasRes.success && serviceDatasRes.data?.serviceDatas) {
-                setSelectedServiceDatas(serviceDatasRes.data.serviceDatas)
-                return;
+        try {
+            if (newEnvId) {
+                const serviceDatasRes = await getAllServiceDatas(newEnvId)
+                if (serviceDatasRes.success && serviceDatasRes.data?.serviceDatas) {
+                    setSelectedServiceDatas(serviceDatasRes.data.serviceDatas)
+                    return;
+                }
             }
+            setSelectedServiceDataId('')
+            setSelectedServiceDatas([])
+        } finally {
+            setIsServiceDataLoaded(true)
         }
-        setSelectedServiceDataId('')
-        setSelectedServiceDatas([])
     }
 
     // 切换 selected 环境并激活

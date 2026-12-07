@@ -124,7 +124,7 @@ export function WelcomeFragment({ onOpen }: {
 
             {/* Main Content - App Welcome Screen */}
             <div className="flex-1 overflow-y-auto flex flex-col items-center">
-                <div className="w-full max-w-2xl px-6 flex flex-col gap-8">
+                <div className="w-full max-w-2xl px-6 flex flex-col gap-6">
 
                     {/* Brand Header */}
                     <div className="text-center space-y-4 mt-12">
@@ -317,9 +317,6 @@ export function WelcomeFragment({ onOpen }: {
                     </div>
                 </div>
             </div>
-
-            {/* Footer Status Bar */}
-            <AppFooter />
 
             <Dialog open={showContactDialog} onOpenChange={setShowContactDialog}>
                 <DialogContent className="sm:max-w-md">

@@ -5,6 +5,7 @@ import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { toast } from 'sonner'
 import { useTranslation } from 'react-i18next'
+import { ConfigTabsPanel } from '../common/ConfigTabs'
 import {
   Database,
   BarChart3,
@@ -1101,9 +1102,9 @@ export function MySQLService({ serviceData }: MySQLServiceProps) {
         {/* 服务控制 */}
         <div className="p-3 rounded-xl border border-divider bg-content1">
           <div className="flex items-center justify-between mb-2">
-            <Label className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
+            <h1 className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
               {t('mysql_service.service_control')}
-            </Label>
+            </h1>
             <div className="flex items-center gap-2">
               <div className={cn(
                 "w-2 h-2 rounded-full",
@@ -1162,99 +1163,77 @@ export function MySQLService({ serviceData }: MySQLServiceProps) {
             <div className="space-y-4">
               {/* 配置文件路径 */}
               <div>
-                <Label className="text-xs font-medium text-foreground">{t('mysql_service.config_file_label')}</Label>
-                <div className="flex items-center gap-2 mt-2">
+                <h1 className="text-sm font-semibold text-foreground">{t('mysql_service.config_file_label')}</h1>
+                <div className="relative mt-2">
                   <Input
                     value={configPath}
                     readOnly
                     placeholder={t('mysql_service.config_path_placeholder')}
-                    className="flex-1 h-8 text-xs bg-content2 border-divider"
+                    className="h-8 text-xs bg-content2 cursor-not-allowed border-divider pr-8"
                   />
-                  <Button
-                    size="sm"
-                    variant="outline"
+                  <button
+                    type="button"
                     onClick={() => configPath && openFolderInFinder(configPath)}
                     disabled={!configPath}
-                    className="h-8 px-2 bg-content1 dark:bg-content1/40 border-divider"
                     aria-label={t('mysql_service.open_config_dir_title')}
                     title={t('mysql_service.open_config_dir_title')}
+                    className="absolute right-1 top-1/2 -translate-y-1/2 inline-flex h-6 w-6 items-center justify-center rounded-xs text-muted-foreground hover:text-foreground hover:bg-content2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus disabled:pointer-events-none disabled:opacity-50"
                   >
                     <FolderOpen className="h-3.5 w-3.5" />
-                  </Button>
+                  </button>
                 </div>
               </div>
 
-              {/* 数据目录 */}
-              <div className="pt-2 border-t border-divider">
-                <Label className="text-xs font-medium text-foreground">{t('mysql_service.data_dir_label')}</Label>
-                <div className="flex items-center gap-2 mt-2">
-                  <Input
-                    value={mysqlConfig?.dataPath || t('mysql_service.not_configured')}
-                    readOnly
-                    className={cn(
-                      "flex-1 h-8 text-xs bg-content2 border-divider",
-                      !mysqlConfig?.dataPath && "text-muted-foreground"
-                    )}
-                  />
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    onClick={() => mysqlConfig?.dataPath && openFolderInFinder(mysqlConfig.dataPath)}
-                    disabled={!mysqlConfig?.dataPath}
-                    className="h-8 px-2 bg-content1 dark:bg-content1/40 border-divider"
-                    aria-label={t('mysql_service.open_dir_title')}
-                    title={t('mysql_service.open_dir_title')}
-                  >
-                    <FolderOpen className="h-3.5 w-3.5" />
-                  </Button>
-                </div>
-              </div>
-
-              {/* 日志文件 */}
-              <div>
-                <Label className="text-xs font-medium text-foreground">{t('mysql_service.log_file_label')}</Label>
-                <div className="flex items-center gap-2 mt-2">
-                  <Input
-                    value={mysqlConfig?.logPath || t('mysql_service.not_configured')}
-                    readOnly
-                    className={cn(
-                      "flex-1 h-8 text-xs bg-content2 border-divider",
-                      !mysqlConfig?.logPath && "text-muted-foreground"
-                    )}
-                  />
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    onClick={() => mysqlConfig?.logPath && openFolderInFinder(mysqlConfig.logPath)}
-                    disabled={!mysqlConfig?.logPath}
-                    className="h-8 px-2 bg-content1 dark:bg-content1/40 border-divider"
-                    aria-label={t('mysql_service.open_dir_title')}
-                    title={t('mysql_service.open_dir_title')}
-                  >
-                    <FolderOpen className="h-3.5 w-3.5" />
-                  </Button>
-                </div>
-              </div>
-
-              {/* 主机 & 端口 */}
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <Label className="text-xs font-medium text-foreground">{t('mysql_service.host_label')}</Label>
-                  <Input
-                    value={mysqlConfig?.bindIp || t('mysql_service.not_configured')}
-                    readOnly
-                    className="text-xs h-8 mt-2 bg-content2 border-divider"
-                  />
-                </div>
-                <div>
-                  <Label className="text-xs font-medium text-foreground">{t('mysql_service.port_from_config')}</Label>
-                  <Input
-                    value={mysqlConfig?.port ?? t('mysql_service.not_configured')}
-                    readOnly
-                    className="text-xs h-8 mt-2 bg-content2 border-divider"
-                  />
-                </div>
-              </div>
+              {/* 配置概览 / 配置源码 */}
+              <ConfigTabsPanel
+                configPath={configPath}
+                language="ini"
+                emptyText={t('common.no_config_content')}
+                overview={
+                  <div className="text-xs divide-y divide-divider">
+                  <div className="flex items-center justify-between gap-2 py-1.5">
+                    <span className="text-muted-foreground shrink-0">{t('mysql_service.data_dir_label')}</span>
+                    <div className="flex items-center gap-1 min-w-0">
+                      <span className="font-mono truncate" title={mysqlConfig?.dataPath || undefined}>{mysqlConfig?.dataPath || t('mysql_service.not_configured')}</span>
+                      <button
+                        type="button"
+                        onClick={() => mysqlConfig?.dataPath && openFolderInFinder(mysqlConfig.dataPath)}
+                        disabled={!mysqlConfig?.dataPath}
+                        aria-label={t('mysql_service.open_dir_title')}
+                        title={t('mysql_service.open_dir_title')}
+                        className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-xs text-muted-foreground hover:text-foreground hover:bg-content2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus disabled:pointer-events-none disabled:opacity-50"
+                      >
+                        <FolderOpen className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  </div>
+                  <div className="flex items-center justify-between gap-2 py-1.5">
+                    <span className="text-muted-foreground shrink-0">{t('mysql_service.log_file_label')}</span>
+                    <div className="flex items-center gap-1 min-w-0">
+                      <span className="font-mono truncate" title={mysqlConfig?.logPath || undefined}>{mysqlConfig?.logPath || t('mysql_service.not_configured')}</span>
+                      <button
+                        type="button"
+                        onClick={() => mysqlConfig?.logPath && openFolderInFinder(mysqlConfig.logPath)}
+                        disabled={!mysqlConfig?.logPath}
+                        aria-label={t('mysql_service.open_dir_title')}
+                        title={t('mysql_service.open_dir_title')}
+                        className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-xs text-muted-foreground hover:text-foreground hover:bg-content2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus disabled:pointer-events-none disabled:opacity-50"
+                      >
+                        <FolderOpen className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  </div>
+                  <div className="flex items-center justify-between gap-2 py-1.5">
+                    <span className="text-muted-foreground shrink-0">{t('mysql_service.host_label')}</span>
+                    <span className="font-mono">{mysqlConfig?.bindIp || t('mysql_service.not_configured')}</span>
+                  </div>
+                  <div className="flex items-center justify-between gap-2 py-1.5">
+                    <span className="text-muted-foreground shrink-0">{t('mysql_service.port_from_config')}</span>
+                    <span className="font-mono">{mysqlConfig?.port ?? t('mysql_service.not_configured')}</span>
+                  </div>
+                  </div>
+                }
+              />
 
               {/* Root 密码 */}
               <div className="pt-2 border-t border-divider">
@@ -1332,9 +1311,9 @@ export function MySQLService({ serviceData }: MySQLServiceProps) {
         {/* 数据库管理 */}
         <div className="p-3 rounded-xl border border-divider bg-content1">
           <div className="flex items-center justify-between mb-2">
-            <Label className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
+            <h1 className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
               {t('mysql_service.db_management')}
-            </Label>
+            </h1>
             {isServiceActive && isInitialized && serviceStatus === ServiceStatus.Running && (
               <Button
                 variant="outline"
@@ -1517,9 +1496,9 @@ export function MySQLService({ serviceData }: MySQLServiceProps) {
         {/* 用户管理 */}
         <div className="p-3 rounded-xl border border-divider bg-content1">
           <div className="flex items-center justify-between mb-2">
-            <Label className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
+            <h1 className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
               {t('mysql_service.user_management')}
-            </Label>
+            </h1>
             {isServiceActive && isInitialized && serviceStatus === ServiceStatus.Running && (
               <Button
                 variant="outline"
@@ -1622,9 +1601,9 @@ export function MySQLService({ serviceData }: MySQLServiceProps) {
 
         {/* 其他操作 */}
         <div className="p-3 rounded-xl border border-divider bg-content1">
-          <Label className="flex items-center gap-1.5 text-sm font-semibold text-foreground mb-2">
+          <h1 className="flex items-center gap-1.5 text-sm font-semibold text-foreground mb-2">
             {t('mysql_service.other_operations')}
-          </Label>
+          </h1>
           {isServiceActive && isInitialized ? (
             <div className="flex gap-2">
               <Button

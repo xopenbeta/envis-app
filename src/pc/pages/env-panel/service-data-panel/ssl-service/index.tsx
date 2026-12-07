@@ -185,10 +185,10 @@ export function SSLService({ serviceData, selectedEnvironment }: SSLServiceProps
             {/* CA 状态 */}
             <div className="p-3 rounded-xl border border-divider bg-content1">
                 <div className="flex items-center justify-between mb-2">
-                    <Label className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
+                    <h1 className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
                         <Shield className="h-3.5 w-3.5" />
                         {t('ssl_service.ca_title')}
-                    </Label>
+                    </h1>
                     {isCAInitialized && (
                         <Button
                             size="sm"
@@ -295,7 +295,7 @@ export function SSLService({ serviceData, selectedEnvironment }: SSLServiceProps
             {isCAInitialized && (
                 <div className="p-3 rounded-xl border border-divider bg-content1">
                     <div className="flex items-center justify-between mb-2">
-                        <Label className="text-sm font-semibold text-foreground">{t('ssl_service.cert_management')}</Label>
+                        <h1 className="text-sm font-semibold text-foreground">{t('ssl_service.cert_management')}</h1>
                         <Button
                             size="sm"
                             variant="outline"

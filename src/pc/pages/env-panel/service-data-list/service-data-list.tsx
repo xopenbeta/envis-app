@@ -31,6 +31,7 @@ import {
   environmentsAtom,
   selectedEnvironmentIdAtom,
   selectedServiceDataIdAtom,
+  isServiceDataLoadedAtom,
 } from '../../../store/environment'
 import { sortServices } from '@/utils/sort'
 import { AddServiceMenu } from './add-service-data-menu'
@@ -47,6 +48,7 @@ export function ServiceList({ onOpen }: {
   const selectedEnvironment = environments.find(env => env.id === selectedEnvironmentId)
   const { selectedServiceDatas, updateServicesOrder } = useEnvironmentServiceData()
   const [selectedServiceDataId, setSelectedServiceDataId] = useAtom(selectedServiceDataIdAtom)
+  const [isServiceDataLoaded] = useAtom(isServiceDataLoadedAtom)
 
   const [searchQuery, setSearchQuery] = useState('')
   const [isSearchExpanded, setIsSearchExpanded] = useState(false)
@@ -192,7 +194,7 @@ export function ServiceList({ onOpen }: {
       {/* ServiceData List */}
       <ScrollArea className="flex-1">
         <div className="p-[10px]">
-          {filteredServices.length === 0 ? (
+          {!isServiceDataLoaded ? null : filteredServices.length === 0 ? (
             <div className="text-center pt-[77px] text-muted-foreground">
               <Server className="h-8 w-8 mx-auto mb-2 opacity-50" />
               <p className="text-sm">{t('service_list.no_services')}</p>
