@@ -3,6 +3,9 @@
     "config_overview": "配置概览",
     "config_source": "配置源码",
     "no_config_content": "暂无配置内容",
+    "select_config_file": "选择配置文件",
+    "config_path_set_success": "配置文件路径已更新",
+    "config_path_set_failed": "更新配置文件路径失败",
     "cancel": "取消",
     "confirm": "确定",
     "create": "创建",
@@ -83,7 +86,6 @@
     "serv_id": "服务ID: "
   },
   "mongodb": {
-    "config_overview": "配置概览",
     "steps": {
       "check_installation": "检查安装状态",
       "reset": "清理数据",
@@ -165,13 +167,9 @@
     "config_file": "配置文件",
     "config_file_tooltip": "mongod.conf 文件的路径",
     "config_file_placeholder": "MongoDB 配置文件路径",
-    "open_dir": "打开目录",
     "data_dir": "数据目录",
     "log_file": "日志文件",
     "not_configured": "未配置",
-    "config_overview": "配置概览",
-    "config_source": "配置源码",
-    "no_config_content": "暂无配置内容",
     "host": "主机",
     "port_readonly": "端口",
     "tools": "管理工具",
@@ -1060,7 +1058,6 @@
     "other_operations": "其他操作",
     "reset_init": "重置初始化",
     "config_path_placeholder": "MariaDB 配置文件路径",
-    "open_config_dir_title": "打开配置文件目录",
     "open_dir_title": "打开目录"
   },
   "mysql_service": {
@@ -1170,7 +1167,6 @@
     "other_operations": "其他操作",
     "reset_init": "重置初始化",
     "config_path_placeholder": "MySQL 配置文件路径",
-    "open_config_dir_title": "打开配置文件目录",
     "open_dir_title": "打开目录",
     "init_alert": "请牢记 root 密码。初始化包含：创建配置文件、数据目录和 root 账户。",
     "not_set": "未设置",
@@ -1231,16 +1227,11 @@
     "reset_init": "重置初始化",
     "config_path_placeholder": "Redis 配置文件路径",
     "open_config_dir_title": "打开配置文件目录",
-    "open_dir_title": "打开目录",
-    "select_file_title": "选择文件",
     "service_not_active": "服务未激活",
     "service_not_active_hint": "请先激活 Redis 服务",
-    "config_path_set_success": "Redis 配置文件路径已更新",
-    "config_path_set_failed": "更新 Redis 配置文件路径失败: {{message}}",
     "reset_success": "Redis 重置成功",
     "init_error": "初始化 Redis 失败: {{message}}",
     "checking_init": "正在检查初始化状态...",
-    "save_title": "保存配置文件路径",
     "data_dir_label": "数据目录",
     "client_open_failed_msg": "打开 Redis 客户端失败: {{message}}",
     "persistence_label": "持久化",
@@ -1358,7 +1349,6 @@
     "other_operations": "其他操作",
     "reset_init": "重置初始化",
     "config_path_placeholder": "PostgreSQL 配置文件路径",
-    "open_config_dir_title": "打开配置文件目录",
     "open_dir_title": "打开目录"
   },
   "dnsmasq_service": {

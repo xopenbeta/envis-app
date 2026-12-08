@@ -3,6 +3,9 @@
     "config_overview": "Configuration Overview",
     "config_source": "Configuration Source",
     "no_config_content": "No configuration content",
+    "select_config_file": "Select Configuration File",
+    "config_path_set_success": "Configuration path updated",
+    "config_path_set_failed": "Failed to update configuration path",
     "cancel": "Cancel",
     "confirm": "Confirm",
     "create": "Create",
@@ -83,7 +86,6 @@
     "serv_id": "Serv ID: "
   },
   "mongodb": {
-    "config_overview": "Configuration Overview",
     "steps": {
       "check_installation": "Checking installation",
       "reset": "Cleaning data",
@@ -165,13 +167,9 @@
     "config_file": "Configuration File",
     "config_file_tooltip": "Path to mongod.conf",
     "config_file_placeholder": "MongoDB configuration file path",
-    "open_dir": "Open Directory",
     "data_dir": "Data Directory",
     "log_file": "Log File",
     "not_configured": "Not configured",
-    "config_overview": "Overview",
-    "config_source": "Source",
-    "no_config_content": "No configuration content",
     "host": "Host",
     "port_readonly": "Port",
     "tools": "Tools",
@@ -1060,7 +1058,6 @@
     "other_operations": "Other Operations",
     "reset_init": "Reset Initialization",
     "config_path_placeholder": "MariaDB configuration file path",
-    "open_config_dir_title": "Open configuration file directory",
     "open_dir_title": "Open directory"
   },
   "mysql_service": {
@@ -1170,7 +1167,6 @@
     "other_operations": "Other Operations",
     "reset_init": "Reset Initialization",
     "config_path_placeholder": "MySQL configuration file path",
-    "open_config_dir_title": "Open configuration file directory",
     "open_dir_title": "Open directory",
     "init_alert": "Please remember the root password. Initialization includes: creating configuration file, data directory and root account.",
     "not_set": "Not set",
@@ -1231,16 +1227,11 @@
     "reset_init": "Reset Initialization",
     "config_path_placeholder": "Redis configuration file path",
     "open_config_dir_title": "Open configuration file directory",
-    "open_dir_title": "Open directory",
-    "select_file_title": "Select file",
     "service_not_active": "Service not activated",
     "service_not_active_hint": "Please activate Redis service first",
-    "config_path_set_success": "Redis configuration file path updated",
-    "config_path_set_failed": "Failed to update Redis configuration file path: {{message}}",
     "reset_success": "Redis reset successfully",
     "init_error": "Failed to initialize Redis: {{message}}",
     "checking_init": "Checking initialization status...",
-    "save_title": "Save configuration file path",
     "data_dir_label": "Data Directory",
     "client_open_failed_msg": "Failed to open Redis client: {{message}}",
     "persistence_label": "Persistence",
@@ -1358,7 +1349,6 @@
     "other_operations": "Other Operations",
     "reset_init": "Reset Initialization",
     "config_path_placeholder": "PostgreSQL configuration file path",
-    "open_config_dir_title": "Open configuration file directory",
     "open_dir_title": "Open directory"
   },
   "dnsmasq_service": {

@@ -3,6 +3,9 @@ import ReactDOM from 'react-dom/client'
 import './global.css'
 import './pc/i18n/config'
 import PcApp from './pc/App'
+import { startupBegin, startupMark } from './pc/utils/startupTiming'
+
+startupBegin()
 
 function suppressConsoleInProduction() {
   if (!import.meta.env.PROD || typeof console === 'undefined') {
@@ -35,3 +38,6 @@ ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
     <PcApp />
   </React.StrictMode>
 )
+
+// 首帧真正画出来后再记一次，用来区分「JS 就绪」和「界面可见」
+requestAnimationFrame(() => startupMark('首帧渲染'))

@@ -158,7 +158,6 @@ export function ProjectDirectoryView({ selectedEnvironmentId, serviceData, statu
                     <h1 className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
                         {t('custom_service.project_dir_label')}
                     </h1>
-                    <SaveStatus isSaving={isSaving} justSaved={justSaved} />
                 </div>
                 <p className="text-[10px] text-muted-foreground">
                     {t('custom_service.project_dir_desc')}

@@ -6,6 +6,7 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { toast } from 'sonner'
 import { useTranslation } from 'react-i18next'
 import { ConfigTabsPanel } from '../common/ConfigTabs'
+import { ConfigPathField } from '../common/ConfigPathField'
 import {
   Database,
   BarChart3,
@@ -36,7 +37,6 @@ import { useState, useEffect, useRef } from 'react'
 import { useAtom } from 'jotai'
 import { selectedEnvironmentIdAtom } from '../../../../store/environment'
 import { useMariadb, MariaDBConfig } from '@/hooks/services/mariadb'
-import { useFileOperations } from "@/hooks/file-operations"
 import { MariaDBMetadata, MariaDBUser, MariaDBGrant } from "@/types/service"
 import { useEnvironmentServiceData, useServiceData } from "@/hooks/env-serv-data"
 import {
@@ -55,7 +55,6 @@ interface MariaDBServiceProps {
 
 export function MariaDBService({ serviceData }: MariaDBServiceProps) {
   const { t } = useTranslation()
-  const { openFolderInFinder } = useFileOperations()
   const [selectedEnvironmentId] = useAtom(selectedEnvironmentIdAtom)
 
   // 初始化状态
@@ -882,24 +881,14 @@ export function MariaDBService({ serviceData }: MariaDBServiceProps) {
               {/* 配置文件路径 */}
               <div>
                 <h1 className="text-sm font-semibold text-foreground">{t('mariadb_service.config_file_label')}</h1>
-                <div className="relative mt-2">
-                  <Input
-                    value={configPath}
-                    readOnly
-                    placeholder={t('mariadb_service.config_path_placeholder')}
-                    className="h-8 text-xs bg-content2 border-divider pr-8"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => configPath && openFolderInFinder(configPath)}
-                    disabled={!configPath}
-                    aria-label={t('mariadb_service.open_config_dir_title')}
-                    title={t('mariadb_service.open_config_dir_title')}
-                    className="absolute right-1 top-1/2 -translate-y-1/2 inline-flex h-6 w-6 items-center justify-center rounded-xs text-muted-foreground hover:text-foreground hover:bg-content2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus disabled:pointer-events-none disabled:opacity-50"
-                  >
-                    <FolderOpen className="h-3.5 w-3.5" />
-                  </button>
-                </div>
+                <ConfigPathField
+                  metadataKey="MARIADB_CONFIG"
+                  value={configPath}
+                  placeholder={t('mariadb_service.config_path_placeholder')}
+                  serviceData={serviceData}
+                  environmentId={selectedEnvironmentId}
+                  onSelected={() => loadMariadbConfig()}
+                />
               </div>
 
               {/* 配置概览 / 配置源码 */}

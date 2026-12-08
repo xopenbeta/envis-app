@@ -6,6 +6,7 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { toast } from 'sonner'
 import { useTranslation } from 'react-i18next'
 import { ConfigTabsPanel } from '../common/ConfigTabs'
+import { ConfigPathField } from '../common/ConfigPathField'
 import {
   Database,
   BarChart3,
@@ -36,7 +37,6 @@ import { useState, useEffect, useRef } from 'react'
 import { useAtom } from 'jotai'
 import { selectedEnvironmentIdAtom } from '../../../../store/environment'
 import { useMysql, MySQLConfig } from '@/hooks/services/mysql'
-import { useFileOperations } from "@/hooks/file-operations"
 import { MySQLMetadata, MySQLUser, MySQLGrant } from '@/types/service'
 import { useEnvironmentServiceData, useServiceData } from '@/hooks/env-serv-data'
 import {
@@ -55,7 +55,6 @@ interface MySQLServiceProps {
 
 export function MySQLService({ serviceData }: MySQLServiceProps) {
   const { t } = useTranslation()
-  const { openFolderInFinder } = useFileOperations()
   const [selectedEnvironmentId] = useAtom(selectedEnvironmentIdAtom)
 
   // 初始化状态
@@ -1164,24 +1163,14 @@ export function MySQLService({ serviceData }: MySQLServiceProps) {
               {/* 配置文件路径 */}
               <div>
                 <h1 className="text-sm font-semibold text-foreground">{t('mysql_service.config_file_label')}</h1>
-                <div className="relative mt-2">
-                  <Input
-                    value={configPath}
-                    readOnly
-                    placeholder={t('mysql_service.config_path_placeholder')}
-                    className="h-8 text-xs bg-content2 cursor-not-allowed border-divider pr-8"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => configPath && openFolderInFinder(configPath)}
-                    disabled={!configPath}
-                    aria-label={t('mysql_service.open_config_dir_title')}
-                    title={t('mysql_service.open_config_dir_title')}
-                    className="absolute right-1 top-1/2 -translate-y-1/2 inline-flex h-6 w-6 items-center justify-center rounded-xs text-muted-foreground hover:text-foreground hover:bg-content2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus disabled:pointer-events-none disabled:opacity-50"
-                  >
-                    <FolderOpen className="h-3.5 w-3.5" />
-                  </button>
-                </div>
+                <ConfigPathField
+                  metadataKey="MYSQL_CONFIG"
+                  value={configPath}
+                  placeholder={t('mysql_service.config_path_placeholder')}
+                  serviceData={serviceData}
+                  environmentId={selectedEnvironmentId}
+                  onSelected={() => loadMysqlConfig()}
+                />
               </div>
 
               {/* 配置概览 / 配置源码 */}
@@ -1195,32 +1184,12 @@ export function MySQLService({ serviceData }: MySQLServiceProps) {
                     <span className="text-muted-foreground shrink-0">{t('mysql_service.data_dir_label')}</span>
                     <div className="flex items-center gap-1 min-w-0">
                       <span className="font-mono truncate" title={mysqlConfig?.dataPath || undefined}>{mysqlConfig?.dataPath || t('mysql_service.not_configured')}</span>
-                      <button
-                        type="button"
-                        onClick={() => mysqlConfig?.dataPath && openFolderInFinder(mysqlConfig.dataPath)}
-                        disabled={!mysqlConfig?.dataPath}
-                        aria-label={t('mysql_service.open_dir_title')}
-                        title={t('mysql_service.open_dir_title')}
-                        className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-xs text-muted-foreground hover:text-foreground hover:bg-content2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus disabled:pointer-events-none disabled:opacity-50"
-                      >
-                        <FolderOpen className="h-3.5 w-3.5" />
-                      </button>
                     </div>
                   </div>
                   <div className="flex items-center justify-between gap-2 py-1.5">
                     <span className="text-muted-foreground shrink-0">{t('mysql_service.log_file_label')}</span>
                     <div className="flex items-center gap-1 min-w-0">
                       <span className="font-mono truncate" title={mysqlConfig?.logPath || undefined}>{mysqlConfig?.logPath || t('mysql_service.not_configured')}</span>
-                      <button
-                        type="button"
-                        onClick={() => mysqlConfig?.logPath && openFolderInFinder(mysqlConfig.logPath)}
-                        disabled={!mysqlConfig?.logPath}
-                        aria-label={t('mysql_service.open_dir_title')}
-                        title={t('mysql_service.open_dir_title')}
-                        className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-xs text-muted-foreground hover:text-foreground hover:bg-content2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus disabled:pointer-events-none disabled:opacity-50"
-                      >
-                        <FolderOpen className="h-3.5 w-3.5" />
-                      </button>
                     </div>
                   </div>
                   <div className="flex items-center justify-between gap-2 py-1.5">

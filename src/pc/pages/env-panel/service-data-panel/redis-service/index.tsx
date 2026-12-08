@@ -6,7 +6,8 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { toast } from 'sonner'
 import { useTranslation } from 'react-i18next'
 import { ConfigTabsPanel } from '../common/ConfigTabs'
-import { Database, FolderOpen, Power, PowerOff, RefreshCw, RotateCw, FileText, Settings, Terminal } from 'lucide-react'
+import { ConfigPathField } from '../common/ConfigPathField'
+import { Database, Power, PowerOff, RefreshCw, RotateCw, Settings, Terminal } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { DownloadStatus, NeedDownloadServices, ServiceData, ServiceDataStatus, ServiceStatus } from '@/types/index'
 import { RedisConfig, RedisMetadata } from '@/types/service'
@@ -15,8 +16,6 @@ import { useAtom } from 'jotai'
 import { selectedEnvironmentIdAtom } from '@/store/environment'
 import { useRedis } from '@/hooks/services/redis'
 import { useEnvironmentServiceData, useServiceData } from '@/hooks/env-serv-data'
-import { useFileOperations } from '@/hooks/file-operations'
-import { ipcOpenSelectDialog } from '@/ipc/file-operations'
 import { useServiceDataStatus, useServiceDownloadStatus, useServiceStatus } from '@/hooks/useStatus'
 
 interface RedisServiceProps {
@@ -25,7 +24,6 @@ interface RedisServiceProps {
 
 export function RedisService({ serviceData }: RedisServiceProps) {
   const [selectedEnvironmentId] = useAtom(selectedEnvironmentIdAtom)
-  const { openFolderInFinder } = useFileOperations()
   const { t } = useTranslation()
   const { initializeRedis, checkRedisInitialized, getRedisConfig, openRedisClient } = useRedis()
   const { startServiceData, stopServiceData, restartServiceData } = useServiceData()
@@ -79,7 +77,6 @@ export function RedisService({ serviceData }: RedisServiceProps) {
   })
 
   const configPath = useMemo(() => metadata.REDIS_CONFIG || '', [metadata.REDIS_CONFIG])
-  const [editConfigPath, setEditConfigPath] = useState(metadata.REDIS_CONFIG || '')
 
   // 判断初始化
   useEffect(() => {
@@ -92,7 +89,6 @@ export function RedisService({ serviceData }: RedisServiceProps) {
       if (result.success && result.data) {
         const configData = result.data
         setRuntimeConfig(configData)
-        setEditConfigPath(configData.configPath || '')
         setDialogData(prev => ({
           ...prev,
           password: configData.password || '',
@@ -104,24 +100,6 @@ export function RedisService({ serviceData }: RedisServiceProps) {
       }
     } catch (error) {
       console.error('获取 Redis 配置路径失败:', error)
-    }
-  }
-
-  const handleBrowseConfigFile = async () => {
-    const result = await ipcOpenSelectDialog()
-    if (result.success && result.data) {
-      setEditConfigPath(result.data as string)
-    }
-  }
-
-  const handleSaveConfigPath = async () => {
-    if (!editConfigPath) return
-    try {
-      const updatedServiceData = await persistRedisMetadata({ REDIS_CONFIG: editConfigPath })
-      await refreshConfigPaths(updatedServiceData)
-      toast.success(t('redis_service.config_path_set_success'))
-    } catch (error) {
-      toast.error(t('redis_service.config_path_set_failed', { message: String(error) }))
     }
   }
 
@@ -334,50 +312,18 @@ export function RedisService({ serviceData }: RedisServiceProps) {
         </div>
       </div>
 
-      <div className="p-3 rounded-xl border border-divider bg-content1 space-y-3">
-        <div className="grid grid-cols-1 gap-3 text-xs">
+      <div className="p-3 rounded-xl border border-divider bg-content1 space-y-4">
+        <div className="grid grid-cols-1 gap-4 text-xs">
           <div>
             <h1 className="text-sm font-semibold text-foreground">{t('redis_service.config_file_label')}</h1>
-            <div className="flex items-center gap-2 mt-1">
-              <Input
-                value={editConfigPath}
-                onChange={(e) => setEditConfigPath(e.target.value)}
-                className="flex-1 h-8 text-xs bg-content2 border-divider"
-                placeholder={t('redis_service.config_path_placeholder')}
-              />
-              <Button
-                size="sm"
-                variant="outline"
-                className="h-8 px-2 bg-content1 dark:bg-content1/40 border-divider"
-                onClick={handleBrowseConfigFile}
-                aria-label={t('redis_service.select_file_title')}
-                title={t('redis_service.select_file_title')}
-              >
-                <FileText className="h-3.5 w-3.5" />
-              </Button>
-              <Button
-                size="sm"
-                variant="outline"
-                className="h-8 px-2 bg-content1 dark:bg-content1/40 border-divider"
-                onClick={() => editConfigPath && openFolderInFinder(editConfigPath)}
-                disabled={!editConfigPath}
-                aria-label={t('redis_service.open_dir_title')}
-                title={t('redis_service.open_dir_title')}
-              >
-                <FolderOpen className="h-3.5 w-3.5" />
-              </Button>
-              {editConfigPath !== (runtimeConfig.configPath || configPath) && (
-                <Button
-                  size="sm"
-                  variant="outline"
-                  className="h-8 px-3 text-xs text-focus hover:text-focus border-focus/30 hover:bg-focus/10 dark:border-focus dark:hover:bg-focus/20"
-                  onClick={handleSaveConfigPath}
-                  title={t('redis_service.save_title')}
-                >
-                  {t('common.save')}
-                </Button>
-              )}
-            </div>
+            <ConfigPathField
+              metadataKey="REDIS_CONFIG"
+              value={runtimeConfig.configPath || configPath}
+              placeholder={t('redis_service.config_path_placeholder')}
+              serviceData={serviceData}
+              environmentId={selectedEnvironmentId}
+              onSelected={(updated) => updated && refreshConfigPaths(updated)}
+            />
           </div>
         {/* 配置概览 / 配置源码 */}
         <ConfigTabsPanel
@@ -385,72 +331,32 @@ export function RedisService({ serviceData }: RedisServiceProps) {
           language="redis"
           emptyText={t('common.no_config_content')}
           overview={
-            <>
-          <div>
-            <Label className="text-xs font-medium text-foreground">{t('redis_service.log_file_label')}</Label>
-              <div className="flex items-center gap-2 mt-1">
-                <Input
-                  value={runtimeConfig.logPath}
-                  disabled
-                  className="flex-1 h-8 text-xs bg-content2 border-divider"
-                />
-                <Button
-                  size="sm"
-                  variant="outline"
-                  className="h-8 px-2 bg-content1 dark:bg-content1/40 border-divider"
-                  onClick={() => runtimeConfig.logPath && openFolderInFinder(runtimeConfig.logPath)}
-                  disabled={!runtimeConfig.logPath}
-                  aria-label={t('redis_service.open_dir_title')}
-                  title={t('redis_service.open_dir_title')}
-                >
-                  <FileText className="h-3.5 w-3.5" />
-                </Button>
-              </div>
-            </div>
-            <div>
-              <Label className="text-xs font-medium text-foreground">{t('redis_service.data_dir_label')}</Label>
-              <div className="flex items-center gap-2 mt-2">
-                <Input
-                  value={runtimeConfig.dataPath}
-                  disabled
-                  className="flex-1 h-8 text-xs bg-content2 border-divider"
-                />
-                <Button
-                  size="sm"
-                  variant="outline"
-                  className="h-8 px-2 bg-content1 dark:bg-content1/40 border-divider"
-                  onClick={() => runtimeConfig.dataPath && openFolderInFinder(runtimeConfig.dataPath)}
-                  disabled={!runtimeConfig.dataPath}
-                  aria-label={t('redis_service.open_dir_title')}
-                  title={t('redis_service.open_dir_title')}
-                >
-                  <FolderOpen className="h-3.5 w-3.5" />
-                </Button>
-              </div>
-            </div>
-            <div className="grid grid-cols-2 gap-3">
-              <div>
-                <Label className="text-xs font-medium text-foreground">{t('redis_service.bind_address_label')}</Label>
-                <div className="mt-2">
-                  <Input
-                    value={runtimeConfig.bindIp}
-                    disabled
-                    className="h-8 text-xs bg-content2 border-divider"
-                  />
+            <div className="text-xs divide-y divide-divider">
+              <div className="flex items-center justify-between gap-2 py-1.5">
+                <span className="text-muted-foreground shrink-0">{t('redis_service.data_dir_label')}</span>
+                <div className="flex items-center gap-1 min-w-0">
+                  <span className="font-mono truncate" title={runtimeConfig.dataPath || undefined}>
+                    {runtimeConfig.dataPath || t('redis_service.not_configured')}
+                  </span>
                 </div>
               </div>
-              <div>
-                <Label className="text-xs font-medium text-foreground">{t('redis_service.port_label')}</Label>
-                <div className="mt-2">
-                  <Input
-                    value={String(runtimeConfig.port)}
-                    disabled
-                    className="h-8 text-xs bg-content2 border-divider"
-                  />
+              <div className="flex items-center justify-between gap-2 py-1.5">
+                <span className="text-muted-foreground shrink-0">{t('redis_service.log_file_label')}</span>
+                <div className="flex items-center gap-1 min-w-0">
+                  <span className="font-mono truncate" title={runtimeConfig.logPath || undefined}>
+                    {runtimeConfig.logPath || t('redis_service.not_configured')}
+                  </span>
                 </div>
               </div>
+              <div className="flex items-center justify-between gap-2 py-1.5">
+                <span className="text-muted-foreground shrink-0">{t('redis_service.bind_address_label')}</span>
+                <span className="font-mono">{runtimeConfig.bindIp || t('redis_service.not_configured')}</span>
+              </div>
+              <div className="flex items-center justify-between gap-2 py-1.5">
+                <span className="text-muted-foreground shrink-0">{t('redis_service.port_label')}</span>
+                <span className="font-mono">{runtimeConfig.port || t('redis_service.not_configured')}</span>
+              </div>
             </div>
-            </>
           }
         />
 

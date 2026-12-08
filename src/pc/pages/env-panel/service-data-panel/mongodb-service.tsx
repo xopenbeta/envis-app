@@ -25,7 +25,6 @@ import {
   Play,
   Square,
   RefreshCw,
-  FolderOpen,
   Settings,
   Terminal,
   Activity,
@@ -55,12 +54,10 @@ import { cn } from '@/lib/utils'
 import { ServiceData, ServiceDataStatus, ServiceStatus } from '@/types/index'
 import { useState, useEffect, useMemo, useCallback, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
-import ReactMarkdown from 'react-markdown'
-import rehypeHighlight from 'rehype-highlight'
 import { ConfigTabsPanel } from './common/ConfigTabs'
+import { ConfigPathField } from './common/ConfigPathField'
 import { useAtom } from 'jotai'
 import { selectedEnvironmentIdAtom } from '../../../store/environment'
-import { useFileOperations } from "@/hooks/file-operations"
 import { MongoDBConfig, MongoDBMetadata } from "@/types/service"
 import { useMongodb } from "@/hooks/services/mongodb"
 import { useEnvironmentServiceData, useServiceData } from "@/hooks/env-serv-data"
@@ -89,9 +86,6 @@ export function MongoDBService({ serviceData }: MongoDBServiceProps) {
 
   // MongoDB 配置状态
   const [mongoConfig, setMongoConfig] = useState<MongoDBConfig | null>(null)
-  // 配置文件原文（「配置源码」tab 用）
-  const [rawConfig, setRawConfig] = useState('')
-  const [activeTab, setActiveTab] = useState<'overview' | 'source'>('overview')
 
   // 初始化状态
   const [isInitialized, setIsInitialized] = useState<boolean | null>(null)
@@ -169,7 +163,6 @@ export function MongoDBService({ serviceData }: MongoDBServiceProps) {
   const [customDbName, setCustomDbName] = useState('')
   const watchedDatabasesRef = useRef<Set<string>>(new Set())
 
-  const { openFolderInFinder } = useFileOperations()
   const {
     getMongodbConfig,
     openMongoDBCompass,
@@ -509,7 +502,6 @@ export function MongoDBService({ serviceData }: MongoDBServiceProps) {
     } else {
       // 服务未激活时清空配置
       setMongoConfig(null)
-      setRawConfig('')
       return () => { } // 确保所有路径都有返回值
     }
   }, [isServiceActive, isInitialized])
@@ -619,9 +611,8 @@ export function MongoDBService({ serviceData }: MongoDBServiceProps) {
     console.log('zws 加载 MongoDB 配置', serviceData)
     setIsLoading(true)
     try {
-      const { config, raw } = await getMongodbConfig(selectedEnvironmentId, serviceData)
+      const { config } = await getMongodbConfig(selectedEnvironmentId, serviceData)
       if (config) setMongoConfig(config)
-      setRawConfig(raw)
     } catch (error) {
       toast.error(t('mongodb.config_load_error', { message: error }))
     } finally {
@@ -1164,33 +1155,6 @@ export function MongoDBService({ serviceData }: MongoDBServiceProps) {
         <div className="p-3 rounded-xl border border-divider bg-content1">
           {isServiceActive && isInitialized ? (
             <div className="space-y-4">
-              {/* 概览 / 源码 切换 */}
-              <div className="flex items-center gap-4 border-b border-divider">
-                {([
-                  { key: 'overview' as const, label: t('mongodb.config_overview') },
-                  { key: 'source' as const, label: t('mongodb.config_source') },
-                ]).map((tab) => (
-                  <button
-                    key={tab.key}
-                    type="button"
-                    onClick={() => setActiveTab(tab.key)}
-                    className={cn(
-                      "relative -mb-px pb-2 text-xs font-medium transition-colors",
-                      activeTab === tab.key
-                        ? "text-foreground"
-                        : "text-muted-foreground hover:text-foreground"
-                    )}
-                  >
-                    {tab.label}
-                    {activeTab === tab.key && (
-                      <span className="absolute inset-x-0 -bottom-px h-0.5 rounded-full bg-primary" />
-                    )}
-                  </button>
-                ))}
-              </div>
-
-              {activeTab === 'overview' ? (
-                <>
               {/* 解析错误提示 */}
               {mongoConfig?.parseError && (
                 <Alert variant="destructive" className="border-danger p-2">
@@ -1216,27 +1180,15 @@ export function MongoDBService({ serviceData }: MongoDBServiceProps) {
                     </TooltipContent>
                   </Tooltip>
                 </TooltipProvider>
-                <div className="relative mt-2">
-                  <Input
-                    value={configPath}
-                    readOnly
-                    placeholder={t('mongodb.config_file_placeholder')}
-                    className={cn(
-                      "h-8 text-xs bg-content2 cursor-default border-divider pr-8",
-                      mongoConfig?.parseError && " border-danger"
-                    )}
-                  />
-                  <button
-                    type="button"
-                    onClick={() => configPath && openFolderInFinder(configPath)}
-                    disabled={!configPath}
-                    aria-label={t('mongodb.open_dir')}
-                    title={t('mongodb.open_dir')}
-                    className="absolute right-1 top-1/2 -translate-y-1/2 inline-flex h-6 w-6 items-center justify-center rounded-xs text-muted-foreground hover:text-foreground hover:bg-content2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus disabled:pointer-events-none disabled:opacity-50"
-                  >
-                    <FolderOpen className="h-3.5 w-3.5" />
-                  </button>
-                </div>
+                <ConfigPathField
+                  metadataKey="MONGODB_CONFIG"
+                  value={configPath}
+                  placeholder={t('mongodb.config_file_placeholder')}
+                  serviceData={serviceData}
+                  environmentId={selectedEnvironmentId}
+                  invalid={Boolean(mongoConfig?.parseError)}
+                  onSelected={(updated) => updated && loadMongoConfig(updated)}
+                />
               </div>
 
               {/* 配置概览 / 配置源码 */}
@@ -1322,22 +1274,6 @@ export function MongoDBService({ serviceData }: MongoDBServiceProps) {
                   </Button>
                 </div>
               </div>
-                  </>
-                ) : (
-                  <div className="max-h-[420px] overflow-auto">
-                    {rawConfig ? (
-                      <div className="md">
-                        <ReactMarkdown rehypePlugins={[rehypeHighlight]}>
-                          {'````yaml\n' + rawConfig + '\n````'}
-                        </ReactMarkdown>
-                      </div>
-                    ) : (
-                      <div className="text-xs text-muted-foreground text-center py-2">
-                        {t('mongodb.no_config_content')}
-                      </div>
-                    )}
-                  </div>
-                )}
             </div>
           ) : (
             <div className="text-center py-6 text-muted-foreground bg-content1 rounded-lg border border-dashed border-divider">
