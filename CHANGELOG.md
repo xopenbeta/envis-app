@@ -1,6 +1,32 @@
 # 更新日志 / Changelog
 
-## [0.16.0] - 2026-12-06
+## [0.15.3] - 2026-12-08
+
+### 新增 / Added
+- ✨ Configuration file picker: MySQL, MariaDB, PostgreSQL, MongoDB and Redis can now choose `my.cnf` / `mongod.conf` / `redis.conf` through the system file dialog; the picked path is written to the service metadata and the configuration is re-parsed immediately.
+- ✨ 配置文件选择：MySQL、MariaDB、PostgreSQL、MongoDB、Redis 现在可以通过系统文件选择框挑选 `my.cnf` / `mongod.conf` / `redis.conf`，选中后写入服务 metadata 并立即重新解析。
+- ✨ Startup timing: a `[startup]` summary reports how long each boot phase takes — module ready, first paint, system settings, environment list, UI ready and auto-start.
+- ✨ 启动耗时埋点：新增 `[startup]` 汇总，分别报告模块就绪、首帧、系统设置、环境列表、界面可用与自动启动各阶段的耗时。
+
+### 改进 / Improved
+- ♻️ Faster startup: the interface is released as soon as the environment list arrives instead of waiting for auto-start to finish; system settings and the environment list are fetched in parallel; the focus refresh fired right after boot is skipped.
+- ♻️ 启动提速：环境列表一到手就放行界面，不再等自动启动全部完成；系统设置与环境列表改为并行获取；跳过启动瞬间触发的重复 focus 刷新。
+- ♻️ Custom service rows: the delete button now sits inside the input, stays visible, and turns red on hover.
+- ♻️ 自定义服务行：删除按钮移入输入框内部、常驻可见，悬停时变红。
+- ♻️ Removed the "saving / saved" indicator from the custom service panels.
+- ♻️ 去掉自定义服务面板的「保存中 / 已保存」状态提示。
+- ♻️ Form field spacing unified: with a description the control sits 4px below it and the description has no margin; without a description the control sits 8px below the title.
+- ♻️ 表单字段间距统一：有描述时描述不带外边距、控件下移 4px；无描述时控件下移 8px。
+- ♻️ Redis configuration overview now uses the same key-value rows as the other database panels.
+- ♻️ Redis 配置概览改为与其他数据库一致的键值行。
+
+### 修复 / Fixed
+- 🐛 Disabled and read-only inputs no longer fade out or show a not-allowed cursor; they keep a grey fill, a normal cursor and selectable text.
+- 🐛 修复禁用 / 只读输入框整体淡化、指针变成禁止符的问题；现在保持灰底、正常指针，且文字可以选中复制。
+- 🐛 MongoDB no longer renders two stacked tab bars after the switch to the shared configuration tabs.
+- 🐛 修复 MongoDB 在改用共享配置 Tab 之后出现两条重复 Tab 栏的问题。
+
+## [0.15.2] - 2026-12-06
 
 ### 新增 / Added
 - ✨ Config tabs: Nginx/Apache and MySQL/MariaDB/PostgreSQL/MongoDB/Redis now provide "Overview / Source" tabs with syntax-highlighted configuration source.

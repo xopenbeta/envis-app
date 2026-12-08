@@ -10,7 +10,7 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 import { Badge } from "@/components/ui/badge"
 import { environmentsAtom } from '@/store/environment'
 import { useAtom } from 'jotai'
-import { HardDrive, Info, Moon, RefreshCw, Sun, Monitor, Bot, Code, Power, Globe, Terminal, Folder, Trash2, AlertTriangle, Server, Database, ExternalLink, LogOut } from 'lucide-react'
+import { HardDrive, Info, Moon, RefreshCw, Sun, Monitor, Bot, Code, Power, Globe, Terminal, Folder, FolderOpen, Trash2, AlertTriangle, Server, Database, ExternalLink, LogOut } from 'lucide-react'
 import { useEffect, useState, useRef } from 'react'
 import _ from 'lodash'
 import { toast } from 'sonner'
@@ -754,23 +754,24 @@ export default function SettingsDialog(props: {
                   <div className="space-y-2">
                     <Label htmlFor="servicesFolder">{t('settings.service_data_folder')}</Label>
                     <div className="flex items-center gap-2">
-                      <Input
-                        id="servicesFolder"
-                        value={newEnvisFolder}
-                        onChange={(e) => setNewEnvisFolder(e.target.value)}
-                        placeholder="/usr/local/bin"
-                        className="flex-1 bg-content2 dark:bg-content3"
-                      />
-                      <Button
-                        size="sm"
-                        variant="outline"
-                        onClick={() => onSelectFolder()}
-                        className="px-3"
-                        aria-label={t('settings.select_folder')}
-                        title={t('settings.select_folder')}
-                      >
-                        <Folder className="h-4 w-4" />
-                      </Button>
+                      <div className="relative flex-1">
+                        <Input
+                          id="servicesFolder"
+                          value={newEnvisFolder}
+                          onChange={(e) => setNewEnvisFolder(e.target.value)}
+                          placeholder="/usr/local/bin"
+                          className="bg-content2 dark:bg-content3 pr-8"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => onSelectFolder()}
+                          aria-label={t('settings.select_folder')}
+                          title={t('settings.select_folder')}
+                          className="absolute right-1 top-1/2 -translate-y-1/2 inline-flex h-6 w-6 items-center justify-center rounded-xs text-muted-foreground hover:text-foreground hover:bg-content2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus disabled:pointer-events-none disabled:opacity-50"
+                        >
+                          <FolderOpen className="h-4 w-4" />
+                        </button>
+                      </div>
                       <Button
                         size="sm"
                         variant="outline"
@@ -795,9 +796,8 @@ export default function SettingsDialog(props: {
                         id="configFolder"
                         value="~/.envis.json"
                         readOnly
-                        disabled
                         placeholder="~/.envis.json"
-                        className="flex-1 bg-content2 dark:bg-content3 cursor-not-allowed"
+                        className="flex-1 bg-content2 dark:bg-content3 cursor-default"
                       />
                       <Button
                         size="sm"
