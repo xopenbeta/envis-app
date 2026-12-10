@@ -715,6 +715,27 @@
     "service_inactive": "Service is not active",
     "activate_to_view_packages": "Activate the service to view global packages"
   },
+  "php_service": {
+    "title": "PHP",
+    "description": "PHP is a toolchain service: activating it only adds bin/sbin to PATH and exports PHP_HOME / PHPRC. It has no long-running process.",
+    "version": "Version",
+    "install_dir": "Install directory",
+    "binary": "Executable",
+    "config_dir": "Configuration",
+    "open_folder": "Open folder",
+    "open_install_dir": "Open install folder",
+    "not_configured": "Not configured",
+    "ini_title": "php.ini Configuration",
+    "ini_desc": "Edit common directives below — changes are written back to php.ini automatically.",
+    "ini_memory_limit": "Memory limit",
+    "ini_upload_max_filesize": "Max upload size",
+    "ini_post_max_size": "Max POST size",
+    "ini_max_execution_time": "Max execution time (s)",
+    "ini_timezone": "Timezone",
+    "ini_not_found": "php.ini not found — install the service first or pick the file above.",
+    "ini_save_failed": "Failed to write php.ini"
+  },
+
   "python_service": {
     "uv_conflict_title": "Potential uv conflict detected",
     "uv_conflict_desc": "uv is detected on your system. The current Python service is incompatible with uv, which may cause issues with environment variables, package installation, or command behavior. Please disable or uninstall uv.",

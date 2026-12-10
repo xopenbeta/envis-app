@@ -18,6 +18,7 @@ import { CustomService } from './service-data-panel/custom-service'
 import { HostService } from './service-data-panel/host-service'
 import { PythonService } from './service-data-panel/python-service'
 import { JavaService } from './service-data-panel/java-service'
+import { PhpService } from './service-data-panel/php-service'
 import { RustService } from './service-data-panel/rust-service'
 import { SSLService } from './service-data-panel/ssl-service'
 import { DnsmasqService } from './service-data-panel/dnsmasq-service'
@@ -57,6 +58,8 @@ function ServiceDetailRouter() {
       return <PythonService selectedEnvironment={selectedEnvironment} serviceData={selectedServiceData} />
     case ServiceType.Java:
       return <JavaService selectedEnvironment={selectedEnvironment} serviceData={selectedServiceData} />
+    case ServiceType.Php:
+      return <PhpService selectedEnvironment={selectedEnvironment} serviceData={selectedServiceData} />
     case ServiceType.Rust:
       return <RustService selectedEnvironment={selectedEnvironment} serviceData={selectedServiceData} />
     case ServiceType.Nasm:

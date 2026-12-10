@@ -9,6 +9,7 @@ pub mod mysql_commands;
 pub mod nasm_commands;
 pub mod nginx_commands;
 pub mod nodejs_commands;
+pub mod php_commands;
 pub mod postgresql_commands;
 pub mod python_commands;
 pub mod redis_commands;

@@ -27,6 +27,7 @@ use tauri_command::services::mysql_commands::*;
 use tauri_command::services::nasm_commands::*;
 use tauri_command::services::nginx_commands::*;
 use tauri_command::services::nodejs_commands::*;
+use tauri_command::services::php_commands::*;
 use tauri_command::services::postgresql_commands::*;
 use tauri_command::services::python_commands::*;
 use tauri_command::services::redis_commands::*;
@@ -412,6 +413,11 @@ pub fn run(ctx: tauri::Context<tauri::Wry>) {
             download_nasm,
             cancel_download_nasm,
             get_nasm_download_progress,
+            check_php_installed,
+            get_php_versions,
+            download_php,
+            cancel_download_php,
+            get_php_download_progress,
             // Dnsmasq 配置命令
             get_dnsmasq_config,
             // Dnsmasq 控制命令

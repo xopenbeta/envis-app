@@ -715,6 +715,27 @@
     "service_inactive": "服务未激活",
     "activate_to_view_packages": "请先激活服务以查看全局包"
   },
+  "php_service": {
+    "title": "PHP",
+    "description": "PHP 是工具链服务：激活时只把 bin / sbin 加入 PATH 并导出 PHP_HOME / PHPRC，不启动任何常驻进程。",
+    "version": "版本",
+    "install_dir": "安装目录",
+    "binary": "可执行文件",
+    "config_dir": "配置目录",
+    "open_folder": "打开文件夹",
+    "open_install_dir": "打开安装目录",
+    "not_configured": "未配置",
+    "ini_title": "php.ini 配置",
+    "ini_desc": "在下方编辑常用指令，改动会自动写回 php.ini。",
+    "ini_memory_limit": "内存上限",
+    "ini_upload_max_filesize": "上传文件大小上限",
+    "ini_post_max_size": "POST 数据上限",
+    "ini_max_execution_time": "最大执行时间（秒）",
+    "ini_timezone": "时区",
+    "ini_not_found": "没有找到 php.ini —— 请先安装服务，或在上方手动选择文件。",
+    "ini_save_failed": "写入 php.ini 失败"
+  },
+
   "python_service": {
     "uv_conflict_title": "检测到 uv 可能冲突",
     "uv_conflict_desc": "检测到系统中已安装 uv。当前 Python 服务与 uv 不兼容，可能导致环境变量、包安装或命令行为异常，请禁用或卸载 uv。",
