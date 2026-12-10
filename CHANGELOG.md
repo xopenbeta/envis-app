@@ -1,5 +1,23 @@
 # 更新日志 / Changelog
 
+## [0.16.0] - 2026-12-10
+
+### 新增 / Added
+- ✨ PHP service: install and manage PHP 8.6 / 8.5 / 8.4 / 8.3 / 8.2 from the xopenbeta `php-archive` source, with macOS / Linux / Windows packages and an automatic fallback from the macOS arm64 build to the Intel one.
+- ✨ PHP 服务：从 xopenbeta 的 `php-archive` 源安装管理 PHP 8.6 / 8.5 / 8.4 / 8.3 / 8.2，覆盖 macOS / Linux / Windows；macOS arm64 包缺失时自动回落到 Intel 包。
+- ✨ PHP activation: the selected version is prepended to PATH (`bin` + `sbin`) and exports `PHP_HOME`, plus `PHPRC` when the bundled `php.ini` exists, so `php`, `phpize` and `php-fpm` work in the terminal without further setup.
+- ✨ PHP 激活：选中版本会把 `bin` + `sbin` 加入 PATH 并导出 `PHP_HOME`；包内 `php.ini` 存在时同时导出 `PHPRC`，终端里可直接使用 `php`、`phpize` 与 `php-fpm`。
+- ✨ PHP panel: service summary (version, install directory, executable, config directory) plus a `php.ini` card with "Overview / Source" tabs and ini syntax highlighting.
+- ✨ PHP 面板：服务摘要（版本、安装目录、可执行文件、配置目录），以及带「配置概览 / 配置源码」两个 Tab、支持 ini 语法高亮的 `php.ini` 卡片。
+- ✨ php.ini path picker: the configuration file can be re-selected through the system file dialog; the choice is stored in the service metadata (`PHP_INI`).
+- ✨ php.ini 路径选择：配置文件可通过系统文件选择框重新指定，结果写入服务 metadata（`PHP_INI`）。
+- ✨ php.ini overview reports the effective values of `memory_limit`, `upload_max_filesize`, `post_max_size`, `max_execution_time` and `date.timezone`, ignoring commented-out lines.
+- ✨ php.ini 概览展示 `memory_limit`、`upload_max_filesize`、`post_max_size`、`max_execution_time`、`date.timezone` 的**实际生效值**，自动忽略被注释掉的行。
+
+### 改进 / Improved
+- ♻️ PHP sits next to Java in the add-service menu and uses its own service icon.
+- ♻️ PHP 在「添加服务」菜单里紧挨 Java 排列，并使用独立的服务图标。
+
 ## [0.15.3] - 2026-12-08
 
 ### 新增 / Added

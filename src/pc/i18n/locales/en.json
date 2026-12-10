@@ -726,14 +726,12 @@
     "open_install_dir": "Open install folder",
     "not_configured": "Not configured",
     "ini_title": "php.ini Configuration",
-    "ini_desc": "Edit common directives below — changes are written back to php.ini automatically.",
     "ini_memory_limit": "Memory limit",
     "ini_upload_max_filesize": "Max upload size",
     "ini_post_max_size": "Max POST size",
     "ini_max_execution_time": "Max execution time (s)",
     "ini_timezone": "Timezone",
-    "ini_not_found": "php.ini not found — install the service first or pick the file above.",
-    "ini_save_failed": "Failed to write php.ini"
+    "ini_not_found": "php.ini not found — install the service first or pick the file above."
   },
 
   "python_service": {

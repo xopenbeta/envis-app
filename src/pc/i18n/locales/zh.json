@@ -726,14 +726,12 @@
     "open_install_dir": "打开安装目录",
     "not_configured": "未配置",
     "ini_title": "php.ini 配置",
-    "ini_desc": "在下方编辑常用指令，改动会自动写回 php.ini。",
     "ini_memory_limit": "内存上限",
     "ini_upload_max_filesize": "上传文件大小上限",
     "ini_post_max_size": "POST 数据上限",
     "ini_max_execution_time": "最大执行时间（秒）",
     "ini_timezone": "时区",
-    "ini_not_found": "没有找到 php.ini —— 请先安装服务，或在上方手动选择文件。",
-    "ini_save_failed": "写入 php.ini 失败"
+    "ini_not_found": "没有找到 php.ini —— 请先安装服务，或在上方手动选择文件。"
   },
 
   "python_service": {
