@@ -1,4 +1,4 @@
-import { ipcDeleteService, ipcGetAllInstalledServices, ipcGetServiceDownloadProgress, ipcGetServiceSize, ipcGetServiceVersions, ipcGetServicesProcessStats, ServiceDownloadOptions } from "../ipc/service";
+import { ipcDeleteService, ipcGetAllInstalledServices, ipcGetServiceDownloadProgress, ipcGetServiceDownloadSize, ipcGetServiceSize, ipcGetServiceVersions, ipcGetServicesProcessStats, ServiceDownloadOptions } from "../ipc/service";
 import { ServiceType } from "@/types/index";
 import { ipcCheckServiceInstalled, ipcDownloadService, ipcCancelServiceDownload } from "../ipc/service";
 import { toast } from "sonner";
@@ -12,6 +12,11 @@ export function useService() {
 
     async function getServiceSize(serviceType: string, version: string) {
         const res = await ipcGetServiceSize(serviceType, version);
+        return res;
+    }
+
+    async function getServiceDownloadSize(serviceType: string, version: string) {
+        const res = await ipcGetServiceDownloadSize(serviceType, version);
         return res;
     }
 
@@ -60,6 +65,7 @@ export function useService() {
         cancelServiceDownload,
         getAllInstalledServices,
         getServiceSize,
+        getServiceDownloadSize,
         deleteService,
         getServiceVersions,
         getServiceDownloadProgress,

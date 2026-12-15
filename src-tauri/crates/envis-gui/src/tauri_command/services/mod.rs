@@ -1,6 +1,7 @@
 pub mod apache_commands;
 pub mod custom_commands;
 pub mod dnsmasq_commands;
+pub mod go_commands;
 pub mod host_commands;
 pub mod java_commands;
 pub mod mariadb_commands;

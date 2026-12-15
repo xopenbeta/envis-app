@@ -522,7 +522,7 @@ export function NginxConfigView({
                                 value={configPath}
                                 readOnly
                                 placeholder={t('nginx_service.config_path_placeholder')}
-                                className="h-8 text-xs bg-content2 border-divider focus-visible:ring-0 pr-8"
+                                className="h-8 text-xs bg-content2 border-divider pr-8"
                             />
                             <button
                                 type="button"

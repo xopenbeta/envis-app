@@ -387,6 +387,8 @@
     "download_confirm_title": "Download Confirmation",
     "download_confirm_desc": "{{serviceType}} {{version}} is not downloaded yet.",
     "download_confirm_ask": "Do you want to download and install it now?",
+    "download_size_loading": "Checking download size...",
+    "download_size": "Download size: about {{size}}",
     "skip_download": "Skip Download",
     "download_install": "Download & Install",
     "advanced_options": "Advanced Options",
@@ -1567,6 +1569,17 @@
     "open_terminal_failed": "Failed to open terminal",
     "project_saved": "Project directory saved"
   },
+  "go_service": {
+    "version": "Version",
+    "install_dir": "Install directory",
+    "binary": "Executable",
+    "gofmt": "gofmt",
+    "open_folder": "Open folder",
+    "open_install_dir": "Open install folder",
+    "not_configured": "Not configured",
+    "goroot_hint": "go locates GOROOT from the executable location automatically; GOROOT is also exported on activation so switching versions stays predictable."
+  },
+
   "host_service": {
     "toggle_success": "Host status toggled successfully",
     "toggle_failed": "Failed to toggle status: {{message}}",

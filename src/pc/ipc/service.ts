@@ -33,6 +33,13 @@ export const ipcGetServiceSize = ipcLogFunc('获取服务大小', async (service
     return invokeCommand('get_service_size', { serviceType, version })
 })
 
+export const ipcGetServiceDownloadSize = ipcLogFunc('获取下载包大小', async (serviceType: string, version: string): Promise<IPCResult<{
+    size: number
+    sizeFormatted: string
+}>> => {
+    return invokeCommand('get_service_download_size', { serviceType, version })
+})
+
 export const ipcDownloadService = ipcLogFunc('下载服务', async (
     serviceType: string,
     version: string,

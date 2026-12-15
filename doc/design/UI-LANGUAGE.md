@@ -764,22 +764,25 @@ destructive   danger        danger-fg   —                 删除/停止等不�
 ### 8.2 Input / Textarea
 
 ```tsx
-<Input className="h-9 rounded-lg border-divider bg-content2 text-sm
-                  focus-visible:ring-2 focus-visible:ring-focus" />
+<Input className="h-9 rounded-lg border-divider bg-content2 text-sm" />
+// 聚焦 / 悬停的描边与动效已内置在 Input 基类里，无需再写
 ```
 
 | 属性 | 规范 |
 | --- | --- |
 | 高度 | `h-9`（与 Button/Select 一致） |
 | 填充 | `bg-content2`（**不是** `bg-background` —— 输入框是"控件"不是"面板"） |
-| 描边 | `border-divider`；聚焦时 `border-focus` **且** 有 `ring-2 ring-focus` |
+| 描边 | `border-divider`；hover / 聚焦时变 `border-primary`（仍是 **1px**，**不加 ring**） |
+| 动效 | `transition-all duration-250`（与 Button 一致，颜色平滑过渡） |
 | 占位符 | `placeholder:text-muted-foreground` |
 | 禁用 / 只读 | **灰底 `bg-content2` + 正常指针 + 不淡化**（`opacity-100`）。不用 `cursor-not-allowed`，不用 `disabled:opacity-50` |
 | 展示型值（不可编辑但需复制） | 用 `readOnly` 而不是 `disabled`：`readOnly` 可聚焦、可选中复制，`disabled` 在浏览器里**无法选中文本** |
 | 错误 | `border-danger` + 下方 `text-xs text-danger` 说明 |
 
-**聚焦必须有可见反馈。** 现状 `input.tsx` 聚焦时 `focus:border-divider` —— 和静止态
-完全一样，等于没有焦点指示。这是必须修的（见审计 P1）。
+**聚焦必须有可见反馈。** Input 用「边框变 `border-primary`」表示聚焦，**不用** `ring-2`——
+和快速设置那类按钮一致：按钮 hover 是 `hover:border-primary`，输入框沿用同一套描边与
+`transition-all duration-250` 动效，不再出现 2px 的蓝色外圈。这些写法在 `input.tsx` 基类里，
+业务代码不要再逐处覆写。
 
 **Textarea**：默认 `min-h-[60px]`，配置内容（nginx / hosts / dnsmasq）
 必须 `font-mono text-xs leading-relaxed` + 可纵向 resize。
@@ -1059,7 +1062,7 @@ Envis 有两组状态：环境/服务激活状态（`ServiceDataStatus`）与进
 
 | 项 | 要求 | 现状 |
 | --- | --- | --- |
-| 焦点可见 | 所有可聚焦元素必须有 `focus-visible:ring-2 ring-focus ring-offset-2 ring-offset-background` | Input 聚焦无指示 |
+| 焦点可见 | 按钮等用 `focus-visible:ring-2 ring-focus ring-offset-2 ring-offset-background`；**Input 例外**：边框变 `border-primary`（见 §8.2） | 已统一 |
 | 焦点不被遮挡 | 焦点环不能被 `overflow-hidden` 裁掉 | 需排查 |
 | 键盘可达 | Tab 顺序符合视觉顺序；列表行可 Enter 触发；`Esc` 关浮层 | 基本可用 |
 | 对话框 | 必须有 `DialogTitle`；焦点陷阱；关闭后焦点回到触发元素 | 79 处缺 Title |
@@ -1075,9 +1078,13 @@ Envis 有两组状态：环境/服务激活状态（`ServiceDataStatus`）与进
 ### 焦点环规范
 
 ```tsx
-// ✅ 标准焦点环
+// ✅ 标准焦点环（按钮、链接、自绘控件）
 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus
  focus-visible:ring-offset-2 focus-visible:ring-offset-background'
+
+// Input 例外：不用 ring，边框变 primary（已内置在 input.tsx）
+'hover:border-primary focus:border-primary focus-visible:border-primary
+ focus-visible:ring-0 transition-all duration-250'
 ```
 
 `ring-offset-color` **必须显式声明**。Tailwind 默认 offset 是白色（`#fff`），

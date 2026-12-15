@@ -387,6 +387,8 @@
     "download_confirm_title": "下载确认",
     "download_confirm_desc": "检测到 {{serviceType}} {{version}} 尚未下载。",
     "download_confirm_ask": "是否现在下载并安装？",
+    "download_size_loading": "正在获取下载包大小…",
+    "download_size": "下载包大小：约 {{size}}",
     "skip_download": "跳过下载",
     "download_install": "下载安装",
     "advanced_options": "高级选项",
@@ -1567,6 +1569,17 @@
     "open_terminal_failed": "打开终端失败",
     "project_saved": "项目目录已保存"
   },
+  "go_service": {
+    "version": "版本",
+    "install_dir": "安装目录",
+    "binary": "可执行文件",
+    "gofmt": "gofmt",
+    "open_folder": "打开文件夹",
+    "open_install_dir": "打开安装目录",
+    "not_configured": "未配置",
+    "goroot_hint": "go 会自动从可执行文件位置定位 GOROOT；激活时也会导出 GOROOT，切换版本时更确定。"
+  },
+
   "host_service": {
     "toggle_success": "Host 状态切换成功",
     "toggle_failed": "切换状态失败: {{message}}",

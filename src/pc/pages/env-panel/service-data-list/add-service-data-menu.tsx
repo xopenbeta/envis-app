@@ -45,7 +45,7 @@ export function AddServiceMenu({ buttonType = "icon" }: {
     const { status: selectedEnvStatus } = useEnvironmentStatus(selectedEnvironmentId || '')
     const { systemSettings, updateSystemSettings } = useSettings()
     const { createServiceData, activateServiceData, selectedServiceDatas } = useEnvironmentServiceData()
-    const { getServiceVersions, checkServiceInstalled, downloadService } = useService()
+    const { getServiceVersions, checkServiceInstalled, downloadService, getServiceDownloadSize } = useService()
 
     // 服务版本信息的统一状态管理
     const [serviceVersions, setServiceVersions] = useState<Record<ServiceType, {
@@ -123,6 +123,10 @@ export function AddServiceMenu({ buttonType = "icon" }: {
             isLoading: false,
             availableVersions: [],
         },
+        [ServiceType.Go]: {
+            isLoading: false,
+            availableVersions: [],
+        },
     })
 
     // 用于下载时的服务数据缓存，包含对话框状态
@@ -132,6 +136,33 @@ export function AddServiceMenu({ buttonType = "icon" }: {
         serviceData: ServiceData;
         dialogOpen: boolean;
     } | null>(null)
+
+    // 弹窗打开时探测即将下载的包体积（HEAD 取 Content-Length）
+    const [downloadSize, setDownloadSize] = useState<{ loading: boolean; text: string | null }>({
+        loading: false,
+        text: null,
+    })
+    useEffect(() => {
+        const data = downloadingServiceDialogData
+        if (!data?.dialogOpen) {
+            setDownloadSize({ loading: false, text: null })
+            return
+        }
+        let cancelled = false
+        setDownloadSize({ loading: true, text: null })
+        getServiceDownloadSize(data.serviceType, data.version)
+            .then((res) => {
+                if (cancelled) return
+                const formatted = res?.success && res.data?.sizeFormatted ? res.data.sizeFormatted : null
+                setDownloadSize({ loading: false, text: formatted })
+            })
+            .catch(() => {
+                if (!cancelled) setDownloadSize({ loading: false, text: null })
+            })
+        return () => {
+            cancelled = true
+        }
+    }, [downloadingServiceDialogData?.dialogOpen, downloadingServiceDialogData?.serviceType, downloadingServiceDialogData?.version])
 
     const [installMavenWithJava, setInstallMavenWithJava] = useState(false)
     const [downloadProxyMode, setDownloadProxyMode] = useState<ProxyMode>('none')
@@ -504,6 +535,12 @@ export function AddServiceMenu({ buttonType = "icon" }: {
                                     {t('add_service.download_confirm_desc', { serviceType: downloadingServiceDialogData.serviceType, version: downloadingServiceDialogData.version })}
                                     <br />
                                     {t('add_service.download_confirm_ask')}
+                                    <br />
+                                    {downloadSize.loading
+                                      ? t('add_service.download_size_loading')
+                                      : downloadSize.text
+                                        ? t('add_service.download_size', { size: downloadSize.text })
+                                        : null}
                                 </>
                             )}
                         </AlertDialogDescription>
