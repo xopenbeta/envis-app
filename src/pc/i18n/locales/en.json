@@ -1580,6 +1580,17 @@
     "goroot_hint": "go locates GOROOT from the executable location automatically; GOROOT is also exported on activation so switching versions stays predictable."
   },
 
+  "csharp_service": {
+    "version": "Version",
+    "install_dir": "Install directory",
+    "binary": "Executable",
+    "sdk_dir": "SDK directory",
+    "open_folder": "Open folder",
+    "open_install_dir": "Open install folder",
+    "not_configured": "Not configured",
+    "dotnet_root_hint": "DOTNET_ROOT points at the package root and is exported on activation, so apphosts and tools resolve the same runtime."
+  },
+
   "host_service": {
     "toggle_success": "Host status toggled successfully",
     "toggle_failed": "Failed to toggle status: {{message}}",

@@ -1580,6 +1580,17 @@
     "goroot_hint": "go 会自动从可执行文件位置定位 GOROOT；激活时也会导出 GOROOT，切换版本时更确定。"
   },
 
+  "csharp_service": {
+    "version": "版本",
+    "install_dir": "安装目录",
+    "binary": "可执行文件",
+    "sdk_dir": "SDK 目录",
+    "open_folder": "打开文件夹",
+    "open_install_dir": "打开安装目录",
+    "not_configured": "未配置",
+    "dotnet_root_hint": "DOTNET_ROOT 指向包根目录，激活时导出；apphost 与工具据此找到同一个运行时。"
+  },
+
   "host_service": {
     "toggle_success": "Host 状态切换成功",
     "toggle_failed": "切换状态失败: {{message}}",

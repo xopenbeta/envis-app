@@ -70,6 +70,7 @@ export enum ServiceType {
   Nasm = "nasm",
   Php = "php",
   Go = "go",
+  Csharp = "csharp",
   Custom = "custom",
   Host = "host",
   SSL = "ssl",
@@ -92,6 +93,7 @@ export const serviceTypeNames: Record<ServiceType, string> = {
   [ServiceType.Nasm]: 'NASM',
   [ServiceType.Php]: 'PHP',
   [ServiceType.Go]: 'Go',
+  [ServiceType.Csharp]: 'C#',
   [ServiceType.Custom]: '自定义服务',
   [ServiceType.Host]: 'Hosts 管理',
   [ServiceType.SSL]: 'SSL 证书',
@@ -113,6 +115,7 @@ export const serviceCategories = {
     rust: 'Rust',
     nasm: 'NASM',
     go: 'Go',
+    csharp: 'C#',
   },
   'databases': {
     mysql: 'MySQL',
@@ -144,6 +147,7 @@ export const NeedDownloadServices: ServiceType[] = [
   ServiceType.Nasm,
   ServiceType.Php,
   ServiceType.Go,
+  ServiceType.Csharp,
   ServiceType.Dnsmasq,
 ];
 

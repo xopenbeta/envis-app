@@ -29,6 +29,7 @@ use tauri_command::services::nginx_commands::*;
 use tauri_command::services::nodejs_commands::*;
 use tauri_command::services::php_commands::*;
 use tauri_command::services::go_commands::*;
+use tauri_command::services::csharp_commands::*;
 use tauri_command::services::postgresql_commands::*;
 use tauri_command::services::python_commands::*;
 use tauri_command::services::redis_commands::*;
@@ -425,6 +426,11 @@ pub fn run(ctx: tauri::Context<tauri::Wry>) {
             download_go,
             cancel_download_go,
             get_go_download_progress,
+            check_csharp_installed,
+            get_csharp_versions,
+            download_csharp,
+            cancel_download_csharp,
+            get_csharp_download_progress,
             // Dnsmasq 配置命令
             get_dnsmasq_config,
             // Dnsmasq 控制命令

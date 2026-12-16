@@ -1,4 +1,5 @@
 pub mod apache_commands;
+pub mod csharp_commands;
 pub mod custom_commands;
 pub mod dnsmasq_commands;
 pub mod go_commands;

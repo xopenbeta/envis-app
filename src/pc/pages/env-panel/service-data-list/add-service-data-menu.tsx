@@ -127,6 +127,10 @@ export function AddServiceMenu({ buttonType = "icon" }: {
             isLoading: false,
             availableVersions: [],
         },
+        [ServiceType.Csharp]: {
+            isLoading: false,
+            availableVersions: [],
+        },
     })
 
     // 用于下载时的服务数据缓存，包含对话框状态
