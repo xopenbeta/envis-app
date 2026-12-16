@@ -558,7 +558,7 @@ export function AddServiceMenu({ buttonType = "icon" }: {
                                     {t('add_service.advanced_options')}
                                 </CollapsibleTrigger>
                                 <CollapsibleContent className="mt-3 space-y-3">
-                                    <div className="space-y-3 rounded-md border border-border p-3">
+                                    <div className="space-y-3">
                                         <div className="flex items-center gap-2">
                                             <Globe className="h-4 w-4 text-primary" />
                                             <h3 className="text-sm font-medium">{t('settings.proxy_settings')}</h3>
