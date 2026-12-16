@@ -1,5 +1,21 @@
 # 更新日志 / Changelog
 
+## [0.17.0] - 2026-12-16
+
+### 新增 / Added
+- ✨ Go service: install and manage Go 1.27.5 / 1.26.12 / 1.25.14 / 1.24.13 / 1.23.12 from the xopenbeta `go-archive` source, covering macOS / Linux / Windows, with `bin` added to PATH and `GOROOT` exported on activation.
+- ✨ Go 服务：从 xopenbeta 的 `go-archive` 源安装管理 Go 1.27.5 / 1.26.12 / 1.25.14 / 1.24.13 / 1.23.12，覆盖 macOS / Linux / Windows；激活时把 `bin` 加入 PATH 并导出 `GOROOT`。
+- ✨ C# / .NET SDK service: install and manage .NET SDK 11.0.101 / 10.0.405 / 9.0.321 / 8.0.428 from the xopenbeta `cs-archive` source, with the package root added to PATH and `DOTNET_ROOT` exported on activation.
+- ✨ C# / .NET SDK 服务：从 xopenbeta 的 `cs-archive` 源安装管理 .NET SDK 11.0.101 / 10.0.405 / 9.0.321 / 8.0.428；激活时把包根目录加入 PATH 并导出 `DOTNET_ROOT`。
+- ✨ Download dialog: shows the size of the package about to be downloaded, probed with a HEAD request and following the configured proxy.
+- ✨ 下载弹窗：标注即将下载的包体积，用 HEAD 请求探测并跟随已配置的代理。
+
+### 改进 / Improved
+- ♻️ Inputs match the quick-set button style: the 1px border turns `primary` on hover and stays while focused, the 2px focus ring is gone, and the change animates with the same `transition-all duration-250`.
+- ♻️ 输入框统一为快速设置按钮的样式：hover 时 1px 边框变 `primary`、聚焦时保持，去掉 2px 焦点环，并采用同样的 `transition-all duration-250` 动效。
+- ♻️ Download dialog: the proxy block under advanced options no longer has an outer border.
+- ♻️ 下载弹窗：高级选项里的代理模块去掉外边框。
+
 ## [0.16.0] - 2026-12-10
 
 ### 新增 / Added
