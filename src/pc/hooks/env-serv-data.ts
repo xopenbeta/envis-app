@@ -10,6 +10,7 @@ import { useEnvironment } from "./environment"
 import { useService } from "./service"
 import { ipcGetServiceStatus } from "@/ipc/service"
 import { useEffect } from "react"
+import { trackServiceCreate } from "../utils/statistic"
 
 export function useServiceData() {
 
@@ -116,6 +117,8 @@ export function useEnvironmentServiceData() {
         const result = await ipcCreateServiceData(environmentId, serviceType, version)
         if (result.success && result.data?.serviceData) {
             const newServiceData = result.data.serviceData
+            // 埋点：创建服务
+            trackServiceCreate(String(serviceType), String(version));
             setSelectedServiceDatas([newServiceData, ...serviceDatas])
             setSelectedServiceDataId(newServiceData.id) // 设置新添加的服务为选中状态
             // 创建后立马尝试激活，如果失败则静默忽略（例如服务程序还没下载）

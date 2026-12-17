@@ -5,6 +5,7 @@ import { ipcActivateEnvironment, ipcCreateEnvironment, ipcDeactivateEnvironment,
 import { environmentsAtom, selectedEnvironmentIdAtom, selectedServiceDataIdAtom, selectedServiceDatasAtom } from "../store/environment"
 import { sortEnvironments } from "../utils/sort"
 import { useSettings } from "./appSettings"
+import { trackEnvCreate } from "../utils/statistic"
 
 export function useEnvironment() {
   const [environments, setEnvironments] = useAtom(environmentsAtom)
@@ -22,6 +23,8 @@ export function useEnvironment() {
     
     if (res.success && res.data?.environment) {
       const newEnvironment = res.data.environment;
+      // 埋点：创建环境
+      trackEnvCreate(name);
       // UI 逻辑：更新列表并排序
       const updatedEnvironments = sortEnvironments([newEnvironment, ...environments]);
       setEnvironments(updatedEnvironments);

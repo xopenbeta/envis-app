@@ -266,6 +266,16 @@ pnpm check:a11y   # every dialog has a title · every icon-only control has an a
 A `t('some.key')` that does not exist renders the raw key string to the user, and duplicate keys are
 silently swallowed by `JSON.parse` — neither shows up in a diff, so they are enforced by script.
 
+### Telemetry (埋点)
+
+The PC UI reports three anonymous product events to the **daji** backend (`POST https://daji.chat/api/statistic`,
+endpoint documented in `daji/docs/STATISTIC.md`): app open, environment created, service created.
+Fields mirror the reader app's `requestStatistic` contract (`deviceid / username / operation / os / app / version / extra`);
+`operation` = `1` app open · `2` error (reserved) · `3` create environment · `4` create service,
+`os` = `1` Windows / `2` macOS / `3` Linux, `app` = `1` Envis PC.
+Client helper: `src/pc/utils/statistic.ts` (fire-and-forget, silent on failure, skipped in Vite dev);
+call sites: `src/pc/App.tsx`, `src/pc/hooks/environment.ts`, `src/pc/hooks/env-serv-data.ts`.
+
 ### Internationalisation
 
 The UI ships **11 languages** (same set as readernew): `zh` 简体中文 / `zh-Hant` 繁體中文 / `en` /

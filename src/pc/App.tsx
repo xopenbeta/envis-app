@@ -11,6 +11,8 @@ import { useAppTitleVersion } from "./hooks/useAppVersion";
 import { useRustLogger } from "./hooks/useRustLogger";
 import { useI18n } from "./hooks/useI18n";
 import { useMobileBridge } from "./hooks/useMobileBridge";
+import { useEffect } from "react";
+import { trackAppOpen } from "./utils/statistic";
 
 function App(): JSX.Element {
   useRustLogger(); // 附加 Rust 日志到浏览器控制台
@@ -20,6 +22,11 @@ function App(): JSX.Element {
   useAppTheme();
   useAppTitleVersion();
   useMobileBridge(isEnvisInited)
+
+  // 埋点：打开应用（每次启动上报一次）
+  useEffect(() => {
+    trackAppOpen()
+  }, [])
 
   return (
     <>
