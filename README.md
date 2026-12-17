@@ -183,7 +183,7 @@ pnpm dev:pc          # full desktop app (Tauri + Vite)
 | `pnpm build` | Guard checks → `tsc` → production build of the PC entry |
 | `pnpm build:mobile` | Guard checks → `tsc` → production build of the mobile entry |
 | `pnpm preview` | Preview a production build |
-| `pnpm check:i18n` | Locale sanity check (see [Development notes](#-development-notes)) |
+| `pnpm check:i18n` | Locale sanity check for all 11 languages (see [Development notes](#-development-notes)) |
 | `pnpm check:a11y` | Accessibility scan (see [Development notes](#-development-notes)) |
 | `pnpm pack` | Package the desktop app (`tauri build`) |
 | `pnpm tauri` | Run any Tauri CLI command |
@@ -259,7 +259,7 @@ processes or shared state behind.
 Two checks run before every production build, because both classes of defect are invisible in review:
 
 ```bash
-pnpm check:i18n   # duplicate keys · en/zh key parity · every t('…') resolves to a real key
+pnpm check:i18n   # duplicate keys · 11-language key/placeholder parity · every t('…') resolves to a real key
 pnpm check:a11y   # every dialog has a title · every icon-only control has an accessible name
 ```
 
@@ -268,8 +268,12 @@ silently swallowed by `JSON.parse` — neither shows up in a diff, so they are e
 
 ### Internationalisation
 
-`src/pc/i18n/locales/en.json` and `zh.json` must stay **key-complete in both directions**.
-`pnpm check:i18n` fails the build otherwise. Never hardcode user-facing strings in components.
+The UI ships **11 languages** (same set as readernew): `zh` 简体中文 / `zh-Hant` 繁體中文 / `en` /
+`ja` / `ko` / `ru` / `fr` / `pt` / `th` / `bo` བོད་སྐད / `ug` ئۇيغۇرچە — locale files live in
+`src/pc/i18n/locales/`, the list and code normalisation in `src/pc/i18n/languages.ts`.
+All locale files must stay **key-complete against `en.json`** (leaf keys plus `{{placeholder}}`
+parity); `npm run check:i18n` fails the build otherwise. Language names in the picker use each
+language's own name and are never translated. Never hardcode user-facing strings in components.
 
 ### Design system
 

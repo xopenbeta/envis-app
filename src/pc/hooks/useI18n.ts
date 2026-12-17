@@ -1,17 +1,9 @@
 import i18n from '@/i18n/config';
 import { useEffect } from 'react';
 import { useSettings } from './appSettings';
+import { htmlLang, normalizeLanguage } from '@/i18n/languages';
 
-const DEFAULT_LANGUAGE = 'en';
-
-export const normalizeLanguage = (language?: string) => {
-  if (!language) return DEFAULT_LANGUAGE;
-
-  const value = language.toLowerCase();
-  if (value.startsWith('zh')) return 'zh';
-  if (value.startsWith('en')) return 'en';
-  return DEFAULT_LANGUAGE;
-};
+export { normalizeLanguage };
 
 export function useI18n() {
     const { appSettings } = useSettings();
@@ -27,12 +19,11 @@ export function useI18n() {
   }, [appSettings?.language]);
 
   // 让 <html lang> 跟随实际语言：影响读屏发音与 CJK 字体回退。
-  // 否则中文界面仍以 lang="en" 渲染，会被按英文规则断词和朗读。
   useEffect(() => {
     const syncLang = (lng: string) => {
-      document.documentElement.lang = lng.toLowerCase().startsWith('zh') ? 'zh-CN' : 'en';
+      document.documentElement.lang = htmlLang(lng);
     };
-    syncLang(i18n.language || DEFAULT_LANGUAGE);
+    syncLang(i18n.language);
     i18n.on('languageChanged', syncLang);
     return () => {
       i18n.off('languageChanged', syncLang);

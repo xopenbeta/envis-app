@@ -16,6 +16,7 @@ import _ from 'lodash'
 import { toast } from 'sonner'
 import { AppSettings, AppTheme, ProxyMode, Service, ServiceData, EnvironmentStatus } from "@/types/index"
 import { useSettings } from "@/hooks/appSettings"
+import { LANGUAGE_OPTIONS, normalizeLanguage } from '@/i18n/languages'
 import { useService } from "@/hooks/service"
 import { useServiceData } from "@/hooks/env-serv-data"
 import { useSystemInfo } from "@/hooks/system-info"
@@ -213,7 +214,7 @@ export default function SettingsDialog(props: {
   const initPendingSettings = () => {
     // General
     setNewTheme((appSettings?.theme as AppTheme) || 'system')
-    setNewLanguage(appSettings?.language || 'zh-CN')
+    setNewLanguage(normalizeLanguage(appSettings?.language))
     // AI
     setNewAIProvider(appSettings?.ai?.provider || 'openai')
     setNewAIApiKey(appSettings?.ai?.apiKey || '')
@@ -558,8 +559,9 @@ export default function SettingsDialog(props: {
                       <SelectValue placeholder={t('settings.select_language')} />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="zh-CN">{t('settings.simplified_chinese')}</SelectItem>
-                      <SelectItem value="en-US">{t('settings.english')}</SelectItem>
+                        {LANGUAGE_OPTIONS.map((option) => (
+                          <SelectItem key={option.value} value={option.value}>{option.label}</SelectItem>
+                        ))}
                     </SelectContent>
                   </Select>
                 </div>

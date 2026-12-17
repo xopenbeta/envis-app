@@ -19,9 +19,19 @@ import { fileURLToPath } from 'node:url'
 // 仓库根目录必须用 fileURLToPath 解析：URL.pathname 在 Windows 上会返回
 // "/D:/a/repo"，被判成盘符根下的相对路径，readFileSync 直接 ENOENT。
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
+// 语言集与 readernew 对齐（11 种）：en / zh / zh-Hant / ja / ko / ru / fr / pt / th / bo / ug
 const LOCALES = {
   en: join(ROOT, 'src/pc/i18n/locales/en.json'),
   zh: join(ROOT, 'src/pc/i18n/locales/zh.json'),
+  'zh-Hant': join(ROOT, 'src/pc/i18n/locales/zh-Hant.json'),
+  ja: join(ROOT, 'src/pc/i18n/locales/ja.json'),
+  ko: join(ROOT, 'src/pc/i18n/locales/ko.json'),
+  ru: join(ROOT, 'src/pc/i18n/locales/ru.json'),
+  fr: join(ROOT, 'src/pc/i18n/locales/fr.json'),
+  pt: join(ROOT, 'src/pc/i18n/locales/pt.json'),
+  th: join(ROOT, 'src/pc/i18n/locales/th.json'),
+  bo: join(ROOT, 'src/pc/i18n/locales/bo.json'),
+  ug: join(ROOT, 'src/pc/i18n/locales/ug.json'),
 }
 const SRC = join(ROOT, 'src')
 
@@ -74,11 +84,40 @@ for (const [lang, file] of Object.entries(LOCALES)) {
   }
 }
 
-// ───────────────────────────── 2. en / zh 对齐 ─────────────────────────────
+// ───────────────────────────── 2. 各语言 vs en 对齐 ─────────────────────────────
+// 所有语言包都必须与 en 有完全相同的叶子键集合（缺 key 会回落英文，但多 / 少 key 说明翻译漏了）
 const en = leafSets.en
-const zh = leafSets.zh
-for (const k of en) if (!zh.has(k)) note(`缺少词条  zh.json 缺少 ${k}`)
-for (const k of zh) if (!en.has(k)) note(`缺少词条  en.json 缺少 ${k}`)
+for (const [lang, leaves] of Object.entries(leafSets)) {
+  if (lang === 'en') continue
+  for (const k of en) if (!leaves.has(k)) note(`缺少词条  ${lang}.json 缺少 ${k}`)
+  for (const k of leaves) if (!en.has(k)) note(`多余词条  ${lang}.json 多出 ${k}`)
+}
+
+// 2b. 占位符一致：翻译里的 {{var}} 必须和 en 的一致（否则 {{var}} 丢了会渲染成字面量）
+const rawValues = {}
+for (const [lang, file] of Object.entries(LOCALES)) {
+  const out = new Map()
+  const walkVals = (obj, prefix = '') => {
+    for (const [k, v] of Object.entries(obj)) {
+      const path = prefix ? `${prefix}.${k}` : k
+      if (v && typeof v === 'object' && !Array.isArray(v)) walkVals(v, path)
+      else out.set(path, String(v))
+    }
+  }
+  walkVals(JSON.parse(read(file)))
+  rawValues[lang] = out
+}
+const placeholderRe = /\{\{[^}]+\}\}/g
+for (const [lang, values] of Object.entries(rawValues)) {
+  if (lang === 'en') continue
+  for (const [k, v] of values) {
+    const enV = rawValues.en.get(k)
+    if (enV === undefined) continue
+    const a = (enV.match(placeholderRe) || []).sort().join(',')
+    const b = (v.match(placeholderRe) || []).sort().join(',')
+    if (a !== b) note(`占位符不一致  ${lang}.json ${k}  en:[${a}]  ${lang}:[${b}]`)
+  }
+}
 
 // ───────────────────────────── 3. 未解析的 t() 字面量 ─────────────────────────────
 function walk(dir, out = []) {
@@ -120,4 +159,4 @@ if (problems.length) {
   process.exit(1)
 }
 
-console.log(`✓ i18n 检查通过：en ${total} = zh ${zh.size} 个叶子键，无重复键，${checked} 处引用全部可解析。`)
+console.log(`✓ i18n 检查通过：${Object.keys(LOCALES).length} 种语言 × ${total} 个叶子键对齐（en = zh = …），无重复键，${checked} 处引用全部可解析。`)

@@ -7,6 +7,7 @@ import { useEnvironmentServiceData } from '@/hooks/env-serv-data'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip"
 import { ServiceType } from '@/types/index'
 import { openExternal } from '@/lib/tauri-api'
+import { normalizeLanguage } from '@/i18n/languages'
 
 export function EnvPanelHeader() {
   const { t, i18n } = useTranslation()
@@ -19,7 +20,8 @@ export function EnvPanelHeader() {
 
   const isNodejs = selectedServiceData.type === ServiceType.Nodejs
   // 站点 URL 的语种段只取主语言（zh-CN → zh、en-US → en）
-  const language = (i18n.resolvedLanguage || i18n.language || 'en').split('-')[0]
+  // 站点目前只有 zh / en 两套文章，其它界面语言落到英文页
+  const language = normalizeLanguage(i18n.resolvedLanguage || i18n.language) === 'zh' ? 'zh' : 'en'
   const nodeVersionsUrl = `https://envis.app/${language}/blog/nodejs-versions/`
 
   const handleOpenNodeVersions = () => {
