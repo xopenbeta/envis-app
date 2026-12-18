@@ -5,11 +5,18 @@
 </p>
 
 <p align="center">
-  <strong>A modern cross-platform environment and service management tool</strong>
+  <strong>A modern cross-platform development environment and service management tool</strong>
 </p>
 
 <p align="center">
   [中文文档](./README.zh-CN.md) | English
+</p>
+
+<p align="center">
+  <a href="https://envis.app">Website</a> ·
+  <a href="https://envis.app/en/docs/">Documentation</a> ·
+  <a href="https://envis.app/guides/">Guides</a> ·
+  <a href="https://envis.app/en/blog/">Blog</a>
 </p>
 
 ## 📸 Screenshot

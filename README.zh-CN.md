@@ -5,11 +5,18 @@
 </p>
 
 <p align="center">
-  <strong>一个现代化的跨平台环境和服务管理工具</strong>
+  <strong>一个现代化的跨平台开发环境和服务管理工具</strong>
 </p>
 
 <p align="center">
   中文文档 | [English](./README.md)
+</p>
+
+<p align="center">
+  <a href="https://envis.app">官网</a> ·
+  <a href="https://envis.app/zh/docs/">文档</a> ·
+  <a href="https://envis.app/guides/">指南</a> ·
+  <a href="https://envis.app/zh/blog/">博客</a>
 </p>
 
 ## 📸 应用截图
